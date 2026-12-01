@@ -285,6 +285,38 @@ function CaseImageCarousel({ media, lang }) {
   </div>;
 }
 
+function CaseSinglePlayVideo({ media, lang }) {
+  const ref = React.useRef(null);
+  const [playing, setPlaying] = React.useState(false);
+  React.useEffect(() => {
+    const video = ref.current;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        if (video.paused && !video.ended) video.play().catch(() => {});
+      }
+    }, { threshold: 0.35 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+  const label = playing ? (lang === 'en' ? 'Pause' : '暂停') : (lang === 'en' ? 'Play' : '播放');
+  return <div style={{ position: 'relative' }}>
+    <video ref={ref} className="case-media-content" src={media.src} muted playsInline preload="metadata"
+      aria-label={media.alt} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
+      style={{ display: 'block', width: '100%', aspectRatio: media.aspectRatio }} />
+    <button type="button" aria-label={label} title={label} onClick={() => {
+      const video = ref.current;
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    }} style={{ position: 'absolute', right: 12, bottom: 12, width: 40, height: 40, borderRadius: '50%', border: 0,
+      background: 'rgba(20,20,20,.62)', color: 'white', display: 'grid', placeItems: 'center', cursor: 'pointer' }}>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+        <path d={playing ? 'M3 2h4v12H3z M9 2h4v12H9z' : 'M4 2l10 6-10 6z'} />
+      </svg>
+    </button>
+  </div>;
+}
+
 function CaseBroadcastVideo({ media, lang }) {
   const [stage, setStage] = React.useState(0);
   const timeline = React.useRef(null);
@@ -880,6 +912,8 @@ function WorkHarborPage() {
         <span>{media.label}</span>
         <span className="case-placeholder-hint">{lang === 'en' ? 'Media coming soon' : '图片待补充'}</span>
       </div>;
+    } else if (type === 'video' && media.singlePlay) {
+      content = <CaseSinglePlayVideo media={media} lang={lang} />;
     } else if (type === 'video' && media.id === '08-broadcast-motion') {
       content = <CaseBroadcastVideo media={media} lang={lang} />;
     } else if (type === 'video') {
@@ -933,7 +967,7 @@ function WorkHarborPage() {
           {content}
           {type === 'inline-artwork' && <CaseLens fit="contain" sourceSelector="[data-inline-lens-source]" />}
           {type === 'dot-gallery' && <CaseLens fit="contain" sourceType="canvas" />}
-          {(type === 'image' || type === 'video' || type === 'iframe') && <CaseLens key={media.src} fit={media.fit || 'contain'} sourceType={type === 'iframe' ? 'video' : type} compositeBackground={work.className === 'huolala-case' && type === 'image'} />}
+          {(type === 'image' || (type === 'video' && !media.singlePlay) || type === 'iframe') && <CaseLens key={media.src} fit={media.fit || 'contain'} sourceType={type === 'iframe' ? 'video' : type} compositeBackground={work.className === 'huolala-case' && type === 'image'} />}
         </div>
         {media.caption && <figcaption className="case-media-caption" {...textProbe} style={{ ...s.caption, margin: '10px 0 0' }}>{media.caption}</figcaption>}
       </figure>
