@@ -85,9 +85,9 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/freight-ai/phone-mockup.mp4?v=2",
+            "src": "assets/works/freight-ai/phone-mockup.mp4?v=3",
             "alt": "手机端 AI 语音交互演示",
-            "aspectRatio": "1674/938",
+            "aspectRatio": "2048/1148",
             "singlePlay": true,
             "radius": 20
           },
@@ -217,9 +217,9 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/freight-ai/phone-mockup.mp4?v=2",
+            "src": "assets/works/freight-ai/phone-mockup.mp4?v=3",
             "alt": "Mobile AI voice interaction demo",
-            "aspectRatio": "1674/938",
+            "aspectRatio": "2048/1148",
             "singlePlay": true,
             "radius": 20
           },
