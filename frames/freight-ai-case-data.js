@@ -49,8 +49,8 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/freight-ai/ai-calling.mp4",
-            "alt": "AI 帮找车语音交互演示",
+            "src": "assets/works/freight-ai/ai-calling.mp4?v=2",
+            "alt": "AI 帮找车诊断过程",
             "aspectRatio": "16/9",
             "singlePlay": true,
             "radius": 20
@@ -168,8 +168,8 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/freight-ai/ai-calling.mp4",
-            "alt": "AI-assisted driver matching voice demo",
+            "src": "assets/works/freight-ai/ai-calling.mp4?v=2",
+            "alt": "AI-assisted driver matching diagnosis",
             "aspectRatio": "16/9",
             "singlePlay": true,
             "radius": 20
