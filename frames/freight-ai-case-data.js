@@ -98,22 +98,6 @@ window.__workCaseData = {
             "aspectRatio": "16/9",
             "fit": "contain",
             "radius": 20
-          },
-          {
-            "type": "image",
-            "src": "assets/works/freight-ai/intent-conversation.jpg",
-            "alt": "intent-conversation",
-            "aspectRatio": "4/3",
-            "fit": "contain",
-            "radius": 20
-          },
-          {
-            "type": "image",
-            "src": "assets/works/freight-ai/intent-voice.jpg",
-            "alt": "intent-voice",
-            "aspectRatio": "4/3",
-            "fit": "contain",
-            "radius": 20
           }
         ]
       },
@@ -228,22 +212,6 @@ window.__workCaseData = {
             "src": "assets/works/freight-ai/intent-components-wide.png",
             "alt": "Driver recommendations, price increases and AI-assisted cargo details",
             "aspectRatio": "16/9",
-            "fit": "contain",
-            "radius": 20
-          },
-          {
-            "type": "image",
-            "src": "assets/works/freight-ai/intent-conversation.jpg",
-            "alt": "intent-conversation",
-            "aspectRatio": "4/3",
-            "fit": "contain",
-            "radius": 20
-          },
-          {
-            "type": "image",
-            "src": "assets/works/freight-ai/intent-voice.jpg",
-            "alt": "intent-voice",
-            "aspectRatio": "4/3",
             "fit": "contain",
             "radius": 20
           }
