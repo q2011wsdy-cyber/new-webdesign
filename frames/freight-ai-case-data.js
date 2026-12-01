@@ -101,6 +101,14 @@ window.__workCaseData = {
             "aspectRatio": "16/9",
             "fit": "contain",
             "radius": 20
+          },
+          {
+            "type": "image",
+            "src": "assets/works/freight-ai/intent-scenarios.png",
+            "alt": "拉妹对话场景：添加备注、加价呼叫和推荐司机",
+            "aspectRatio": "16/9",
+            "fit": "contain",
+            "radius": 20
           }
         ]
       },
@@ -217,6 +225,14 @@ window.__workCaseData = {
             "type": "image",
             "src": "assets/works/freight-ai/intent-components-wide.png",
             "alt": "Driver recommendations, price increases and AI-assisted cargo details",
+            "aspectRatio": "16/9",
+            "fit": "contain",
+            "radius": 20
+          },
+          {
+            "type": "image",
+            "src": "assets/works/freight-ai/intent-scenarios.png",
+            "alt": "AI assistant conversations about order notes, fare increases and driver recommendations",
             "aspectRatio": "16/9",
             "fit": "contain",
             "radius": 20
