@@ -48,9 +48,12 @@ window.__workCaseData = {
             "body": "对下单后的状态，增加形式感更强的 AI 包装，让用户感知到 AI 参与到呼叫过程中，能够根据订单具体情况做出合理判断。"
           },
           {
-            "type": "embedded-demo",
-            "src": "assets/works/freight-ai/demo/index.html",
-            "alt": "货运 AI 交互演示"
+            "type": "video",
+            "src": "assets/works/freight-ai/ai-calling.mp4",
+            "alt": "AI 帮找车语音交互演示",
+            "aspectRatio": "16/9",
+            "singlePlay": true,
+            "radius": 20
           },
           {
             "type": "design-pair",
@@ -164,9 +167,12 @@ window.__workCaseData = {
             "body": "Give the post-order experience a more distinct AI presence, helping users recognize that AI participates in the calling process and makes informed judgments based on each order’s specific circumstances."
           },
           {
-            "type": "embedded-demo",
-            "src": "assets/works/freight-ai/demo/index.html",
-            "alt": "货运 AI 交互演示"
+            "type": "video",
+            "src": "assets/works/freight-ai/ai-calling.mp4",
+            "alt": "AI-assisted driver matching voice demo",
+            "aspectRatio": "16/9",
+            "singlePlay": true,
+            "radius": 20
           },
           {
             "type": "design-pair",

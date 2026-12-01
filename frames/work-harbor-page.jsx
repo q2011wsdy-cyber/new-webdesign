@@ -300,7 +300,7 @@ function CaseSinglePlayVideo({ media, lang }) {
     return () => observer.disconnect();
   }, []);
   const label = playing ? (lang === 'en' ? 'Pause' : '暂停') : (lang === 'en' ? 'Play' : '播放');
-  return <div style={{ position: 'relative' }}>
+  return <div className="case-single-play-video" style={{ position: 'relative' }}>
     <video ref={ref} className="case-media-content" src={media.src} muted playsInline preload="metadata"
       aria-label={media.alt} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
       style={{ display: 'block', width: '100%', aspectRatio: media.aspectRatio }} />
@@ -308,7 +308,7 @@ function CaseSinglePlayVideo({ media, lang }) {
       const video = ref.current;
       if (video.paused) video.play().catch(() => {});
       else video.pause();
-    }} style={{ position: 'absolute', right: 12, bottom: 12, width: 40, height: 40, borderRadius: '50%', border: 0,
+    }} style={{ position: 'absolute', zIndex: 4, right: 12, bottom: 12, width: 40, height: 40, borderRadius: '50%', border: 0,
       background: 'rgba(20,20,20,.62)', color: 'white', display: 'grid', placeItems: 'center', cursor: 'pointer' }}>
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
         <path d={playing ? 'M3 2h4v12H3z M9 2h4v12H9z' : 'M4 2l10 6-10 6z'} />

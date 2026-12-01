@@ -24,6 +24,11 @@
       backdrop-filter: url(#freight-refraction);
       background: radial-gradient(circle, transparent 70%, rgba(255,255,255,.1) 96%, rgba(255,255,255,.32));
     }
+    @media (hover: hover) and (pointer: fine) {
+      .case-single-play-video > button { opacity: 0; pointer-events: none; }
+      .case-single-play-video:hover > button,
+      .case-single-play-video:focus-within > button { opacity: 1; pointer-events: auto; }
+    }
   </style>
   <script src="vendor/react.production.min.js"></script>
   <script src="vendor/react-dom.production.min.js"></script>
@@ -37,14 +42,14 @@
 <body>
   <div id="root"></div>
   <script src="frames/freight-demo-lens.js?v=1"></script>
-  <script src="frames/freight-ai-case-data.js?v=intent-components-14"></script>
+  <script src="frames/freight-ai-case-data.js?v=ai-calling-15"></script>
   <script src="frames/huolala-i18n.js?v=1"></script>
   <!-- 共用顶栏与主题色板，须先于页面组件加载 -->
   <script type="text/babel" src="frames/site-topbar.jsx?v=centered-copyright-25"></script>
   <script src="vendor/lottie.min.js"></script>
   <script type="text/babel" src="components/WorkGlassLens.jsx?v=sharp-vector-2"></script>
   <script type="text/babel" src="components/CaseWorkTile.jsx?v=1"></script>
-  <script type="text/babel" src="frames/work-harbor-page.jsx?media-lens-37"></script>
+  <script type="text/babel" src="frames/work-harbor-page.jsx?hover-player-38"></script>
   <script type="text/babel" data-presets="react">
     (function boot() {
       if (!window.React || !window.ReactDOM || !window.WorkHarborPage || !window.SiteTopbar || !window.getAsciiThemePalette) {
