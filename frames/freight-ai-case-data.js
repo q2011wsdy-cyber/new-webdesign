@@ -44,8 +44,8 @@ window.__workCaseData = {
           {
             "type": "case-copy",
             "variant": "feature",
-            "title": "设计方案",
-            "body": "介绍核心设计思路、关键流程与交互方案。"
+            "title": "从系统匹配到 AI 参与的智能匹配，如何在视觉上被强感知？",
+            "body": "对下单后的状态，增加形式感更强的 AI 包装，让用户感知到 AI 参与到呼叫过程中，能够根据订单具体情况做出合理判断。"
           },
           {
             "type": "embedded-demo",
@@ -126,8 +126,8 @@ window.__workCaseData = {
           {
             "type": "case-copy",
             "variant": "feature",
-            "title": "Design approach",
-            "body": "Explain the design approach, key flows, and interactions."
+            "title": "From system matching to AI-assisted matching: how can we make the shift visually tangible?",
+            "body": "Give the post-order experience a more distinct AI presence, helping users recognize that AI participates in the calling process and makes informed judgments based on each order’s specific circumstances."
           },
           {
             "type": "embedded-demo",
