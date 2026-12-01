@@ -84,6 +84,15 @@ window.__workCaseData = {
             "body": "我们引入基于自然语言的交互方式，让用户直接表达自己的诉求，由 AI 来理解需求、分析问题并提供解决方案，减少用户自己分析和判断的成本。"
           },
           {
+            "type": "video",
+            "src": "assets/works/freight-ai/phone-mockup.mp4",
+            "alt": "手机端 AI 语音交互演示",
+            "aspectRatio": "1280/718",
+            "autoplay": true,
+            "loop": true,
+            "radius": 20
+          },
+          {
             "type": "image",
             "src": "assets/works/freight-ai/intent-components.jpg",
             "alt": "intent-components",
@@ -206,6 +215,15 @@ window.__workCaseData = {
             "variant": "feature",
             "title": "Exploring intent-based interaction beyond the limits of fixed GUIs",
             "body": "We introduce natural-language interaction so users can express their needs directly. AI interprets their intent, analyzes the problem, and offers solutions, reducing the effort required to analyze and decide."
+          },
+          {
+            "type": "video",
+            "src": "assets/works/freight-ai/phone-mockup.mp4",
+            "alt": "Mobile AI voice interaction demo",
+            "aspectRatio": "1280/718",
+            "autoplay": true,
+            "loop": true,
+            "radius": 20
           },
           {
             "type": "image",
