@@ -653,3 +653,11 @@
 .case-design-pair img { display:block; width:100%; height:auto; border-radius:20px; }
 .case-design-pair figcaption { margin-top:14px; font-size:14px; line-height:1.7; color:var(--case-text-secondary,#666); white-space:pre-line; }
 @media(max-width:600px) { .case-design-pair { gap:14px; } .case-design-pair figcaption { font-size:12px; } }
+
+.case-intent-showcase { display:grid; grid-template-columns:1160fr 1166fr; aspect-ratio:2326/1304; overflow:hidden; border-radius:20px; margin-top:32px; }
+.case-intent-scene { overflow:hidden; }
+.case-intent-scene img { display:block; width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
+.case-intent-stage { position:relative; background:#877768; }
+.case-intent-phone { position:absolute; width:42.54%; aspect-ratio:496/1034; top:8.59%; left:28.43%; }
+.case-intent-phone video { position:absolute; inset:1.8% 3%; width:94%; height:96.4%; object-fit:cover; border-radius:12%/5.5%; }
+.case-intent-phone img { position:relative; display:block; width:100%; height:auto; pointer-events:none; }

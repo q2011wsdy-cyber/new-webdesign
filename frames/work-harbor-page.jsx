@@ -952,6 +952,7 @@ function WorkHarborPage() {
     if (!block) return null;
     const type = block.type || 'text';
 
+    if (type === 'intent-showcase') return <div key={key} className="case-intent-showcase case-scroll-item"><div className="case-intent-scene"><img src={block.scene} alt="通过语音表达货运需求" loading="lazy" /></div><div className="case-intent-stage"><div className="case-intent-phone"><video src={block.src} autoPlay muted loop playsInline preload="metadata" aria-label="AI 语音交互演示" /><img src={block.phone} alt="手机边框" loading="lazy" /></div></div></div>;
     if (type === 'design-pair') return <div key={key} className="case-design-pair">{block.items.map((item, index) => <figure key={index} className="case-scroll-item"><img src={item.src} alt={item.caption} loading="lazy" width="720" height="1080" /><figcaption>{item.caption}</figcaption></figure>)}</div>;
     if (type === 'phone-loop') return <CasePhoneLoop key={key} media={block} lang={lang} />;
     if (type === 'image-carousel') return <CaseImageCarousel key={key} media={block} lang={lang} />;
