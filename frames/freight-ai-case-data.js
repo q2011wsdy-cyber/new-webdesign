@@ -92,6 +92,14 @@ window.__workCaseData = {
             "radius": 20
           },
           {
+            "type": "video",
+            "src": "assets/works/freight-ai/intent-zoom.mp4",
+            "alt": "AI 语音交互 · 从界面特写到手机全景",
+            "aspectRatio": "16/9",
+            "singlePlay": true,
+            "radius": 20
+          },
+          {
             "type": "image",
             "src": "assets/works/freight-ai/intent-components.jpg",
             "alt": "intent-components",
@@ -220,6 +228,14 @@ window.__workCaseData = {
             "src": "assets/works/freight-ai/phone-mockup.mp4?v=3",
             "alt": "Mobile AI voice interaction demo",
             "aspectRatio": "2048/1148",
+            "singlePlay": true,
+            "radius": 20
+          },
+          {
+            "type": "video",
+            "src": "assets/works/freight-ai/intent-zoom.mp4",
+            "alt": "AI voice interaction, from screen detail to full phone",
+            "aspectRatio": "16/9",
             "singlePlay": true,
             "radius": 20
           },
