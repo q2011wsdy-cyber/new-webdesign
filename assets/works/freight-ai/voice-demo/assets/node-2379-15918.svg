@@ -1,0 +1,18 @@
+<svg width="375" height="214" viewBox="0 0 375 214" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse opacity="0.05" cx="187.5" cy="107" rx="202.5" ry="107" fill="#FF6600"/>
+<ellipse opacity="0.06" cx="187.5" cy="107" rx="149.5" ry="74" fill="#FF6600"/>
+<ellipse opacity="0.06" cx="187.5" cy="107" rx="111.5" ry="52" fill="#FF6600"/>
+<g opacity="0.2">
+<g clip-path="url(#paint0_angular_2379_15918_clip_path)" data-figma-skip-parse="true"><g transform="matrix(0 0.052 -0.1115 0 187.5 107)"><foreignObject x="-1019.23" y="-1019.23" width="2038.46" height="2038.46"><div xmlns="http://www.w3.org/1999/xhtml" style="background:conic-gradient(from 90deg,rgba(255, 102, 0, 1) 0deg,rgba(255, 102, 0, 0) 237.6deg,rgba(255, 102, 0, 0) 360deg);height:100%;width:100%;opacity:1"></div></foreignObject></g></g><ellipse cx="187.5" cy="107" rx="111.5" ry="52" data-figma-gradient-fill="{&#34;type&#34;:&#34;GRADIENT_ANGULAR&#34;,&#34;stops&#34;:[{&#34;color&#34;:{&#34;r&#34;:1.0,&#34;g&#34;:0.40000000596046448,&#34;b&#34;:0.0,&#34;a&#34;:1.0},&#34;position&#34;:0.0},{&#34;color&#34;:{&#34;r&#34;:1.0,&#34;g&#34;:0.40000000596046448,&#34;b&#34;:0.0,&#34;a&#34;:0.0},&#34;position&#34;:0.66000002622604370},{&#34;color&#34;:{&#34;r&#34;:1.0,&#34;g&#34;:0.40000000596046448,&#34;b&#34;:0.0,&#34;a&#34;:0.0},&#34;position&#34;:1.0}],&#34;transform&#34;:{&#34;m00&#34;:1.3654812313680393e-14,&#34;m01&#34;:-223.0,&#34;m02&#34;:299.0,&#34;m10&#34;:104.0,&#34;m11&#34;:6.3681635275637544e-15,&#34;m12&#34;:55.0},&#34;opacity&#34;:1.0,&#34;blendMode&#34;:&#34;NORMAL&#34;,&#34;stopsVar&#34;:[{&#34;color&#34;:{&#34;r&#34;:1.0,&#34;g&#34;:0.40000000596046448,&#34;b&#34;:0.0,&#34;a&#34;:1.0},&#34;position&#34;:0.0},{&#34;color&#34;:{&#34;r&#34;:1.0,&#34;g&#34;:0.40000000596046448,&#34;b&#34;:0.0,&#34;a&#34;:0.0},&#34;position&#34;:0.66000002622604370},{&#34;color&#34;:{&#34;r&#34;:1.0,&#34;g&#34;:0.40000000596046448,&#34;b&#34;:0.0,&#34;a&#34;:0.0},&#34;position&#34;:1.0}],&#34;visible&#34;:true}"/>
+</g>
+<mask id="stroke0_2379_15918" fill="white">
+<path d="M187.5 159C161.577 159 136.463 154.787 116.479 147.087C96.4949 139.386 82.8886 128.678 78.0003 116.806C73.112 104.933 77.2471 92.6364 89.6946 82.0315C102.142 71.4265 122.124 63.1757 146.204 58.698L187.5 107L187.5 159Z"/>
+</mask>
+<path opacity="0.4" d="M187.5 159C161.577 159 136.463 154.787 116.479 147.087C96.4949 139.386 82.8886 128.678 78.0003 116.806C73.112 104.933 77.2471 92.6364 89.6946 82.0315C102.142 71.4265 122.124 63.1758 146.204 58.698L187.5 107L187.5 159Z" stroke-width="2" stroke="url(#paint1_linear_2379_15918)" mask="url(#stroke0_2379_15918)"/>
+<defs>
+<clipPath id="paint0_angular_2379_15918_clip_path"><ellipse cx="187.5" cy="107" rx="111.5" ry="52"/></clipPath><linearGradient id="paint1_linear_2379_15918" x1="187" y1="159" x2="186.57" y2="97.503" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF6600"/>
+<stop offset="1" stop-color="#FF6600" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
