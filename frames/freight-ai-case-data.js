@@ -92,18 +92,10 @@ window.__workCaseData = {
             "radius": 20
           },
           {
-            "type": "video",
-            "src": "assets/works/freight-ai/intent-zoom.mp4",
-            "alt": "AI 语音交互 · 从界面特写到手机全景",
-            "aspectRatio": "16/9",
-            "singlePlay": true,
-            "radius": 20
-          },
-          {
             "type": "image",
-            "src": "assets/works/freight-ai/intent-components.jpg",
-            "alt": "intent-components",
-            "aspectRatio": "4/3",
+            "src": "assets/works/freight-ai/intent-components-wide.png",
+            "alt": "推荐司机、加价呼叫与拉妹补充货物资料",
+            "aspectRatio": "16/9",
             "fit": "contain",
             "radius": 20
           },
@@ -232,18 +224,10 @@ window.__workCaseData = {
             "radius": 20
           },
           {
-            "type": "video",
-            "src": "assets/works/freight-ai/intent-zoom.mp4",
-            "alt": "AI voice interaction, from screen detail to full phone",
-            "aspectRatio": "16/9",
-            "singlePlay": true,
-            "radius": 20
-          },
-          {
             "type": "image",
-            "src": "assets/works/freight-ai/intent-components.jpg",
-            "alt": "intent-components",
-            "aspectRatio": "4/3",
+            "src": "assets/works/freight-ai/intent-components-wide.png",
+            "alt": "Driver recommendations, price increases and AI-assisted cargo details",
+            "aspectRatio": "16/9",
             "fit": "contain",
             "radius": 20
           },
