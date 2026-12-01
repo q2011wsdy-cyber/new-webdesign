@@ -68,6 +68,42 @@ window.__workCaseData = {
         ]
       },
       {
+        "id": "intent-interaction",
+        "hideTitle": true,
+        "blocks": [
+          {
+            "type": "case-copy",
+            "variant": "feature",
+            "title": "探索通过意图交互，补充固定 GUI 在需求表达与服务组织的局限",
+            "body": "我们引入基于自然语言的交互方式，让用户直接表达自己的诉求，由 AI 来理解需求、分析问题并提供解决方案，减少用户自己分析和判断的成本。"
+          },
+          {
+            "type": "image",
+            "src": "assets/works/freight-ai/intent-components.jpg",
+            "alt": "intent-components",
+            "aspectRatio": "4/3",
+            "fit": "contain",
+            "radius": 20
+          },
+          {
+            "type": "image",
+            "src": "assets/works/freight-ai/intent-conversation.jpg",
+            "alt": "intent-conversation",
+            "aspectRatio": "4/3",
+            "fit": "contain",
+            "radius": 20
+          },
+          {
+            "type": "image",
+            "src": "assets/works/freight-ai/intent-voice.jpg",
+            "alt": "intent-voice",
+            "aspectRatio": "4/3",
+            "fit": "contain",
+            "radius": 20
+          }
+        ]
+      },
+      {
         "id": "outcome",
         "hideTitle": true,
         "blocks": [
@@ -146,6 +182,42 @@ window.__workCaseData = {
                 "caption": "Centering the AI avatar strengthens its presence and sense of AI-managed assistance, like a conversation."
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "intent-interaction",
+        "hideTitle": true,
+        "blocks": [
+          {
+            "type": "case-copy",
+            "variant": "feature",
+            "title": "Exploring intent-based interaction beyond the limits of fixed GUIs",
+            "body": "We introduce natural-language interaction so users can express their needs directly. AI interprets their intent, analyzes the problem, and offers solutions, reducing the effort required to analyze and decide."
+          },
+          {
+            "type": "image",
+            "src": "assets/works/freight-ai/intent-components.jpg",
+            "alt": "intent-components",
+            "aspectRatio": "4/3",
+            "fit": "contain",
+            "radius": 20
+          },
+          {
+            "type": "image",
+            "src": "assets/works/freight-ai/intent-conversation.jpg",
+            "alt": "intent-conversation",
+            "aspectRatio": "4/3",
+            "fit": "contain",
+            "radius": 20
+          },
+          {
+            "type": "image",
+            "src": "assets/works/freight-ai/intent-voice.jpg",
+            "alt": "intent-voice",
+            "aspectRatio": "4/3",
+            "fit": "contain",
+            "radius": 20
           }
         ]
       },
