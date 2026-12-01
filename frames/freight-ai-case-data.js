@@ -51,6 +51,19 @@ window.__workCaseData = {
             "type": "embedded-demo",
             "src": "assets/works/freight-ai/demo/index.html",
             "alt": "货运 AI 交互演示"
+          },
+          {
+            "type": "design-pair",
+            "items": [
+              {
+                "src": "assets/works/freight-ai/approach-module.jpg",
+                "caption": "不改动原本呼叫结构，作为独立模块"
+              },
+              {
+                "src": "assets/works/freight-ai/approach-avatar.jpg",
+                "caption": "把 AI 头像作为视觉中心点，\n强调在场感，有更强烈的 AI 托管感，像一个对话框"
+              }
+            ]
           }
         ]
       },
@@ -120,6 +133,19 @@ window.__workCaseData = {
             "type": "embedded-demo",
             "src": "assets/works/freight-ai/demo/index.html",
             "alt": "货运 AI 交互演示"
+          },
+          {
+            "type": "design-pair",
+            "items": [
+              {
+                "src": "assets/works/freight-ai/approach-module.jpg",
+                "caption": "An independent module that preserves the original calling structure."
+              },
+              {
+                "src": "assets/works/freight-ai/approach-avatar.jpg",
+                "caption": "Centering the AI avatar strengthens its presence and sense of AI-managed assistance, like a conversation."
+              }
+            ]
           }
         ]
       },

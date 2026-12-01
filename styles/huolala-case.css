@@ -647,3 +647,9 @@
 @media (max-width: 600px) {
   .case-embedded-demo iframe { width: 60%; min-width: 0; height: 95%; }
 }
+
+.case-design-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:32px; }
+.case-design-pair figure { margin:0; min-width:0; }
+.case-design-pair img { display:block; width:100%; height:auto; border-radius:20px; }
+.case-design-pair figcaption { margin-top:14px; font-size:14px; line-height:1.7; color:var(--case-text-secondary,#666); white-space:pre-line; }
+@media(max-width:600px) { .case-design-pair { gap:14px; } .case-design-pair figcaption { font-size:12px; } }

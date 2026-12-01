@@ -952,6 +952,7 @@ function WorkHarborPage() {
     if (!block) return null;
     const type = block.type || 'text';
 
+    if (type === 'design-pair') return <div key={key} className="case-design-pair">{block.items.map((item, index) => <figure key={index} className="case-scroll-item"><img src={item.src} alt={item.caption} loading="lazy" width="720" height="1080" /><figcaption>{item.caption}</figcaption></figure>)}</div>;
     if (type === 'phone-loop') return <CasePhoneLoop key={key} media={block} lang={lang} />;
     if (type === 'image-carousel') return <CaseImageCarousel key={key} media={block} lang={lang} />;
     if (type === 'embedded-demo') return <div key={key} className="case-embedded-demo">
