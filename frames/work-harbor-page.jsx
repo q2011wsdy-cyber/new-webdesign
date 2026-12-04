@@ -531,9 +531,10 @@ function CasePreviewRail({ lang }) {
   const selected = hovered >= 0 ? hovered : focused;
   React.useEffect(() => {
     const sections = Array.from(document.querySelectorAll('.huolala-case section[id]'));
-    setItems(sections.map(node => ({id:node.id,
-      label:(node.querySelector('h2,h3')?.textContent || node.firstElementChild?.textContent || node.id).replace(/─/g,'').trim().slice(0,64),
-      description:node.querySelector('p')?.textContent?.slice(0,100) || ''})));
+    setItems(sections.map((node, index) => ({
+      id:node.id,
+      label:index === 0 ? '货拉拉' : node.dataset.railTitle
+    })).filter(item => item.label));
     let frame;
     const update = () => {
       cancelAnimationFrame(frame);
@@ -562,7 +563,7 @@ function CasePreviewRail({ lang }) {
       </a>;
     })}
     {selected >= 0 && items[selected] && <div className="case-preview-card" aria-hidden="true" style={{top:selected*40+20}}>
-      <strong>{items[selected].label}</strong>{items[selected].description && <p>{items[selected].description}</p>}
+      <strong>{items[selected].label}</strong>
     </div>}
   </nav>;
 }
@@ -1310,7 +1311,7 @@ function WorkHarborPage() {
         const sectionTitle = section.title || ui[section.id] || section.id || `section ${sectionIndex + 1}`;
         const blocks = section.blocks || [];
         const displayBlocks = blocks;
-        return <section key={sectionId} id={sectionId} style={{ scrollMarginTop: 110 }}>
+        return <section key={sectionId} id={sectionId} data-rail-title={sectionTitle} style={{ scrollMarginTop: 110 }}>
           {section.hideTitle !== true && <div style={{ ...s.sectionTitle, ...(section.accent ? { color: C.accent } : {}) }}>── {sectionTitle} ─────────────────────────────────────────────</div>}
           <div style={s.blockStack}>{displayBlocks.map((block, blockIndex) => renderBlock(block, `${sectionId}-${blockIndex}`))}</div>
         </section>;
