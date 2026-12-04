@@ -667,8 +667,8 @@
 .huolala-case .case-comparison-stage, .huolala-case .case-comparison-stage * { cursor:ew-resize !important; }
 
 /* Preview Rail: left chapter index, adapted from beUI (MIT). */
-.case-preview-rail {position:fixed;z-index:60;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;width:48px;max-height:calc(100vh - 160px);color:var(--color-text, #777);}
-.case-preview-rail a {display:flex;align-items:center;flex:0 0 40px;width:48px;opacity:.45;text-decoration:none;}
+.case-preview-rail {position:fixed;z-index:60;left:var(--page-gutter);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;width:48px;max-height:calc(100vh - 160px);color:var(--color-text, #777);}
+.case-preview-rail a {display:flex;align-items:center;flex:0 0 40px;width:48px;color:inherit;opacity:.45;text-decoration:none;}
 .case-preview-rail a[aria-current],.case-preview-rail a:hover,.case-preview-rail a:focus-visible {opacity:1;}
 .case-preview-rail a:focus-visible {outline:2px solid currentColor;outline-offset:2px;border-radius:4px;}
 .case-preview-tick {display:block;width:40px;height:2px;background:currentColor;transform-origin:left;transition:transform 240ms cubic-bezier(.2,0,0,1);border-radius:2px;}
@@ -676,3 +676,11 @@
 .case-preview-card strong {font-weight:500;}.case-preview-card p {margin:6px 0 0;opacity:.65;font-size:12px;}
 @media(max-width:1100px) {.case-preview-rail {display:none;}}
 @media(prefers-reduced-motion:reduce) {.case-preview-tick {transition:none;}}
+
+/* Keep every link state neutral rather than inheriting browser link blue. */
+.huolala-case .case-preview-rail {color:#737373;}
+:root[data-theme='dark'] .huolala-case .case-preview-rail {color:#a3a3a3;}
+.huolala-case .case-preview-rail a:link,
+.huolala-case .case-preview-rail a:visited,
+.huolala-case .case-preview-rail a:hover,
+.huolala-case .case-preview-rail a:active {color:inherit;}
