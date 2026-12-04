@@ -523,6 +523,50 @@ function CaseComparison({ media, lang }) {
   </figure>;
 }
 
+function CasePreviewRail({ lang }) {
+  const [items, setItems] = React.useState([]);
+  const [active, setActive] = React.useState('');
+  const [hovered, setHovered] = React.useState(-1);
+  const [focused, setFocused] = React.useState(-1);
+  const selected = hovered >= 0 ? hovered : focused;
+  React.useEffect(() => {
+    const sections = Array.from(document.querySelectorAll('.huolala-case section[id]'));
+    setItems(sections.map(node => ({id:node.id,
+      label:(node.querySelector('h2,h3')?.textContent || node.firstElementChild?.textContent || node.id).replace(/─/g,'').trim().slice(0,64),
+      description:node.querySelector('p')?.textContent?.slice(0,100) || ''})));
+    let frame;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        let current = sections[0];
+        sections.forEach(node => { if (node.getBoundingClientRect().top <= window.innerHeight * .35) current = node; });
+        setActive(current?.id || '');
+      });
+    };
+    update(); window.addEventListener('scroll',update,{passive:true});
+    return () => { window.removeEventListener('scroll',update); cancelAnimationFrame(frame); };
+  }, [lang]);
+  return <nav className="case-preview-rail" aria-label={lang === 'zh' ? '章节导航' : 'Section navigation'} onPointerLeave={() => setHovered(-1)}
+    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(-1); }}>
+    {items.map((item,index) => {
+      const distance = selected < 0 ? Infinity : Math.abs(index-selected);
+      const scale = distance === 0 ? 1 : distance === 1 ? .68 : distance === 2 ? .44 : .25;
+      return <a key={item.id} href={'#'+item.id} aria-label={item.label} aria-current={active === item.id ? 'location' : undefined}
+        onPointerEnter={event => { if(event.pointerType === 'mouse') setHovered(index); }} onFocus={() => setFocused(index)}
+        onClick={event => {
+          event.preventDefault();
+          document.getElementById(item.id)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
+          setActive(item.id);
+        }}>
+        <span className="case-preview-tick" style={{transform:`scaleX(${scale})`}} />
+      </a>;
+    })}
+    {selected >= 0 && items[selected] && <div className="case-preview-card" aria-hidden="true" style={{top:selected*40+20}}>
+      <strong>{items[selected].label}</strong>{items[selected].description && <p>{items[selected].description}</p>}
+    </div>}
+  </nav>;
+}
+
 function CaseFooterReveal({ children }) {
   const footer = React.useRef(null);
   React.useEffect(() => {
@@ -1113,6 +1157,7 @@ function WorkHarborPage() {
 
   return (
     <div ref={rootRef} className={work.className} lang={lang === 'zh' ? 'zh-CN' : 'en'} style={s.wrap}>
+      {work.className === 'huolala-case' && <CasePreviewRail lang={lang} />}
       <svg width="0" height="0" aria-hidden="true" style={{position:'absolute',pointerEvents:'none'}}>
         <defs><filter id="case-neutral-invert" colorInterpolationFilters="sRGB">
           <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="gray" />
