@@ -16,6 +16,21 @@
     * { box-sizing: border-box; }
     #root .case-media-frame, #root .case-placeholder { border: 0 !important; }
     .case-design-pair .case-image-surface { position: relative; overflow: hidden; border-radius: 20px; }
+    #root .case-design-pair { gap: 32px; margin-top: 56px; align-items: start; }
+    .case-exploration-label { margin-bottom: 20px; font: 500 11px/1.5 'JetBrains Mono', monospace; letter-spacing: .12em; color: var(--case-text-secondary, #666); }
+    #root .case-design-pair figcaption { margin-top: 24px; white-space: normal; }
+    #root .case-design-pair figcaption h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.4; font-weight: 500; color: var(--case-text-primary, var(--color-text)); text-wrap: balance; }
+    #root .case-design-pair figcaption p { margin: 0; font-size: 14px; line-height: 1.8; white-space: pre-line; }
+    @media (max-width: 600px) {
+      #root .case-design-pair { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 36px; }
+      .case-exploration-label { margin-bottom: 16px; }
+      #root .case-design-pair figcaption { margin-top: 20px; }
+      #root .case-design-pair figcaption h3 { font-size: 18px; }
+    }
+    #root .case-design-pair .case-image-surface { aspect-ratio: 4 / 5; background: #f5f5f5; }
+    #root .case-design-pair .case-image-surface > img { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; height: auto; clip-path: inset(11% 23% 11% 23% round 16px); }
+    #root .case-single-play-video { background: #f5f5f5; }
+    #root .case-single-play-video video { clip-path: none; object-fit: contain; }
     .case-intent-showcase { position: relative; }
     .freight-content-lens {
       position: absolute; left: 0; top: 0; z-index: 3; width: 172px; height: 172px;
@@ -42,14 +57,14 @@
 <body>
   <div id="root"></div>
   <script src="frames/freight-demo-lens.js?v=1"></script>
-  <script src="frames/freight-ai-case-data.js?v=intent-scenarios-17"></script>
+  <script src="frames/freight-ai-case-data.js?v=remove-outcome-20"></script>
   <script src="frames/huolala-i18n.js?v=1"></script>
   <!-- 共用顶栏与主题色板，须先于页面组件加载 -->
   <script type="text/babel" src="frames/site-topbar.jsx?v=centered-copyright-25"></script>
   <script src="vendor/lottie.min.js"></script>
   <script type="text/babel" src="components/WorkGlassLens.jsx?v=sharp-vector-2"></script>
   <script type="text/babel" src="components/CaseWorkTile.jsx?v=1"></script>
-  <script type="text/babel" src="frames/work-harbor-page.jsx?hover-player-38"></script>
+  <script type="text/babel" src="frames/work-harbor-page.jsx?autoloop-40"></script>
   <script type="text/babel" data-presets="react">
     (function boot() {
       if (!window.React || !window.ReactDOM || !window.WorkHarborPage || !window.SiteTopbar || !window.getAsciiThemePalette) {

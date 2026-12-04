@@ -53,6 +53,8 @@ window.__workCaseData = {
             "alt": "AI 帮找车诊断过程",
             "aspectRatio": "16/9",
             "singlePlay": true,
+            "autoplay": true,
+            "loop": true,
             "radius": 20
           },
           {
@@ -60,10 +62,12 @@ window.__workCaseData = {
             "items": [
               {
                 "src": "assets/works/freight-ai/approach-module.jpg",
+                "title": "独立模块",
                 "caption": "不改动原本呼叫结构，作为独立模块"
               },
               {
                 "src": "assets/works/freight-ai/approach-avatar.jpg",
+                "title": "AI 头像作为视觉中心",
                 "caption": "把 AI 头像作为视觉中心点，\n强调在场感，有更强烈的 AI 托管感，像一个对话框"
               }
             ]
@@ -92,6 +96,8 @@ window.__workCaseData = {
             "alt": "手机端 AI 语音交互演示",
             "aspectRatio": "2048/1148",
             "singlePlay": true,
+            "autoplay": true,
+            "loop": true,
             "radius": 20
           },
           {
@@ -109,18 +115,6 @@ window.__workCaseData = {
             "aspectRatio": "16/9",
             "fit": "contain",
             "radius": 20
-          }
-        ]
-      },
-      {
-        "id": "outcome",
-        "hideTitle": true,
-        "blocks": [
-          {
-            "type": "case-copy",
-            "variant": "feature",
-            "title": "项目总结",
-            "body": "总结设计价值、项目成果与思考。"
           }
         ]
       }
@@ -180,6 +174,8 @@ window.__workCaseData = {
             "alt": "AI-assisted driver matching diagnosis",
             "aspectRatio": "16/9",
             "singlePlay": true,
+            "autoplay": true,
+            "loop": true,
             "radius": 20
           },
           {
@@ -187,10 +183,12 @@ window.__workCaseData = {
             "items": [
               {
                 "src": "assets/works/freight-ai/approach-module.jpg",
+                "title": "Independent module",
                 "caption": "An independent module that preserves the original calling structure."
               },
               {
                 "src": "assets/works/freight-ai/approach-avatar.jpg",
+                "title": "AI avatar as the focal point",
                 "caption": "Centering the AI avatar strengthens its presence and sense of AI-managed assistance, like a conversation."
               }
             ]
@@ -219,6 +217,8 @@ window.__workCaseData = {
             "alt": "Mobile AI voice interaction demo",
             "aspectRatio": "2048/1148",
             "singlePlay": true,
+            "autoplay": true,
+            "loop": true,
             "radius": 20
           },
           {
@@ -236,18 +236,6 @@ window.__workCaseData = {
             "aspectRatio": "16/9",
             "fit": "contain",
             "radius": 20
-          }
-        ]
-      },
-      {
-        "id": "outcome",
-        "hideTitle": true,
-        "blocks": [
-          {
-            "type": "case-copy",
-            "variant": "feature",
-            "title": "Outcome",
-            "body": "Summarize the design value, outcomes, and learnings."
           }
         ]
       }

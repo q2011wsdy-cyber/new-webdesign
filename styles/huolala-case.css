@@ -661,3 +661,7 @@
 .case-intent-phone { position:absolute; width:42.54%; aspect-ratio:496/1034; top:8.59%; left:28.43%; }
 .case-intent-phone video { position:absolute; inset:1.8% 3%; width:94%; height:96.4%; object-fit:cover; border-radius:12%/5.5%; }
 .case-intent-phone img { position:relative; display:block; width:100%; height:auto; pointer-events:none; }
+
+/* Explicit comparison gestures; preserve native vertical page scrolling. */
+.huolala-case .case-comparison-stage { touch-action:pan-y; user-select:none; }
+.huolala-case .case-comparison-stage, .huolala-case .case-comparison-stage * { cursor:ew-resize !important; }

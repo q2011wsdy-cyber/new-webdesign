@@ -188,10 +188,15 @@ const HERO_PORTRAIT_PIXELS = [
 function HeroPortraitBadge() {
   const Surface = window.GlassSurface;
   return <Surface className="hero-portrait-badge">
-    <svg className="hero-portrait-icon" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true" focusable="false">
-      {HERO_PORTRAIT_PIXELS.flatMap((row, y) => Array.from(row).map((pixel, x) =>
-        pixel === '#' ? <rect key={`${x}-${y}`} x={2 + x * 2} y={2 + y * 2} width="1.65" height="1.65" rx=".25" fill="currentColor" /> : null
-      ))}
+    <svg className="hero-portrait-icon" width="38" height="38" viewBox="3 2 32 36" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 7c3-4 8-4 11-1 2 2 4 3 6 3l-1 2c3 0 4 2 4 4M9 9c-5 5-5 11-1 15" />
+        <path d="M12 13c-3 5 0 7 4 5 3-1 4-5 2-6-2 0-2 5 1 6 3 1 7-3 8-6m0 1 3 4" />
+        <path d="M30 19c-2 3-1 5 0 8 0 3-4 6-7 5l-4-1M11 23c-3-3-5 1-1 3l2 1-2 5m12 0-1 4M10 31l12 7M9 32c-4 1-5 7-6 12m19-6c3 2 3 5 4 8" />
+        <path d="m25 23 .5 1m-2 4c1 1 2 1 3 0" />
+      </g>
+      <ellipse cx="20" cy="23" rx="1" ry="1.25" fill="currentColor" />
+      <ellipse cx="28" cy="21.5" rx=".85" ry="1.15" fill="currentColor" />
     </svg>
   </Surface>;
 }

@@ -301,7 +301,7 @@ function CaseSinglePlayVideo({ media, lang }) {
   }, []);
   const label = playing ? (lang === 'en' ? 'Pause' : '暂停') : (lang === 'en' ? 'Play' : '播放');
   return <div className="case-single-play-video" style={{ position: 'relative' }}>
-    <video ref={ref} className="case-media-content" src={media.src} muted playsInline preload="metadata"
+    <video ref={ref} className="case-media-content" src={media.src} autoPlay={Boolean(media.autoplay)} loop={Boolean(media.loop)} muted playsInline preload="metadata"
       aria-label={media.alt} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
       style={{ display: 'block', width: '100%', aspectRatio: media.aspectRatio }} />
     <button type="button" aria-label={label} title={label} onClick={() => {
@@ -470,10 +470,34 @@ function CaseLottie({ media, C }) {
 function CaseComparison({ media, lang }) {
   const [position, setPosition] = React.useState(50);
   const [ratio, setRatio] = React.useState(media.aspectRatio || '2 / 1');
-  const followPointer = event => {
-    if (event.pointerType === 'touch') return;
+  const gesture = React.useRef(null);
+  const move = event => {
+    const g = gesture.current;
+    if (!g || g.id !== event.pointerId) return;
+    const dx = event.clientX - g.x, dy = event.clientY - g.y;
+    if (!g.active && event.pointerType === 'touch') {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+      if (Math.abs(dy) > Math.abs(dx)) { gesture.current = null; return; }
+    }
+    g.active = true;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setPosition(Math.max(0, Math.min(100, (event.clientX - g.left - g.offset) / g.width * 100)));
+  };
+  const start = event => {
+    if (!event.isPrimary || event.button !== 0) return;
     const bounds = event.currentTarget.getBoundingClientRect();
-    setPosition(Math.max(0, Math.min(100, (event.clientX - bounds.left) / bounds.width * 100)));
+    const offset = event.clientX - bounds.left - position / 100 * bounds.width;
+    gesture.current = { id:event.pointerId, x:event.clientX, y:event.clientY,
+      left:bounds.left, width:bounds.width, offset:Math.abs(offset) <= 22 ? offset : 0, active:false };
+    if (event.pointerType !== 'touch') move(event);
+  };
+  const end = event => {
+    const g = gesture.current;
+    if (g && !g.active && event.type === 'pointerup') {
+      setPosition(Math.max(0, Math.min(100, (event.clientX-g.left)/g.width*100)));
+    }
+    gesture.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   };
   const before = media.before || {};
   const after = media.after || {};
@@ -483,7 +507,7 @@ function CaseComparison({ media, lang }) {
     } : undefined} />
     : <div className="case-compare-empty">{lang === 'zh' ? `请在后台上传${side === 'Before' ? '改版前' : '改版后'}界面` : `Upload the ${side.toLowerCase()} image in the editor`}</div>;
   return <figure className="case-scroll-item case-comparison" style={{margin:0}}>
-    <div className="case-comparison-stage" onPointerEnter={followPointer} onPointerMove={followPointer} style={{aspectRatio:ratio, '--compare-position':`${position}%`}}>
+    <div className="case-comparison-stage" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={() => { gesture.current = null; }} style={{aspectRatio:ratio, '--compare-position':`${position}%`}}>
       <div className="case-comparison-layer">{image(after, 'After')}</div>
       <div className="case-comparison-layer case-comparison-before" style={{clipPath:`inset(0 ${100-position}% 0 0)`}}>{image(before, 'Before')}</div>
       <span className="case-compare-label case-compare-label-before">Before</span>
@@ -491,7 +515,7 @@ function CaseComparison({ media, lang }) {
       <div className="case-comparison-divider" aria-hidden="true">
         <span><svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M8 4 4 8l4 4M14 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
       </div>
-      <input className="case-comparison-range" type="range" min="0" max="100" step="0.1" value={position}
+      <input className="case-comparison-range" style={{pointerEvents:"none"}} type="range" min="0" max="100" step="0.1" value={position}
         aria-label={lang === 'zh' ? '左右移动查看改版前后对比' : 'Move left and right to compare before and after'}
         aria-valuetext={`${position}% Before`} onChange={event => setPosition(Number(event.target.value))} />
     </div>
@@ -989,11 +1013,12 @@ function WorkHarborPage() {
     if (type === 'intent-showcase') return <div key={key} className="case-intent-showcase case-scroll-item"><div className="case-intent-scene"><img src={block.scene} alt="通过语音表达货运需求" loading="lazy" /></div><div className="case-intent-stage"><div className="case-intent-phone"><video src={block.src} autoPlay muted loop playsInline preload="metadata" aria-label="AI 语音交互演示" /><img src={block.phone} alt="手机边框" loading="lazy" /></div></div></div>;
     if (type === 'design-pair') return <div key={key} className="case-design-pair">
       {block.items.map((item, index) => <figure key={index} className="case-scroll-item">
+        <div className="case-exploration-label">EXPLORATION {index + 1}</div>
         <div className="case-image-surface">
           <img src={item.src} alt={item.caption} loading="lazy" width="720" height="1080" />
           <CaseLens fit="contain" sourceType="image" compositeBackground />
         </div>
-        <figcaption>{item.caption}</figcaption>
+        <figcaption>{item.title && <h3>{item.title}</h3>}<p>{item.caption}</p></figcaption>
       </figure>)}
     </div>;
     if (type === 'phone-loop') return <CasePhoneLoop key={key} media={block} lang={lang} />;
