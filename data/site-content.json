@@ -20,8 +20,18 @@
         "type": "image"
       }
     },
-    {"id": "freight-ai", "title": "Freight AI Paradigm", "titleZh": "货运 AI 范式", "href": "work-freight-ai.html"},
-    {"id": "uv-print", "title": "UV Printing Creation Tool", "titleZh": "UV 打印创作工具", "placeholder": true}
+    {
+      "id": "freight-ai",
+      "title": "Freight AI Paradigm",
+      "titleZh": "货运 AI 范式",
+      "href": "work-freight-ai.html"
+    },
+    {
+      "id": "uv-print",
+      "title": "UV Printing Creation Tool",
+      "titleZh": "UV 打印创作工具",
+      "href": "work-uv-print.html"
+    }
   ],
   "play": [
     {

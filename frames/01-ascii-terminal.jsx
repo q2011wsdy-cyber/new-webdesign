@@ -719,7 +719,7 @@ function AsciiTerminal() {
   const text = copy[lang] || copy.en;
   const managedWorks = cmsContent && Array.isArray(cmsContent.works)
     ? cmsContent.works
-    : [{ id: '02' }, { id: '01' }, ...[{"id": "freight-ai", "title": "Freight AI Paradigm", "titleZh": "货运 AI 范式", "href": "work-freight-ai.html"}, {"id": "uv-print", "title": "UV Printing Creation Tool", "titleZh": "UV 打印创作工具", "placeholder": true}]];
+    : [{ id: '02' }, { id: '01' }, ...[{"id": "freight-ai", "title": "Freight AI Paradigm", "titleZh": "货运 AI 范式", "href": "work-freight-ai.html"}, {"id": "uv-print", "title": "UV Printing Creation Tool", "titleZh": "UV 打印创作工具", "href": "work-uv-print.html"}]];
   const selectedWorks = managedWorks.map((managed, index) => {
     const id = managed.id;
     const work = text.works.find(item => item.n === id) || {};
@@ -1098,7 +1098,7 @@ function AsciiTerminal() {
             onClick={onWorkClick(w.href)}
             {...linkProbe}
             style={{ textDecoration: 'none', color: 'inherit', display: 'block', cursor: 'none' }}>
-            <AsciiTile {...w} theme={theme} />
+            {w.n === 'uv-print' ? <div className="generic-work-cover" style={{ position: 'relative', aspectRatio: '521 / 605', borderRadius: 30 }}><span aria-hidden="true">UV</span></div> : <AsciiTile {...w} theme={theme} />}
             <div className="work-caption"><h3>{w.t}</h3><p>{w.description}</p></div>
           </a>
         ))}
