@@ -28,12 +28,6 @@ window.__workCaseData = {
             "variant": "feature",
             "title": "项目背景",
             "body": "补充业务背景、用户问题与项目目标。"
-          },
-          {
-            "type": "placeholder",
-            "id": "background-visual",
-            "label": "图片或视频展示位",
-            "aspectRatio": "16/9"
           }
         ]
       },
@@ -149,12 +143,6 @@ window.__workCaseData = {
             "variant": "feature",
             "title": "Background",
             "body": "Describe the business context, user problems, and project goals."
-          },
-          {
-            "type": "placeholder",
-            "id": "background-visual",
-            "label": "Image or video placeholder",
-            "aspectRatio": "16/9"
           }
         ]
       },

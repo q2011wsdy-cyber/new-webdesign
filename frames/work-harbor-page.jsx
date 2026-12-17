@@ -686,9 +686,15 @@ function WorkHarborPage() {
     if (channel) channel.onmessage = load;
     return () => { active = false; clearInterval(timer); channel?.close(); };
   }, []);
-  const rawWork = (window.__workCaseData?.zh?.className === 'huolala-case' && savedCase?.huolala && (lang === 'en'
+  const baseRawWork = (window.__workCaseData?.zh?.className === 'huolala-case' && savedCase?.huolala && (lang === 'en'
     ? window.buildHuolalaEnglish(savedCase.huolala, savedCase.huolalaEnglish?.overrides || {})
     : savedCase.huolala)) || (window.__workCaseData && window.__workCaseData[lang]) || defaultWork;
+  const rawWork = window.__huolalaFreightChapters ? (() => {
+    const summary=[];
+    const sections=[...(baseRawWork.sections || []).filter(section=>!section.id?.startsWith('freight-ai-')), ...window.__huolalaFreightChapters[lang]].map(section=>({...section,blocks:(section.blocks||[]).filter(block=>{if(block.id==='waiting-experience-summary'){summary.push(block);return false;}return true;})}));
+    if(summary.length) sections.push({id:'case-conclusion',hideTitle:true,blocks:summary});
+    return {...baseRawWork,sections};
+  })() : baseRawWork;
   const ui = lang === 'zh'
     ? { overview: '概览', client: '客户', year: '年份', role: '角色', team: '团队', context: '背景', process: '过程', gallery: '画廊', outcome: '成果', credits: '鸣谢', back: '← 返回', allWork: '全部案例' }
     : { overview: 'overview', client: 'Client', year: 'Year', role: 'Role', team: 'Team', context: 'context', process: 'process', gallery: 'gallery', outcome: 'outcome', credits: 'credits', back: '← back', allWork: 'all work' };
@@ -1157,7 +1163,7 @@ function WorkHarborPage() {
   }
 
   return (
-    <div ref={rootRef} className={work.className} lang={lang === 'zh' ? 'zh-CN' : 'en'} style={s.wrap}>
+    <div ref={rootRef} className={[work.className, work.extraClassName].filter(Boolean).join(' ')} lang={lang === 'zh' ? 'zh-CN' : 'en'} style={s.wrap}>
       {work.className === 'huolala-case' && <CasePreviewRail lang={lang} />}
       <svg width="0" height="0" aria-hidden="true" style={{position:'absolute',pointerEvents:'none'}}>
         <defs><filter id="case-neutral-invert" colorInterpolationFilters="sRGB">

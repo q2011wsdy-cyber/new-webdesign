@@ -411,3 +411,41 @@
 
 .work-glass-lens { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; border-radius:inherit; z-index:3; }
 @media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { .work-glass-lens { display:none; } }
+
+/* Branch preview: immersive inspiration hero and horizontal work rail. */
+.home-hero.hero-backdrop{position:relative;display:block;width:100vw;margin-left:calc(50% - 50vw);height:100svh;min-height:640px;padding:0;overflow:hidden;background:#020405;color:#fff;transition:background-color 800ms ease}
+.home-hero.hero-backdrop--coffee{background:#f64983}.home-hero.hero-backdrop--eye{background:#4977f6}
+.hero-backdrop-scenes,.hero-backdrop-scene{position:absolute;inset:0}.hero-backdrop-scene{opacity:0;transform:translateY(20px);transition:opacity 650ms ease,transform 850ms cubic-bezier(.2,.7,.2,1);pointer-events:none}.hero-backdrop-scene.is-active{opacity:1;transform:none}
+.home-hero .hero-copy.hero-backdrop-copy{position:absolute;z-index:2;left:var(--page-gutter);right:var(--page-gutter);top:120px;width:auto;padding:0;transform:none;pointer-events:none;color:#fff}
+.hero-backdrop-copy .hero-lead{font-size:clamp(30px,3.5vw,54px)!important;line-height:1.06!important}.hero-backdrop-copy .hero-description{position:absolute;right:0;top:0;width:240px;margin:0;font-size:18px!important;line-height:1.35!important}
+.hero-backdrop-art{position:absolute;width:min(780px,85vw);height:500px;left:50%;top:47%;transform:translate(-50%,-25%);container-type:inline-size}.hero-backdrop-art .hero-ascii-text{font-size:1.666667cqw;line-height:2cqw;color:#fff}
+.hero-backdrop-caption{position:absolute;top:36%;left:var(--page-gutter);right:var(--page-gutter);margin:0;text-align:center;font:400 clamp(16px,1.8vw,24px)/1.5 var(--font-family-mono);color:#fff}
+.hero-backdrop-controls{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:3}.hero-backdrop-controls button{display:grid;place-items:center;background:none;border:0;color:#fff;width:32px;height:36px;padding:0}.hero-backdrop-controls button span{width:6px;height:6px;border-radius:9px;background:#ffffff65;transition:width 250ms,background 250ms}.hero-backdrop-controls button[aria-pressed=true] span{width:24px;background:#fff}.hero-backdrop-next{position:absolute;bottom:35px;left:var(--page-gutter);font-size:30px;color:#fff;text-decoration:none;z-index:3}
+.work-rail-controls{display:flex;align-items:center;justify-content:space-between;margin:24px 0 20px;font:11px var(--font-family-mono);color:var(--color-fg)}.work-rail-controls>div{display:flex;gap:10px}.work-rail-controls button{width:42px;height:42px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:20px}.work-bento{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:min(48%,560px);gap:32px!important;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:6px 4px 26px;scrollbar-width:thin;scrollbar-color:#9996 transparent}.work-bento>.work-card{scroll-snap-align:start}.work-bento:focus-visible{outline:2px solid #4977f6;outline-offset:8px}
+@media(max-width:720px){.home-hero.hero-backdrop{min-height:680px}.home-hero .hero-copy.hero-backdrop-copy{top:110px}.hero-backdrop-copy .hero-description{position:static;width:min(300px,100%);margin-top:22px;font-size:15px!important}.hero-backdrop-art{width:115vw;top:54%;height:350px}.hero-backdrop-caption{top:44%;font-size:15px}.work-bento{grid-auto-columns:85%;gap:20px!important}.hero-backdrop-controls{bottom:28px}}
+@media(prefers-reduced-motion:reduce){.hero-backdrop,.hero-backdrop-scene,.hero-backdrop-controls button span{transition:none!important}.hero-backdrop-scene{transform:none}}
+.hero-backdrop-caption{top:31%}.hero-backdrop-art{top:55%}
+@media(max-width:720px){.hero-backdrop-caption{top:37%}.hero-backdrop-art{top:61%}}
+
+/* Two full-screen chapters; the color continues through their shared edge. */
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:0}
+.home-hero.hero-backdrop{height:100svh;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;overflow:clip}
+.hero-backdrop::after{content:'';position:absolute;inset:auto 0 0;height:100px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--color-bg,#fff));z-index:1}
+.hero-backdrop-controls,.hero-backdrop-next{z-index:3;bottom:45px}
+.work-screen{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);height:100svh;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:0!important;padding:100px 0 30px;display:flex;flex-direction:column;gap:28px;overflow:clip}
+.work-screen::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-1px;height:140px;background:linear-gradient(to bottom,var(--color-bg,#fff),transparent);pointer-events:none}
+.work-screen .home-section-heading{margin:0!important;padding:0 var(--page-gutter)!important;flex:none}
+.work-screen .home-section-heading svg{width:125px!important;height:auto}
+.work-drag-wrap{position:relative;min-height:0;flex:1;display:flex}
+.work-screen .work-bento{width:100%;box-sizing:border-box;min-height:0;align-items:start;grid-auto-columns:calc((100vw - var(--page-gutter) - 80px) / 2.25);padding:4px var(--page-gutter) 24px!important;gap:28px!important;scroll-padding-left:var(--page-gutter);scrollbar-width:none;touch-action:pan-x pan-y;user-select:none}
+.work-bento::-webkit-scrollbar{display:none}.work-bento.is-dragging{scroll-snap-type:none!important;scroll-behavior:auto!important}
+.work-screen .work-card{width:100%;height:auto;max-height:100%;opacity:1!important;transform:none!important;visibility:visible!important}
+.work-screen .work-tile,.work-screen .generic-work-cover{height:min(calc(100svh - 260px),calc((100vw - var(--page-gutter) - 80px) / 2.25 * 1.16))!important;min-height:0!important;aspect-ratio:auto!important;border-radius:28px!important}
+.work-screen .work-caption{margin-top:14px}.work-screen .work-caption h3{font-size:16px}.work-screen .work-caption p{font-size:12px}
+.work-drag-cursor{position:fixed;transform:translate(-50%,-50%);z-index:250;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:10px;width:108px;height:52px;border-radius:40px;background:#ffffffdc;backdrop-filter:blur(14px);color:#151515;border:1px solid #ffffff80;font:16px var(--font-family-mono);box-shadow:0 6px 30px #0002;transition:width 150ms,background 150ms}.work-drag-cursor span{font-size:10px;white-space:nowrap}.work-drag-cursor.is-dragging{background:#161616e8;color:#fff;width:118px}
+body:has(.work-drag-cursor) .work-glass-lens{display:none}body:has(.work-drag-cursor) .work-tile{transform:none!important}
+@media(max-width:720px){.work-screen{padding-top:98px;gap:24px}.work-screen .work-bento{grid-auto-columns:78vw;gap:18px!important}.work-screen .work-tile,.work-screen .generic-work-cover{height:min(58svh,92vw)!important}.work-screen .home-section-heading svg{width:105px!important}.hero-backdrop::after{height:80px}}
+@media(pointer:coarse){.work-drag-cursor{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.work-drag-cursor{transition:none}}
+body:has(.work-drag-cursor) .site-block-cursor{display:none!important}
+.work-drag-cursor span{display:inline!important;width:auto!important;height:auto!important;background:none!important;border-radius:0!important;color:inherit!important;opacity:1!important}

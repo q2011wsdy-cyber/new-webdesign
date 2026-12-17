@@ -187,151 +187,112 @@ const HERO_PORTRAIT_PIXELS = [
 ];
 function HeroPortraitBadge() {
   const Surface = window.GlassSurface;
+  const rows = [
+    '      #####      ',
+    '    #########    ',
+    '   ###########   ',
+    '   ###########   ',
+    '  #####  ######  ',
+    '  ###      ####  ',
+    '  ##         ##  ',
+    '  #           #  ',
+    '  #   #   #   #  ',
+    '  #           #  ',
+    '  #           #  ',
+    '   #   ###   #   ',
+    '   #         #   ',
+    '    ##     ##    ',
+    '      #####      ',
+    '      #   #      ',
+    '    ###   ###    ',
+    '  ##   ###   ##  ',
+    ' ##           ## ',
+  ];
   return <Surface className="hero-portrait-badge">
-    <svg className="hero-portrait-icon" width="38" height="38" viewBox="3 2 32 36" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 7c3-4 8-4 11-1 2 2 4 3 6 3l-1 2c3 0 4 2 4 4M9 9c-5 5-5 11-1 15" />
-        <path d="M12 13c-3 5 0 7 4 5 3-1 4-5 2-6-2 0-2 5 1 6 3 1 7-3 8-6m0 1 3 4" />
-        <path d="M30 19c-2 3-1 5 0 8 0 3-4 6-7 5l-4-1M11 23c-3-3-5 1-1 3l2 1-2 5m12 0-1 4M10 31l12 7M9 32c-4 1-5 7-6 12m19-6c3 2 3 5 4 8" />
-        <path d="m25 23 .5 1m-2 4c1 1 2 1 3 0" />
-      </g>
-      <ellipse cx="20" cy="23" rx="1" ry="1.25" fill="currentColor" />
-      <ellipse cx="28" cy="21.5" rx=".85" ry="1.15" fill="currentColor" />
+    <svg className="hero-portrait-icon" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      {rows.flatMap((row,y)=>Array.from(row).flatMap((cell,x)=>{
+        if(cell!=='#') return [];
+        const noise = Math.sin(x*127.1+y*311.7)*43758.5453;
+        const grain = noise-Math.floor(noise);
+        return <circle key={`${x}-${y}`} cx={5.6+x*1.8+(grain-.5)*.28} cy={3.8+y*1.8+Math.sin(x*3+y*7)*.12} r={.59+grain*.2} fill="currentColor" opacity={.72+grain*.28}/>;
+      }))}
     </svg>
   </Surface>;
 }
 
-function AsciiHeroSection({ lang, children }) {
-  const section = React.useRef(null);
-  const quickScroll = React.useRef(0);
-  const [reduced, setReduced] = React.useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  React.useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(media.matches);
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
-  React.useEffect(() => {
-    const root = section.current;
-    if (reduced) return;
-    const cards = Array.from(root.querySelectorAll('.hero-stack-card'));
-    const copy = root.querySelector('.hero-stack-copy');
-    let frame = 0;
-    const clamp = n => Math.max(0, Math.min(1, n));
-    const ease = n => n * n * (3 - 2 * n);
-    const render = () => {
-      frame = 0;
-      root.style.setProperty('--hero-viewport-width', `${document.documentElement.clientWidth}px`);
-      const vh = window.innerHeight;
-      const progress = Math.max(0, -root.getBoundingClientRect().top / vh);
-      const entry = ease(clamp(progress / .8));
-      const cardTop = cards[0].offsetTop;
-      const stackGap = window.innerWidth <= 720 ? 28 : 40;
-      const lift = Math.max(0, cardTop - Math.max(90, (vh - cards[0].offsetHeight) / 2));
-      cards.forEach((card, i) => {
-        const exit = ease(clamp((progress - .8 - i * .8) / .8));
-        const isLast = i === cards.length - 1;
-        // Add a short upward pop as Work follows the releasing sticky stage.
-        const lastExit = ease(clamp((progress - 3.05) / .55));
-        const depth = Math.max(0, i - Math.max(0, (progress - .8) / .8));
-        const y = -lift * entry - depth * stackGap - (isLast ? lastExit * vh * .65 : exit * (vh + card.offsetHeight));
-        const scale = 1 - Math.min(3, depth) * .07;
-        card.style.transform = `translate(-50%, ${y}px) scale(${scale}) rotate(${(isLast ? lastExit : exit) * -5}deg)`;
-        card.style.opacity = '1';
-        card.style.visibility = !isLast && exit >= 1 ? 'hidden' : 'visible';
-      });
-      // Only fade text when a card approaches its actual horizontal and vertical bounds.
-      const textBounds = Array.from(copy.querySelectorAll('.hero-lead, .hero-description')).map(el => el.getBoundingClientRect());
-      let copyOpacity = 1;
-      cards.forEach(card => {
-        if (card.style.visibility === 'hidden') return;
-        const bounds = card.getBoundingClientRect();
-        textBounds.forEach(text => {
-          const horizontalOverlap = bounds.left < text.right && bounds.right > text.left;
-          if (horizontalOverlap && bounds.bottom > text.top - 24 && bounds.top < text.bottom + 24) {
-            copyOpacity = Math.min(copyOpacity, 1 - ease(clamp((text.bottom + 24 - bounds.top) / 48)));
-          }
-        });
-      });
-      copy.style.opacity = String(copyOpacity);
-      copy.style.visibility = copyOpacity === 0 ? 'hidden' : 'visible';
-      const arrow = root.querySelector('.hero-stack-arrow');
-      const lastBounds = cards[cards.length - 1].getBoundingClientRect();
-      const works = document.getElementById('works');
-      const worksGap = works ? works.getBoundingClientRect().top - arrow.getBoundingClientRect().bottom : Infinity;
-      const arrowOpacity = Math.min(
-        1 - ease(clamp((32 - lastBounds.bottom) / 64)),
-        ease(clamp((worksGap - 32) / 64))
-      );
-      arrow.style.opacity = String(arrowOpacity);
-      arrow.style.visibility = arrowOpacity === 0 ? 'hidden' : 'visible';
-
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(render); };
-    window.addEventListener('scroll', schedule, {passive: true});
-    window.addEventListener('resize', schedule);
-    render();
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
-  }, [reduced]);
-  React.useEffect(() => {
-    const stop = () => { cancelAnimationFrame(quickScroll.current); quickScroll.current = 0; window.__heroQuickScrollActive = false; };
-    window.addEventListener('wheel', stop, {passive: true});
-    window.addEventListener('touchstart', stop, {passive: true});
-    window.addEventListener('keydown', stop);
-    return () => { stop(); window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); window.removeEventListener('keydown', stop); };
-  }, []);
-  const onArrowClick = event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    cancelAnimationFrame(quickScroll.current);
-    const root = section.current;
-    const works = document.getElementById('works');
-    const startY = window.scrollY;
-    const rootY = root.getBoundingClientRect().top + startY;
-    const destination = works.getBoundingClientRect().top + startY - 80;
-    if (reduced) { window.scrollTo(0, destination); history.replaceState(null, '', '#works'); return; }
-    const vh = window.innerHeight;
-    const stops = [.8, 1.6, 2.4, 3.05].map(p => rootY + p * vh).concat(destination).filter(y => y > startY + 1 && y <= destination);
-    if (!stops.length) return;
-    window.__heroQuickScrollActive = true;
-    let phase = 0, phaseStart, from = startY;
-    const tick = now => {
-      if (phaseStart === undefined) phaseStart = now;
-      const duration = phase === 0 && startY < rootY + vh * .5 ? 340 : phase === stops.length - 1 ? 320 : 210;
-      const t = Math.min(1, (now - phaseStart) / duration);
-      const eased = t * t * (3 - 2 * t);
-      window.scrollTo(0, from + (stops[phase] - from) * eased);
-      if (t === 1) {
-        from = stops[phase++]; phaseStart = now;
-        if (phase === stops.length) { quickScroll.current = 0; window.__heroQuickScrollActive = false; history.replaceState(null, '', '#works'); return; }
-      }
-      quickScroll.current = requestAnimationFrame(tick);
-    };
-    quickScroll.current = requestAnimationFrame(tick);
+function WorkDragRail({ children, className, lang }) {
+  const rail = React.useRef(null);
+  const gesture = React.useRef(null);
+  const blockClick = React.useRef(false);
+  const [cursor, setCursor] = React.useState(null);
+  const [dragging, setDragging] = React.useState(false);
+  const finish = () => {
+    if (!gesture.current) return;
+    const moved = gesture.current.moved;
+    gesture.current = null;
+    setDragging(false);
+    if (moved) {
+      const el = rail.current;
+      const step = el.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap);
+      el.scrollTo({left:Math.round(el.scrollLeft / step) * step, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }
   };
+  return <div className="work-drag-wrap">
+    <div ref={rail} tabIndex="0" role="region" aria-label={lang === 'en' ? 'Drag to browse selected work' : '拖拽浏览案例'} className={className + (dragging ? ' is-dragging' : '')}
+      onDragStart={event=>event.preventDefault()}
+      onPointerDown={event=>{
+        if(event.pointerType !== 'mouse' || event.button !== 0) return;
+        blockClick.current=false;
+        gesture.current={x:event.clientX, scroll:rail.current.scrollLeft,moved:false,id:event.pointerId};
+      }}
+      onPointerMove={event=>{
+        if(event.pointerType==='mouse') setCursor({x:event.clientX,y:event.clientY});
+        const g=gesture.current;if(!g)return;
+        const delta=event.clientX-g.x;
+        if(Math.abs(delta)>6&&!g.moved){g.moved=true;blockClick.current=true;setDragging(true);rail.current.setPointerCapture(g.id);}
+        if(g.moved){event.preventDefault();rail.current.scrollLeft=g.scroll-delta;}
+      }}
+      onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
+      onPointerLeave={()=>{if(!gesture.current)setCursor(null);}}
+      onClickCapture={event=>{if(blockClick.current){event.preventDefault();event.stopPropagation();blockClick.current=false;}}}
+      onKeyDown={event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();rail.current.scrollBy({left:(event.key==='ArrowRight'?1:-1)*rail.current.firstElementChild.getBoundingClientRect().width,behavior:'smooth'});}}}>
+      {children}
+    </div>
+    {cursor&&<div className={'work-drag-cursor'+(dragging?' is-dragging':'')} style={{left:cursor.x,top:cursor.y}} aria-hidden="true">← <span>{dragging ? (lang==='en'?'DRAGGING':'拖动中') : (lang==='en'?'DRAG':'拖拽')}</span> →</div>}
+  </div>;
+}
+
+function AsciiHeroSection({ lang, children }) {
+  const [active, setActive] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+  const [reduced, setReduced] = React.useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const slides = [HERO_SLIDES[2], HERO_SLIDES[1], HERO_SLIDES[0]];
-  return (
-    <section ref={section} id="about" className={`home-hero hero-stack-section${reduced ? ' is-reduced' : ''}`}>
-      <div className="hero-stack-sticky">
-        <div className="hero-copy hero-stack-copy">{children}</div>
-        <a className="hero-scroll-cue hero-stack-arrow" href="#works" onClick={onArrowClick} aria-label={lang === 'en' ? 'View selected work' : '查看作品'}>
-          <svg className="hero-scroll-dots" width="37" height="53" viewBox="0 0 37 53" aria-hidden="true">
-            {[[18.08,2.08],[18.08,10.08],[18.08,18.08],[18.08,26.08],[18.08,34.08],[2.08,34.08],[10.08,42.08],[18.08,50.08],[26.08,42.08],[34.08,34.08]].map(([cx,cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.08" fill="currentColor" />)}
-          </svg>
-        </a>
-        <div className="hero-card-stack" aria-label={lang === 'en' ? 'Creative inspirations' : '创作灵感'}>
-          {slides.map((slide, index) => <article key={slide.id} className={`hero-stack-card hero-stack-card--${slide.id}`} style={{zIndex: 4 - index, '--stack-depth': index}}>
-            <p className="hero-card-caption">{slide[lang]}</p>
-            <div className="hero-card-art"><HeroAsciiArt id={slide.id} label={slide.alt} art={HERO_ART_LAYOUT[slide.id].art} /></div>
-          </article>)}
-          <article className="hero-stack-card hero-stack-card--placeholder" style={{zIndex: 1, '--stack-depth': 3}} aria-label={lang === 'en' ? 'Illustration placeholder' : '插图占位'}>
-            <span className="hero-card-placeholder" aria-hidden="true">super.#%*&</span>
-            <p className="hero-card-caption">{lang === 'en' ? 'More to explore.' : '还有更多，待探索。'}</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  );
+  React.useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => setReduced(media.matches);
+    media.addEventListener('change', change);
+    return () => media.removeEventListener('change', change);
+  }, []);
+  React.useEffect(() => {
+    if (paused || reduced) return;
+    const timer = setInterval(() => setActive(value => (value + 1) % slides.length), 5000);
+    return () => clearInterval(timer);
+  }, [paused, reduced, active]);
+  React.useEffect(() => {document.documentElement.style.setProperty('--hero-current-color', ['#020405','#f64983','#4977f6'][active]);}, [active]);
+  return <section id="about" className={'home-hero hero-backdrop hero-backdrop--' + slides[active].id}>
+    <div className="hero-backdrop-scenes" aria-label={lang === 'en' ? 'Creative inspirations' : '创作灵感'}>
+      {slides.map((slide, index) => <article key={slide.id} className={'hero-backdrop-scene' + (index === active ? ' is-active' : '')} aria-hidden={index !== active}>
+        <div className="hero-backdrop-art"><HeroAsciiArt id={slide.id} label={slide.alt} art={HERO_ART_LAYOUT[slide.id].art}/></div>
+        <p className="hero-backdrop-caption">{slide[lang]}</p>
+      </article>)}
+    </div>
+    <div className="hero-copy hero-backdrop-copy">{children}</div>
+    <div className="hero-backdrop-controls">
+      {slides.map((slide,index) => <button type="button" key={slide.id} aria-label={(lang === 'en' ? 'Show ' : '显示：') + slide[lang]} aria-pressed={index===active} onClick={()=>setActive(index)}><span/></button>)}
+      <button className="hero-backdrop-pause" type="button" onClick={()=>setPaused(value=>!value)} aria-label={paused ? '播放' : '暂停'}>{paused ? '▶' : 'Ⅱ'}</button>
+    </div>
+    <a className="hero-backdrop-next" href="#works" aria-label={lang === 'en' ? 'View selected work' : '查看作品'}>↓</a>
+  </section>;
 }
 
 function HeroDecodeText({ text, className, delay = 0, duration = 760 }) {
@@ -567,7 +528,7 @@ function AsciiTerminal() {
     const el = rootRef.current;
     if (!el) return;
     const onMove = (e) => {
-      setCur(c => ({ ...c, x: e.clientX, y: e.clientY, visible: true, mode: e.target.closest('.work-tile') ? 'case' : (c.mode === 'case' ? 'link' : c.mode) }));
+      setCur(c => ({ ...c, x: e.clientX, y: e.clientY, visible: true, mode: e.target.closest('.work-drag-wrap') ? 'case' : (c.mode === 'case' ? 'link' : c.mode) }));
     };
     const onLeave = () => setCur(c => ({ ...c, visible: false }));
     el.addEventListener('mousemove', onMove);
@@ -719,7 +680,7 @@ function AsciiTerminal() {
   const text = copy[lang] || copy.en;
   const managedWorks = cmsContent && Array.isArray(cmsContent.works)
     ? cmsContent.works
-    : [{ id: '02' }, { id: '01' }, ...[{"id": "freight-ai", "title": "Freight AI Paradigm", "titleZh": "货运 AI 范式", "href": "work-freight-ai.html"}, {"id": "uv-print", "title": "UV Printing Creation Tool", "titleZh": "UV 打印创作工具", "href": "work-uv-print.html"}]];
+    : [{ id: '02' }, { id: '01' }, ...[{"id": "uv-print", "title": "UV Printing Creation Tool", "titleZh": "UV 打印创作工具", "href": "work-uv-print.html"}, {"id": "uvpinter", "title": "uvpinter", "titleZh": "uvpinter", "href": "work-uvpinter.html"}]];
   const selectedWorks = managedWorks.map((managed, index) => {
     const id = managed.id;
     const work = text.works.find(item => item.n === id) || {};
@@ -730,7 +691,7 @@ function AsciiTerminal() {
       t: (lang === 'zh' && managed.titleZh) || managed.title || work.t || 'New case',
       placeholder: managed.placeholder && !managed.href && id !== 'freight-ai',
       href: managed.href || (id === 'freight-ai' ? 'work-freight-ai.html' : work.href) || '#',
-      cover: managed.cover || null,
+      cover: managed.cover || (id === 'uv-print' ? { src: 'assets/works/uv-print/home-cover.jpg', type: 'image' } : null),
       img: `assets/home/${id === '02' ? 'pimax-screen' : 'huolala'}.webp`,
       description: managed.description || (id === '02'
         ? (lang === 'zh' ? '智能灯串的数字体验设计' : 'A smart light string experience.')
@@ -739,18 +700,6 @@ function AsciiTerminal() {
           : ''),
     };
   });
-  const defaultPlayItems = [
-    ['controller', 'Game controller study', 166], ['laptop', 'Website design study', 206],
-    ['wallet', 'Digital wallet concept', 166], ['type', 'Experimental typography', 166],
-    ['tiles', 'Colorful interface experiments', 166], ['dashboard', 'Dashboard interface', 166],
-    ['gradient', 'Gradient and color exploration', 208], ['controls', 'Soft interface controls', 208],
-    ['tiles', 'Colorful interface experiments', 166], ['dashboard', 'Dashboard interface', 166],
-    ['gradient', 'Gradient and color exploration', 208], ['controls', 'Soft interface controls', 208],
-  ].map(([src, alt, height]) => ({ src: `assets/play/${src}.webp`, alt, type: 'image', height }));
-  const playItems = cmsContent && Array.isArray(cmsContent.play) && cmsContent.play.length
-    ? cmsContent.play.slice(0, 12)
-    : defaultPlayItems;
-  const playColumns = [0, 1, 2, 3].map(column => playItems.filter((_, index) => index % 4 === column));
 
   const writings = [
     ['On the slow web', '6 min', '2025.03'],
@@ -1036,9 +985,9 @@ function AsciiTerminal() {
         </div>
       </AsciiHeroSection>
 
+      <section id="works" className="work-screen">
       {/* Works — published cases, Pimax followed by Huolala */}
       <div
-        id="works"
         className="home-section-heading home-scroll-item">
         <svg
           width="181"
@@ -1082,7 +1031,7 @@ function AsciiTerminal() {
           ))}
         </svg>
       </div>
-      <div className={`work-bento${leavingCase ? ' is-transitioning' : ''}${returnedFromCase ? ' is-returning' : ''}`}>
+      <WorkDragRail lang={lang} className={`work-bento${leavingCase ? ' is-transitioning' : ''}${returnedFromCase ? ' is-returning' : ''}`}>
         {selectedWorks.map(w => w.placeholder ? (
           <article key={w.n} className="work-card home-scroll-item">
             <div className="generic-work-cover" style={{ position: 'relative', aspectRatio: '521 / 605', borderRadius: 30 }}>
@@ -1098,24 +1047,11 @@ function AsciiTerminal() {
             onClick={onWorkClick(w.href)}
             {...linkProbe}
             style={{ textDecoration: 'none', color: 'inherit', display: 'block', cursor: 'none' }}>
-            {w.n === 'uv-print' ? <div className="generic-work-cover" style={{ position: 'relative', aspectRatio: '521 / 605', borderRadius: 30 }}><span aria-hidden="true">UV</span></div> : <AsciiTile {...w} theme={theme} />}
+            <window.CaseWorkTile {...w} theme={theme} />
             <div className="work-caption"><h3>{w.t}</h3><p>{w.description}</p></div>
           </a>
         ))}
-      </div>
-      <section id="play" className="play-section" aria-labelledby="play-heading">
-        <h2 id="play-heading" className="home-section-heading home-scroll-item">
-          <img className="play-wordmark" src="assets/play/play.svg?v=monochrome-1" width="180" height="53" alt="Play" />
-        </h2>
-        <div className="play-grid">
-          {playColumns.map((column, index) => (
-            <div className="play-column" key={index}>
-              {column.map((item, row) => (
-                <PlayMedia key={`${item.src}-${row}`} item={item} />
-              ))}
-            </div>
-          ))}
-        </div>
+      </WorkDragRail>
       </section>
       <div className={`case-transition-veil${leavingCase ? ' is-visible' : ''}`} aria-hidden="true" />
 
@@ -1211,7 +1147,7 @@ function AsciiTerminal() {
       )}
 
       {/* Custom block cursor */}
-      <div style={{ ...cursorBlock, opacity: cur.mode === 'case' ? 0 : cursorBlock.opacity }} />
+      <div className="site-block-cursor" style={{ ...cursorBlock, opacity: cursorBlock.opacity, display: cur.mode === 'case' ? 'none' : undefined }} />
 
     </div>
   );
