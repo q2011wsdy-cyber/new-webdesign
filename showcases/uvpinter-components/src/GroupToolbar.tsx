@@ -1,0 +1,3 @@
+import type {FabricObject} from 'fabric';
+import {FloatingSurface} from './ui/FloatingSurface';
+export function GroupToolbar({onUngroup,object}:{onUngroup:()=>void;object?:FabricObject}){return <FloatingSurface anchorObject={object} shape="pill" elevation="low" className="image-toolbar group-toolbar" role="toolbar" aria-label="编组操作"><button aria-label="解组" onClick={onUngroup}><svg strokeWidth="1.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M14 3h7v7M3 14v7h7" strokeDasharray="2 2"/></svg><span>解组</span></button></FloatingSurface>}

@@ -1,0 +1,18 @@
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {ActiveSelection,Canvas,FabricImage,FabricObject,Group} from 'fabric';
+import type {ObjectAction} from './useObjectActions';
+type Props={x:number;y:number;target:FabricObject|null;canvas:Canvas;clipboardReady:boolean;onAction:(action:ObjectAction)=>void;onClose:()=>void};
+export function ObjectContextMenu({x,y,target,canvas,clipboardReady,onAction,onClose}:Props){
+ const root=useRef<HTMLDivElement>(null);const [position,setPosition]=useState({x,y});
+ const active=target instanceof ActiveSelection?target.getObjects():target?[target]:[];const all=canvas.getObjects(),indices=active.map(o=>all.indexOf(o));const has=active.length>0,atFront=has&&indices.every(i=>i>=all.length-active.length),atBack=has&&indices.every(i=>i<active.length);
+ const groups:Array<Array<{label:string;shortcut:string;action:ObjectAction;disabled?:boolean}>>=[
+  [{label:'复制',shortcut:'⌘ + C',action:'copy',disabled:!has},{label:'剪切',shortcut:'⌘ + X',action:'cut',disabled:!has},{label:'粘贴',shortcut:'⌘ + V',action:'paste',disabled:!clipboardReady},{label:'复制并粘贴',shortcut:'⌘ + D',action:'duplicate',disabled:!has},{label:'删除',shortcut:'退格',action:'delete',disabled:!has}],
+  [{label:'移至最前',shortcut:'⌘ + ⇧ + ]',action:'front',disabled:!has||atFront},{label:'上移一层',shortcut:']',action:'forward',disabled:!has||atFront},{label:'下移一层',shortcut:'[',action:'backward',disabled:!has||atBack},{label:'移至最后',shortcut:'⌘ + ⇧ + [',action:'back',disabled:!has||atBack}],
+  [{label:target instanceof Group&&!(target instanceof ActiveSelection)?'取消编组':'建组',shortcut:'⌘ + G',action:'group',disabled:!has},{label:'替换图像',shortcut:'',action:'replace',disabled:!(target instanceof FabricImage)}],
+  [{label:'显示 / 隐藏',shortcut:'⌘ + ⌥ + H',action:'visibility',disabled:!has},{label:'锁定 / 解锁',shortcut:'⌘ + ⌥ + L',action:'lock',disabled:!has}],
+  [{label:'水平翻转',shortcut:'⇧ + H',action:'flipX',disabled:!has},{label:'垂直翻转',shortcut:'⇧ + V',action:'flipY',disabled:!has},{label:'转换为轮廓',shortcut:'',action:'outline',disabled:!target||target instanceof ActiveSelection}]
+ ];
+ useLayoutEffect(()=>{const rect=root.current!.getBoundingClientRect();setPosition({x:Math.max(8,Math.min(x,window.innerWidth-rect.width-8)),y:Math.max(8,Math.min(y,window.innerHeight-rect.height-8))});root.current?.focus()},[x,y]);
+ useEffect(()=>{const close=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))onClose()};const leave=()=>onClose();document.addEventListener('pointerdown',close);window.addEventListener('resize',leave);window.addEventListener('blur',leave);window.addEventListener('wheel',leave,{passive:true});return()=>{document.removeEventListener('pointerdown',close);window.removeEventListener('resize',leave);window.removeEventListener('blur',leave);window.removeEventListener('wheel',leave)}},[onClose]);
+ return <div ref={root} className="object-context-menu" role="menu" aria-label="素材右键菜单" tabIndex={-1} style={{left:position.x,top:position.y}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{const items=[...e.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];const current=items.indexOf(document.activeElement as HTMLButtonElement);if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();items[e.key==='Home'?0:e.key==='End'?items.length-1:(current+(e.key==='ArrowDown'?1:-1)+items.length)%items.length]?.focus()}if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();e.stopPropagation();onClose()}}}>{groups.map((group,i)=><div className="context-menu-group" key={i}>{group.map(item=><button key={item.action} role="menuitem" disabled={item.disabled} onClick={()=>onAction(item.action)}><span>{item.label}</span><kbd>{item.shortcut}</kbd></button>)}</div>)}</div>
+}

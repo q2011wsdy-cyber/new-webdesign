@@ -1,0 +1,2 @@
+import {SidePanel} from './SidePanel';
+export function AiPanelSkeleton(){return <SidePanel title="AI 对话" className="ai-image-panel ai-chat-dock ai-panel-skeleton" aria-label="正在加载AI 对话" aria-busy="true"><div className="ai-skeleton-content"><div className="ai-skeleton-avatar skeleton-block"/><div className="ai-skeleton-title skeleton-block"/><div className="ai-skeleton-cards">{[0,1,2].map(i=><div key={i} className="skeleton-block"/>)}</div></div><div className="ai-skeleton-composer skeleton-block"/></SidePanel>}

@@ -10,6 +10,7 @@ function WorkCover({ n, img, t, cover, theme, decorative = false }) {
     <div className="pimax-screen-bottom"><img src="assets/home/pimax-screen.webp" alt="" draggable={false} /></div>
   </div>;
   if (n === '01') return <img className="huolala-cover" src={img} alt={decorative ? '' : t} draggable={false} />;
+  if (n === 'uvpinter') return <img className="work-upload-cover" src="assets/works/uvpinter/workspace-monitor-2k.png" alt={decorative ? '' : t} draggable={false} style={{ objectFit: 'contain', background: '#d4d4d4' }} />;
   const light = theme === 'light';
   const label = (n === 'freight-ai' ? '货运' : n === 'uvpinter' ? 'uvpinter' : String(t || 'New case').slice(0, 2)).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
   const artwork = `<svg xmlns="http://www.w3.org/2000/svg" width="521" height="605" viewBox="0 0 521 605"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${light ? '#ededeb' : '#252525'}"/><stop offset="1" stop-color="${light ? '#d6d6d2' : '#0c0c0c'}"/></linearGradient></defs><path fill="url(#bg)" d="M0 0h521v605H0z"/><text x="260.5" y="302.5" text-anchor="middle" dominant-baseline="central" fill="${light ? '#242424' : '#d8d8d8'}" font-family="serif" font-size="${n === 'uvpinter' ? 64 : 88}" font-weight="500" letter-spacing="${n === 'uvpinter' ? -2 : -5.28}">${label}</text></svg>`;
@@ -45,7 +46,7 @@ function CaseWorkTile({ pat, t, img, n, cover, theme }) {
     aspectRatio: '521/605', position: 'relative', overflow: 'hidden',
   }}>
     <WorkCover n={n} img={img} t={t} cover={cover} theme={theme} />
-    <window.WorkGlassLens key={cover?.src || img || n} />
+    <window.WorkGlassLens key={cover?.src || img || n} fit={n === 'uvpinter' && !cover?.src ? 'contain' : 'cover'} />
   </div>;
 }
 window.CaseWorkTile = CaseWorkTile;

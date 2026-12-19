@@ -1,0 +1,9 @@
+.ui-process-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+:root .ui-process-modes>button{background:#fff;border:1px solid rgba(11,18,23,.08);color:#0b1217;box-shadow:none;border-radius:8px;min-height:30px;padding:0 8px;font-size:12px;font-weight:400;line-height:16px;transition:color .12s ease;filter:none}
+:root .ui-process-modes>button[aria-pressed=true]{background:#fff;border-color:var(--ui-accent,#00aeff);color:var(--ui-accent,#00aeff);box-shadow:none}
+:root .ui-process-modes>button:hover:not(:disabled),:root .ui-process-modes>button:active:not(:disabled){background:#fff;color:#68747d;filter:none;box-shadow:none}
+:root .ui-process-modes>button[aria-pressed=true]:hover:not(:disabled){color:color-mix(in srgb,var(--ui-accent,#00aeff) 65%,white)}
+.ui-process-modes>button:disabled{cursor:default;opacity:.4}
+:root .ui-process-modes>button:not([aria-pressed=true]){background:var(--control,#f9f9f9);border-color:transparent;box-shadow:var(--control-shadow)}
+:root .ui-process-modes>button:not([aria-pressed=true]):is(:hover,:active):not(:disabled){background:var(--control,#f9f9f9);box-shadow:var(--control-shadow);color:#68747d;filter:none}
+:root .ui-process-modes>button[aria-pressed=true],:root .ui-process-modes>button[aria-pressed=true]:is(:hover,:active):not(:disabled){background:var(--control,#f9f9f9)}

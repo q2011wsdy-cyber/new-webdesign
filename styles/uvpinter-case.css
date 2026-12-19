@@ -1,3 +1,12 @@
 /* uvpinter overview typography. */
 .uvpinter-case #overview h1{letter-spacing:-.055em!important;font-size:clamp(36px,5vw,64px)!important;font-weight:400!important}
 .uvpinter-case #overview .case-overview-intro{max-width:680px}
+.uvpinter-case #overview:has(.case-project-link) .case-overview-intro{margin-bottom:20px!important}
+.uvpinter-case .case-project-link{display:flex;align-items:center;gap:6px;width:max-content;margin:0 0 18px;color:var(--color-fg);font-size:14px;line-height:1.6;text-decoration:none}
+.uvpinter-case .case-project-link span:first-child{text-decoration:underline;text-underline-offset:4px}
+.uvpinter-case .case-project-link:hover{color:var(--color-dim)}
+.uvpinter-case .case-project-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Rounded masks also crop the thin black edges baked into the recordings. */
+.uvpinter-case .case-media-frame:has(>video){overflow:hidden!important;border-radius:22px!important;clip-path:inset(0 round 22px);isolation:isolate;background:#e7e8ea!important}
+.uvpinter-case .case-media-frame>video{transform:scale(1.025);transform-origin:center;object-fit:cover!important;border-radius:inherit;display:block}

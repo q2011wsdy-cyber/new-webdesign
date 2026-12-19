@@ -59,12 +59,6 @@
               "caption": "把 AI 头像作为视觉中心点，\n强调在场感，有更强烈的 AI 托管感，像一个对话框"
             }
           ]
-        },
-        {
-          "type": "intent-showcase",
-          "scene": "assets/works/freight-ai/visual-scene.jpg?v=media-fix-2",
-          "phone": "assets/works/freight-ai/visual-phone.png?v=media-fix-2",
-          "src": "assets/works/freight-ai/intent-phone.mp4?v=media-fix-2"
         }
       ]
     },
@@ -166,12 +160,6 @@
               "caption": "Centering the AI avatar strengthens its presence and sense of AI-managed assistance, like a conversation."
             }
           ]
-        },
-        {
-          "type": "intent-showcase",
-          "scene": "assets/works/freight-ai/visual-scene.jpg?v=media-fix-2",
-          "phone": "assets/works/freight-ai/visual-phone.png?v=media-fix-2",
-          "src": "assets/works/freight-ai/intent-phone.mp4?v=media-fix-2"
         }
       ]
     },

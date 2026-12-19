@@ -1,0 +1,79 @@
+:root{--ui-accent:#00aeff;--ui-radius:8px;--ui-control-height:30px;--ui-panel-radius:20px}.ui-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:var(--ui-radius);font-size:12px;font-weight:500;padding:0 12px;height:36px;background:var(--control);box-shadow:var(--control-shadow)}.ui-button-primary{background:var(--ui-accent);color:#fff}.ui-button-ghost{background:transparent;box-shadow:none}.ui-button-danger{background:#fff0ed;color:#b43423}.ui-button-sm{height:var(--ui-control-height);padding:0 8px}.ui-button-lg{height:42px;padding:0 20px}.ui-button:disabled{opacity:.35}.ui-checkbox{display:inline-flex;align-items:center;gap:4px;font-size:12px}.ui-checkbox input{accent-color:var(--ui-accent)}.ui-resource-card{position:relative}.ui-resource-card:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .12s,background-color .12s}.ui-resource-card:hover:after,.ui-resource-card:focus-visible:after{box-shadow:inset 0 0 0 1px var(--ui-accent);background:color-mix(in srgb,var(--ui-accent) 6%,transparent)}
+/* Shared tokens are used by both the editor and the component catalog. */
+.select-box,.color-box,.image-number-field,.process-modes>button,.property-button-group{border-radius:var(--ui-radius);min-height:var(--ui-control-height)}.blue{background-color:var(--ui-accent)}.text-panel,.upload-panel,.ai-image-panel{border-radius:var(--ui-panel-radius)}
+:root .select-box,:root .color-box,:root .image-number-field,:root .process-modes>button,:root .property-button-group{border-radius:var(--ui-radius);height:var(--ui-control-height)}:root .blue{background-color:var(--ui-accent)}:root .text-panel,:root .upload-panel,:root .ai-image-panel{border-radius:var(--ui-panel-radius)}
+/* Button interaction states are shared by the catalog and the editor. */
+.ui-button{--button-hover:#ffffff;--button-pressed:#e1e5e8;transition:background-color .14s ease,box-shadow .14s ease,transform .1s ease;transform:translateY(0) scale(1);transform-origin:center;touch-action:manipulation}
+.ui-button-primary{--button-hover:color-mix(in srgb,var(--ui-accent) 82%,#ffffff);--button-pressed:color-mix(in srgb,var(--ui-accent) 74%,#003951)}
+.ui-button-ghost{--button-hover:#00000008;--button-pressed:#00000012}
+.ui-button-danger{--button-hover:#fff7f5;--button-pressed:#ffcbc3}
+.ui-button:not(:disabled):hover,.ui-button:not(:disabled)[data-preview-state=hover]{background:var(--button-hover);filter:none;box-shadow:var(--control-shadow)}
+.ui-button-ghost:not(:disabled):hover,.ui-button-ghost:not(:disabled)[data-preview-state=hover]{box-shadow:none}
+.ui-button:not(:disabled):active,.ui-button:not(:disabled)[data-preview-state=pressed]{background:var(--button-hover);filter:none;transform:translateY(1px) scale(.97);box-shadow:var(--control-shadow);transition-duration:.06s}
+.ui-button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+.ui-button:disabled{transform:none;filter:none;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.ui-button{transition:none}.ui-button:not(:disabled):active,.ui-button:not(:disabled)[data-preview-state=pressed]{transform:none}}
+
+.ui-button-ghost:not(:disabled):active,.ui-button-ghost:not(:disabled)[data-preview-state=pressed]{box-shadow:none}
+
+.ui-button>.icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:0}.ui-button>.icon>img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+
+.dimensions .dimension-number-field{gap:0}.dimension-number-field .number-prefix{opacity:1}.number-field-icon .property-icon{display:inline-flex;align-items:center;justify-content:center}.number-field-icon .number-prefix>.ui-glyph{background-color:currentColor}
+/* Keep prefix at the left; align the value and unit to the right edge. */
+.image-number-field>input{flex:1 1 0;min-width:0;text-align:right}.image-number-field>.number-unit{flex:0 0 auto;text-align:right}.dimensions .dimension-number-field{gap:4px}
+
+.image-number-field{cursor:text}.image-number-field:focus-within:not(.field-disabled){box-shadow:var(--control-shadow),0 0 0 1px var(--ui-accent);outline:none}.image-number-field>input:focus,.image-number-field>input:focus-visible{outline:none}.image-number-field>input::selection{background:color-mix(in srgb,var(--ui-accent) 35%,transparent);color:inherit}.image-number-field.field-disabled{cursor:default}
+.ui-select{position:relative;min-width:0}.ui-select-trigger{width:100%;display:flex;align-items:center;gap:6px;padding:0 8px;text-align:left;font-size:12px;border:0}.ui-select-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ui-select-image{width:16px;height:16px;display:grid;place-items:center;overflow:hidden;border-radius:50%;flex-shrink:0}.ui-select-image img{width:100%;height:100%;object-fit:cover}.ui-select-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:100%;width:max-content;max-width:260px;padding:5px;background:#fff;border:1px solid #0000000d;border-radius:10px;box-shadow:0 6px 20px #0000001a;z-index:40;color:#191a1a}.ui-select-menu>button{display:flex;align-items:center;gap:8px;width:100%;min-height:30px;padding:6px 8px;border-radius:6px;font-size:12px;text-align:left;white-space:nowrap}.ui-select-menu>button:hover,.ui-select-menu>button:focus-visible{background:#f0f3f5;filter:none;outline:none}.ui-select-menu>button[aria-selected=true]{background:#f5f8fa}.ui-select-check{margin-left:auto;padding-left:12px;color:var(--ui-accent)}.setting-row>.ui-select{width:132px}.ui-select.product-select{width:100%}
+
+.ui-select-check{display:inline-flex;align-items:center;justify-content:center;width:16px;min-width:16px;padding-left:0;margin-left:auto}.ui-select-check>svg{display:block;flex-shrink:0}
+/* Plate icons retain their full square artwork; material thumbnails stay circular. */
+.ui-select-image-square .ui-select-image{width:20px;height:20px;border-radius:0;overflow:visible}.ui-select-image-square .ui-select-image img{object-fit:contain;max-width:100%;max-height:100%}
+.settings .setting-row{display:flex;justify-content:flex-start;gap:12px}.settings .setting-row>span:first-child{flex:0 0 44px}.settings .setting-row>.ui-select,.settings .setting-row>.color-box{flex:1;min-width:0;width:auto}
+
+.settings .ui-form-row{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px}.settings .ui-form-row>.ui-select,.settings .ui-form-row>.color-box{width:100%;min-width:0}
+
+.ui-checkbox{display:inline-flex;align-items:flex-start;gap:8px;font-size:12px;line-height:18px;cursor:pointer;width:fit-content}.ui-checkbox-control{position:relative;display:inline-flex;width:16px;height:16px;flex:0 0 16px;margin-top:1px}.ui-checkbox-control>input{appearance:none;-webkit-appearance:none;display:block;width:16px;height:16px;margin:0;border:1px solid #cdd2d6;border-radius:4px;background:#fff;box-shadow:0 1px 2px #00000008;cursor:inherit;transition:background-color .12s,border-color .12s,box-shadow .12s}.ui-checkbox-control>input:checked{background:var(--ui-accent);border-color:var(--ui-accent)}.ui-checkbox-control>input:focus-visible{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--ui-accent) 22%,transparent);border-color:var(--ui-accent)}.ui-checkbox-indicator{position:absolute;inset:0;display:grid;place-items:center;color:#fff;pointer-events:none;opacity:0}.ui-checkbox-control>input:checked+.ui-checkbox-indicator{opacity:1}.ui-checkbox:hover:not([data-disabled]) input:not(:checked){border-color:#9ca7af;background:#fcfdfe}.ui-checkbox[data-disabled]{opacity:.45;cursor:not-allowed}.ui-checkbox[data-invalid] input{border-color:#dc4b45;box-shadow:0 0 0 2px #dc4b451a}.ui-checkbox-content{display:flex;flex-direction:column;gap:3px}.ui-checkbox-content small{font-size:11px;line-height:17px;color:#738491}.checkbox-row .ui-checkbox input{width:16px;height:16px;margin:0}
+@media(prefers-reduced-motion:reduce){.ui-checkbox-control>input{transition:none}}
+/* Segmented choices retain the selected highlight while showing pointer feedback. */
+.segment>button{transition:background-color .12s ease,color .12s ease;position:relative}.segment>button:not(.chosen):hover:not(:disabled){background:#ffffff80;color:#191a1a;filter:none}.segment>button.chosen:hover:not(:disabled){background:#fff;filter:none;box-shadow:var(--control-shadow)}.segment>button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}.segment>button:not(:disabled):active{filter:none;background:#fff}.segment>button:disabled{opacity:.4}
+@media(prefers-reduced-motion:reduce){.segment>button{transition:none}}
+/* The nested trigger must fill the form row, overriding the old 132px select rule. */
+.settings .ui-form-row>.ui-select>.ui-select-trigger{width:100%;min-width:0}
+.segment{gap:2px;padding:2px}.segment>button:not(.chosen):hover:not(:disabled),.segment>button:not(.chosen):active:not(:disabled){background:transparent;color:#68747d;filter:none;box-shadow:none}.segment>button.chosen:hover:not(:disabled),.segment>button.chosen:active:not(:disabled){background:var(--control);color:#68747d;filter:none;box-shadow:var(--control-shadow)}
+:root .segment{gap:2px;padding:2px}
+:root .segment{position:relative;isolation:isolate}.segment-indicator{position:absolute;left:2px;top:2px;bottom:2px;width:calc((100% - 4px - (var(--segment-count) - 1)*2px)/var(--segment-count));background:var(--control);box-shadow:var(--control-shadow);border-radius:7px;pointer-events:none;transform:translateX(calc(var(--segment-index)*100% + var(--segment-index)*2px));transition:transform .22s cubic-bezier(.2,.8,.2,1);z-index:0}:root .segment>button{position:relative;z-index:1;min-width:0}:root .segment>button.chosen,:root .segment>button.chosen:hover:not(:disabled),:root .segment>button.chosen:active:not(:disabled){background:transparent;box-shadow:none;filter:none}
+@media(prefers-reduced-motion:reduce){.segment-indicator{transition:none}}
+.ui-select-trigger{transition:color .12s ease}.ui-select-trigger:hover:not(:disabled),.ui-select-trigger:active:not(:disabled){color:#68747d;filter:none;background:var(--control);box-shadow:var(--control-shadow)}
+@media(prefers-reduced-motion:reduce){.ui-select-trigger{transition:none}}
+.ui-checkbox-mark{display:inline-grid;place-items:center;box-sizing:border-box;width:16px;height:16px;border:1px solid #cdd2d6;border-radius:4px;background:#fff;box-shadow:0 1px 2px #00000008;color:#fff;flex-shrink:0}.ui-checkbox-mark>svg{display:block;opacity:0}.ui-checkbox-mark.is-checked{background:var(--ui-accent);border-color:var(--ui-accent)}.ui-checkbox-mark.is-checked>svg{opacity:1}.ui-checkbox-indicator .ui-checkbox-mark{border:0;box-shadow:none;background:none}.upload-asset>.upload-check,.upload-asset.is-selected>.upload-check{width:16px;height:16px;display:grid;padding:0;border:0;background:transparent;box-shadow:none;border-radius:4px}
+.rail-logo{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;cursor:default}.rail-logo>img{display:block;width:20px;height:20px;pointer-events:none}
+.rail-logo>img{width:auto;height:auto;max-width:none;max-height:none}
+.ui-select-image-circle .ui-select-image{width:16px;height:16px;min-width:16px;min-height:16px;flex:0 0 16px;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.ui-select-image-circle .ui-select-image>img{display:block;width:16px;height:16px;max-width:none;max-height:none;object-fit:cover;object-position:center;border-radius:50%}
+/* Shared field trigger interaction for select and color fields. */
+.ui-field-trigger{transition:color .12s ease}
+.ui-field-trigger:hover:not(:disabled),.ui-field-trigger:active:not(:disabled){color:#68747d;filter:none;background:var(--control);box-shadow:var(--control-shadow)}
+.ui-select[data-placement=top]>.ui-select-menu{top:auto;bottom:calc(100% + 8px)}
+.ui-button-danger{background:#ffe3df;color:#bd2929;--button-hover:#ffd7d1;--button-pressed:#ffc9c2}
+
+:root{--tool-selected-background:#e0e2e5}.tool-rails .icon-button.active,.tool-rails .icon-button.active:hover,.tool-rails .icon-button.active:focus-visible{background-color:var(--tool-selected-background);filter:none}
+
+/* Shared selected state for icon buttons in the editor and catalog. */
+:root .icon-button.active{background-color:var(--tool-selected-background);color:#191a1a}:root .icon-button.active .icon>img,:root .icon-button.active .tiny-caret{filter:none}:root .icon-button.active .icon:has(img[src$="5d009.svg"]){border-color:#191a1a}
+
+.ui-glyph{display:inline-block;flex:none;mask-repeat:no-repeat;mask-position:center;mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:contain;background-color:#191a1a}.ui-glyph-inverse{background-color:#fff}.ui-glyph-brand{background-color:var(--ui-accent)}.segment{color:#191a1a}
+
+.ui-checkbox-mark>svg{width:12px;height:12px}
+.ui-button-primary .icon>img{filter:brightness(0) invert(1)}.ui-button-primary .ui-glyph{background-color:currentColor}
+
+.ui-checkbox-mark > .icon { opacity: 0; }
+.ui-checkbox-mark.is-checked > .icon { opacity: 1; }
+.ui-checkbox-mark.is-checked > .icon img { filter: brightness(0) invert(1); }
+
+.image-number-field:not(.field-disabled) .number-prefix{cursor:ew-resize;touch-action:none;user-select:none}
+
+.ui-resource-card:hover::after,.ui-resource-card:focus-visible::after {
+  box-shadow: none;
+  background: rgba(23, 35, 43, .06);
+}
+.ui-resource-card:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }

@@ -301,7 +301,7 @@ function CaseSinglePlayVideo({ media, lang }) {
   }, []);
   const label = playing ? (lang === 'en' ? 'Pause' : '暂停') : (lang === 'en' ? 'Play' : '播放');
   return <div className="case-single-play-video" style={{ position: 'relative' }}>
-    <video ref={ref} className="case-media-content" src={media.src} autoPlay={Boolean(media.autoplay)} loop={Boolean(media.loop)} muted playsInline preload="metadata"
+    <video ref={ref} className="case-media-content" src={media.src} poster={media.poster} autoPlay={Boolean(media.autoplay)} loop={Boolean(media.loop)} muted playsInline preload="metadata"
       aria-label={media.alt} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
       style={{ display: 'block', width: '100%', aspectRatio: media.aspectRatio }} />
     <button type="button" aria-label={label} title={label} onClick={() => {
@@ -330,7 +330,7 @@ function CaseBroadcastVideo({ media, lang }) {
     timeline.current?.style.setProperty('--broadcast-progress', `${progress * 100}%`);
   };
   return <>
-    <video className="case-media-content" src={media.src}
+    <video className="case-media-content" src={media.src} poster={media.poster}
       autoPlay muted loop playsInline preload="auto"
       aria-label={media.alt || media.label}
       onTimeUpdate={syncStage} onSeeking={syncStage} onLoadedData={syncStage}
@@ -347,7 +347,7 @@ function CaseWeatherTabs({ media, lang }) {
   const options = media.options || [];
   const [selected, setSelected] = React.useState(media.defaultOption || 'snow');
   const active = options.find(option => option.id === selected) || options[0];
-  const [visible, setVisible] = React.useState(null);
+  const visible = selected;
   const videoNodes = React.useRef({});
   React.useEffect(() => {
     Object.entries(videoNodes.current).forEach(([id, node]) => {
@@ -356,7 +356,12 @@ function CaseWeatherTabs({ media, lang }) {
     const video = videoNodes.current[selected];
     if (video) {
       video.currentTime = 0;
-      video.play().catch(() => {});
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) video.play().catch(() => {});
+        else video.pause();
+      }, { threshold: 0.1 });
+      observer.observe(video);
+      return () => observer.disconnect();
     }
   }, [selected]);
   const english = lang === 'en';
@@ -398,9 +403,9 @@ function CaseWeatherTabs({ media, lang }) {
             ref={node => { videoNodes.current[option.id] = node; }}
             className={`case-weather-video${visible === option.id ? ' is-visible' : ''}`}
             src={option.media.src}
-            preload="auto" muted playsInline
+            poster={option.media.poster}
+            preload={selected === option.id ? 'auto' : 'metadata'} muted playsInline
             aria-hidden={visible !== option.id}
-            onPlaying={() => { if (selected === option.id) setVisible(option.id); }}
             onEnded={() => {
               if (selected !== option.id) return;
               const index = options.findIndex(item => item.id === option.id);
@@ -523,18 +528,23 @@ function CaseComparison({ media, lang }) {
   </figure>;
 }
 
-function CasePreviewRail({ lang }) {
+function CasePreviewRail({ lang, content }) {
   const [items, setItems] = React.useState([]);
   const [active, setActive] = React.useState('');
   const [hovered, setHovered] = React.useState(-1);
   const [focused, setFocused] = React.useState(-1);
   const selected = hovered >= 0 ? hovered : focused;
   React.useEffect(() => {
-    const sections = Array.from(document.querySelectorAll('.huolala-case section[id]'));
-    setItems(sections.map((node, index) => ({
-      id:node.id,
-      label:index === 0 ? '货拉拉' : node.dataset.railTitle
-    })).filter(item => item.label));
+    const main = document.querySelector('.huolala-case .case-detail-main');
+    if (!main) return;
+    const sections = Array.from(main.querySelectorAll('#overview, .case-editorial-copy[id], section#case-conclusion'));
+    setItems(sections.map(node => ({
+      id: node.id,
+      label: node.querySelector('h1, h2')?.textContent?.trim() || (lang === 'zh' ? '设计总结' : 'Design reflection'),
+      body: node.querySelector('.case-overview-intro, p')?.textContent?.trim() || node.textContent?.trim(),
+    })));
+    setHovered(-1);
+    setFocused(-1);
     let frame;
     const update = () => {
       cancelAnimationFrame(frame);
@@ -545,8 +555,9 @@ function CasePreviewRail({ lang }) {
       });
     };
     update(); window.addEventListener('scroll',update,{passive:true});
-    return () => { window.removeEventListener('scroll',update); cancelAnimationFrame(frame); };
-  }, [lang]);
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll',update); window.removeEventListener('resize',update); cancelAnimationFrame(frame); };
+  }, [lang, content]);
   return <nav className="case-preview-rail" aria-label={lang === 'zh' ? '章节导航' : 'Section navigation'} onPointerLeave={() => setHovered(-1)}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(-1); }}>
     {items.map((item,index) => {
@@ -564,6 +575,7 @@ function CasePreviewRail({ lang }) {
     })}
     {selected >= 0 && items[selected] && <div className="case-preview-card" aria-hidden="true" style={{top:selected*40+20}}>
       <strong>{items[selected].label}</strong>
+      {items[selected].body && <p>{items[selected].body}</p>}
     </div>}
   </nav>;
 }
@@ -672,7 +684,7 @@ function WorkHarborPage() {
     const caseClass = window.__workCaseData?.zh?.className;
     if (!['huolala-case', 'pimax-case'].includes(caseClass)) return undefined;
     let active = true;
-    const load = () => fetch(window.__STATIC_CONTENT__ ? '/data/site-content.json' : '/api/content', { cache: window.__STATIC_CONTENT__ ? 'default' : 'no-store' })
+    const load = () => fetch(window.__STATIC_CONTENT__ ? '/data/site-content.json' : '/api/content', { cache: window.__STATIC_CONTENT__ ? (window.prepareHuolalaMedia ? 'no-cache' : 'default') : 'no-store' })
       .then(response => response.ok ? response.json() : Promise.reject())
       .then(data => {
         if (!active) return;
@@ -686,15 +698,18 @@ function WorkHarborPage() {
     if (channel) channel.onmessage = load;
     return () => { active = false; clearInterval(timer); channel?.close(); };
   }, []);
-  const baseRawWork = (window.__workCaseData?.zh?.className === 'huolala-case' && savedCase?.huolala && (lang === 'en'
+  const baseRawWork = React.useMemo(() => (window.__workCaseData?.zh?.className === 'huolala-case' && savedCase?.huolala && (lang === 'en'
     ? window.buildHuolalaEnglish(savedCase.huolala, savedCase.huolalaEnglish?.overrides || {})
-    : savedCase.huolala)) || (window.__workCaseData && window.__workCaseData[lang]) || defaultWork;
-  const rawWork = window.__huolalaFreightChapters ? (() => {
+    : savedCase.huolala)) || (window.__workCaseData && window.__workCaseData[lang]) || defaultWork, [savedCase, lang]);
+  const rawWork = React.useMemo(() => {
+    const extendedWork = window.__huolalaFreightChapters ? (() => {
     const summary=[];
     const sections=[...(baseRawWork.sections || []).filter(section=>!section.id?.startsWith('freight-ai-')), ...window.__huolalaFreightChapters[lang]].map(section=>({...section,blocks:(section.blocks||[]).filter(block=>{if(block.id==='waiting-experience-summary'){summary.push(block);return false;}return true;})}));
     if(summary.length) sections.push({id:'case-conclusion',hideTitle:true,blocks:summary});
     return {...baseRawWork,sections};
-  })() : baseRawWork;
+    })() : baseRawWork;
+    return window.prepareHuolalaMedia ? window.prepareHuolalaMedia(extendedWork) : extendedWork;
+  }, [baseRawWork, lang]);
   const ui = lang === 'zh'
     ? { overview: '概览', client: '客户', year: '年份', role: '角色', team: '团队', context: '背景', process: '过程', gallery: '画廊', outcome: '成果', credits: '鸣谢', back: '← 返回', allWork: '全部案例' }
     : { overview: 'overview', client: 'Client', year: 'Year', role: 'Role', team: 'Team', context: 'context', process: 'process', gallery: 'gallery', outcome: 'outcome', credits: 'credits', back: '← back', allWork: 'all work' };
@@ -979,6 +994,8 @@ function WorkHarborPage() {
           src={`data:image/svg+xml,${encodeURIComponent(svg)}#opening-animated.svg`}
           style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} />
       </>;
+    } else if (type === 'embedded-component') {
+      content = <iframe src={media.src} title={media.alt} loading="lazy" style={{display:'block',width:'100%',aspectRatio:media.aspectRatio || '1/1',border:0,background:'#f3f4f6'}} />;
     } else if (type === 'iframe') {
       content = <CaseInteractiveDemo media={media} lang={lang} />;
     } else if (type === 'placeholder') {
@@ -1020,6 +1037,7 @@ function WorkHarborPage() {
           src={media.src}
           alt={media.alt || media.title || ''}
           loading={media.loading || 'lazy'}
+          decoding="async"
           fetchPriority={media.fetchPriority}
           onError={media.fallbackSrc ? (event) => {
             const image = event.currentTarget;
@@ -1042,6 +1060,7 @@ function WorkHarborPage() {
           {content}
           {type === 'inline-artwork' && <CaseLens fit="contain" sourceSelector="[data-inline-lens-source]" />}
           {type === 'dot-gallery' && <CaseLens fit="contain" sourceType="canvas" />}
+          {type === 'embedded-component' && window.createEmbeddedLensSource && <CaseLens key={media.src} fit="contain" sourceType="iframe" />}
           {(type === 'image' || type === 'video' || type === 'iframe') && <CaseLens key={media.src} fit={media.fit || 'contain'} sourceType={type === 'iframe' ? 'video' : type} compositeBackground={work.className === 'huolala-case' && type === 'image'} />}
         </div>
         {media.caption && <figcaption className="case-media-caption" {...textProbe} style={{ ...s.caption, margin: '10px 0 0' }}>{media.caption}</figcaption>}
@@ -1061,12 +1080,12 @@ function WorkHarborPage() {
     if (!block) return null;
     const type = block.type || 'text';
 
-    if (type === 'intent-showcase') return <div key={key} className="case-intent-showcase case-scroll-item"><div className="case-intent-scene"><img src={block.scene} alt="通过语音表达货运需求" loading="lazy" /></div><div className="case-intent-stage"><div className="case-intent-phone"><video src={block.src} autoPlay muted loop playsInline preload="metadata" aria-label="AI 语音交互演示" /><img src={block.phone} alt="手机边框" loading="lazy" /></div></div></div>;
+    if (type === 'intent-showcase') return <div key={key} className="case-intent-showcase case-scroll-item"><div className="case-intent-scene"><img src={block.scene} alt="通过语音表达货运需求" loading={window.prepareHuolalaMedia ? 'eager' : 'lazy'} decoding="async" /></div><div className="case-intent-stage"><div className="case-intent-phone"><video src={block.src} poster={block.poster} autoPlay muted loop playsInline preload="metadata" aria-label="AI 语音交互演示" /><img src={block.phone} alt="手机边框" loading={window.prepareHuolalaMedia ? 'eager' : 'lazy'} decoding="async" /></div></div></div>;
     if (type === 'design-pair') return <div key={key} className="case-design-pair">
       {block.items.map((item, index) => <figure key={index} className="case-scroll-item">
         <div className="case-exploration-label">EXPLORATION {index + 1}</div>
         <div className="case-image-surface">
-          <img src={item.src} alt={item.caption} loading="lazy" width="720" height="1080" />
+          <img src={item.src} alt={item.caption} loading={item.loading || 'lazy'} decoding="async" width="720" height="1080" />
           <CaseLens fit="contain" sourceType="image" compositeBackground />
         </div>
         <figcaption>{item.title && <h3>{item.title}</h3>}<p>{item.caption}</p></figcaption>
@@ -1091,7 +1110,7 @@ function WorkHarborPage() {
         return split < 0 ? {title: clean, description: ''} : {title: clean.slice(0, split), description: clean.slice(split + 1)};
       });
       const icons = ['M4 19v-4m5 4v-8m5 8V7m5 12V3', 'M4 5h16M4 12h10M4 19h6', 'M4 17l6-6 4 3 6-9M15 5h5v5'];
-      return <div key={key} className={`case-editorial-copy case-editorial-copy--${block.variant || 'body'}`} {...textProbe}>
+      return <div key={key} id={block.id || key} className={`case-editorial-copy case-editorial-copy--${block.variant || 'body'}`} style={{ scrollMarginTop: 110 }} {...textProbe}>
         {block.eyebrow && <p className="case-editorial-eyebrow">{block.eyebrow}</p>}
         {block.title && <h2>{splitHeading ? <>
           <span className="case-heading-primary">{heading.slice(0, separator).trim()}</span>
@@ -1109,7 +1128,7 @@ function WorkHarborPage() {
     }
     if (type === 'placeholder') return renderMedia({...block, frame: false, radius: 20}, key);
     if (type === 'text') return renderText(block, key);
-    if (type === 'image' || type === 'video' || type === 'lottie' || type === 'json') return renderMedia(block, key);
+    if (type === 'image' || type === 'video' || type === 'lottie' || type === 'json' || type === 'embedded-component') return renderMedia(block, key);
 
     if (type === 'text-media' || type === 'media-text') {
       const textNode = renderText(block.text || { title: block.title, subtitle: block.subtitle, body: block.body }, `${key}-text`);
@@ -1164,7 +1183,7 @@ function WorkHarborPage() {
 
   return (
     <div ref={rootRef} className={[work.className, work.extraClassName].filter(Boolean).join(' ')} lang={lang === 'zh' ? 'zh-CN' : 'en'} style={s.wrap}>
-      {work.className === 'huolala-case' && <CasePreviewRail lang={lang} />}
+      {work.className === 'huolala-case' && <CasePreviewRail lang={lang} content={rawWork} />}
       <svg width="0" height="0" aria-hidden="true" style={{position:'absolute',pointerEvents:'none'}}>
         <defs><filter id="case-neutral-invert" colorInterpolationFilters="sRGB">
           <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="gray" />
@@ -1301,6 +1320,9 @@ function WorkHarborPage() {
       </div>}
 
       {compactOverview && <p className="case-overview-intro" {...textProbe} style={{...s.lede, whiteSpace:'pre-line'}}>{work.subtitle}</p>}
+      {work.projectLink?.href && <a className="case-project-link" href={work.projectLink.href} target="_blank" rel="noopener noreferrer" {...linkProbe}>
+        <span>{work.projectLink.label}</span><span aria-hidden="true">↗</span>
+      </a>}
       {work.showCover !== false && work.coverPlacement !== 'before-title' && renderCover()}
       </div>
 
@@ -1387,7 +1409,7 @@ function WorkHarborPage() {
       ))}
       <div className={`case-return-veil${leavingCase ? ' is-visible' : ''}`} aria-hidden="true" />
 
-      <div style={{ ...cursorBlock, opacity: ['case','drag','native'].includes(cur.mode) ? 0 : cursorBlock.opacity }} />
+      <div className="case-page-cursor" style={{ ...cursorBlock, opacity: ['case','drag','native'].includes(cur.mode) ? 0 : cursorBlock.opacity }} />
 
     </div>
   );

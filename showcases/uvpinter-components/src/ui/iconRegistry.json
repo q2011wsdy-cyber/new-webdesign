@@ -1,0 +1,1583 @@
+[
+  {
+    "id": "asset-lucide/rail-image-plus.svg",
+    "name": "AI 图片",
+    "src": "/assets/lucide/rail-image-plus.svg",
+    "category": "Lucide",
+    "file": "lucide/rail-image-plus.svg",
+    "aliases": [
+      "lucide/rail-image-plus.svg"
+    ],
+    "searchNames": [
+      "AI 图片"
+    ],
+    "usages": [
+      "src/AiCanvasGenerator.tsx",
+      "src/chat/ChatActivity.tsx",
+      "src/chat/ChatActivityTimeline.tsx",
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19528"
+    ],
+    "figmaNode": "427:19528"
+  },
+  {
+    "id": "asset-lucide/images.svg",
+    "name": "images",
+    "src": "/assets/lucide/images.svg",
+    "category": "Lucide",
+    "file": "lucide/images.svg",
+    "aliases": [
+      "lucide/images.svg"
+    ],
+    "searchNames": [
+      "images"
+    ],
+    "usages": [
+      "src/AiCanvasGenerator.tsx",
+      "Figma / 416:12098"
+    ],
+    "figmaNode": "416:12098"
+  },
+  {
+    "id": "asset-lucide/scan.svg",
+    "name": "scan",
+    "src": "/assets/lucide/scan.svg",
+    "category": "Lucide",
+    "file": "lucide/scan.svg",
+    "aliases": [
+      "lucide/scan.svg"
+    ],
+    "searchNames": [
+      "scan"
+    ],
+    "usages": [
+      "src/AiCanvasGenerator.tsx",
+      "Figma / 416:12104"
+    ],
+    "figmaNode": "416:12104"
+  },
+  {
+    "id": "asset-9a04e.svg",
+    "name": "9a04e",
+    "src": "/assets/9a04e.svg",
+    "category": "资源图标",
+    "file": "9a04e.svg",
+    "aliases": [
+      "9a04e.svg"
+    ],
+    "searchNames": [
+      "9a04e"
+    ],
+    "usages": [
+      "src/AiImagePanel.tsx",
+      "Figma / 416:12108"
+    ],
+    "figmaNode": "416:12108"
+  },
+  {
+    "id": "asset-54a79.svg",
+    "name": "54a79",
+    "src": "/assets/54a79.svg",
+    "category": "资源图标",
+    "file": "54a79.svg",
+    "aliases": [
+      "54a79.svg"
+    ],
+    "searchNames": [
+      "54a79"
+    ],
+    "usages": [
+      "src/AiImagePanel.tsx",
+      "Figma / 416:12112"
+    ],
+    "figmaNode": "416:12112"
+  },
+  {
+    "id": "asset-lucide/panel-left-close.svg",
+    "name": "panel-left-close",
+    "src": "/assets/lucide/panel-left-close.svg",
+    "category": "Lucide",
+    "file": "lucide/panel-left-close.svg",
+    "aliases": [
+      "lucide/panel-left-close.svg"
+    ],
+    "searchNames": [
+      "panel-left-close"
+    ],
+    "usages": [
+      "src/AiImagePanel.tsx",
+      "Figma / 416:12118"
+    ],
+    "figmaNode": "416:12118"
+  },
+  {
+    "id": "asset-ee728.svg",
+    "name": "左箭头",
+    "src": "/assets/ee728.svg",
+    "category": "资源图标",
+    "file": "ee728.svg",
+    "aliases": [
+      "ee728.svg",
+      "text-imgArrowLeft.svg",
+      "lucide/chevron-left.svg"
+    ],
+    "searchNames": [
+      "左箭头"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "src/TemplatePanel.tsx",
+      "src/TextPanel.tsx",
+      "src/TexturePanel.tsx",
+      "Figma / 427:21102"
+    ],
+    "figmaNode": "427:21102"
+  },
+  {
+    "id": "asset-43140.svg",
+    "name": "左对齐",
+    "src": "/assets/43140.svg",
+    "category": "资源图标",
+    "file": "43140.svg",
+    "aliases": [
+      "43140.svg"
+    ],
+    "searchNames": [
+      "左对齐"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "src/MixedToolbar.tsx",
+      "src/MultiImageToolbar.tsx",
+      "src/VectorToolbar.tsx",
+      "Figma / 427:20437"
+    ],
+    "figmaNode": "427:20437"
+  },
+  {
+    "id": "asset-69c2c.svg",
+    "name": "水平居中",
+    "src": "/assets/69c2c.svg",
+    "category": "资源图标",
+    "file": "69c2c.svg",
+    "aliases": [
+      "69c2c.svg"
+    ],
+    "searchNames": [
+      "水平居中"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "src/MixedToolbar.tsx",
+      "src/MultiImageToolbar.tsx",
+      "src/VectorToolbar.tsx",
+      "Figma / 427:20465"
+    ],
+    "figmaNode": "427:20465"
+  },
+  {
+    "id": "asset-9f01d.svg",
+    "name": "右对齐",
+    "src": "/assets/9f01d.svg",
+    "category": "资源图标",
+    "file": "9f01d.svg",
+    "aliases": [
+      "9f01d.svg"
+    ],
+    "searchNames": [
+      "右对齐"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "src/MixedToolbar.tsx",
+      "src/MultiImageToolbar.tsx",
+      "src/VectorToolbar.tsx",
+      "Figma / 427:20492"
+    ],
+    "figmaNode": "427:20492"
+  },
+  {
+    "id": "asset-b7c54.svg",
+    "name": "顶对齐",
+    "src": "/assets/b7c54.svg",
+    "category": "资源图标",
+    "file": "b7c54.svg",
+    "aliases": [
+      "b7c54.svg"
+    ],
+    "searchNames": [
+      "顶对齐"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "src/MixedToolbar.tsx",
+      "src/MultiImageToolbar.tsx",
+      "src/VectorToolbar.tsx",
+      "Figma / 427:20520"
+    ],
+    "figmaNode": "427:20520"
+  },
+  {
+    "id": "asset-cb623.svg",
+    "name": "垂直居中",
+    "src": "/assets/cb623.svg",
+    "category": "资源图标",
+    "file": "cb623.svg",
+    "aliases": [
+      "cb623.svg"
+    ],
+    "searchNames": [
+      "垂直居中"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "src/MixedToolbar.tsx",
+      "src/MultiImageToolbar.tsx",
+      "src/VectorToolbar.tsx",
+      "Figma / 427:20548"
+    ],
+    "figmaNode": "427:20548"
+  },
+  {
+    "id": "asset-d96f9.svg",
+    "name": "底对齐",
+    "src": "/assets/d96f9.svg",
+    "category": "资源图标",
+    "file": "d96f9.svg",
+    "aliases": [
+      "d96f9.svg"
+    ],
+    "searchNames": [
+      "底对齐"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "src/MixedToolbar.tsx",
+      "src/MultiImageToolbar.tsx",
+      "src/VectorToolbar.tsx",
+      "Figma / 427:20575"
+    ],
+    "figmaNode": "427:20575"
+  },
+  {
+    "id": "asset-6146d.svg",
+    "name": "6146d",
+    "src": "/assets/6146d.svg",
+    "category": "资源图标",
+    "file": "6146d.svg",
+    "aliases": [
+      "6146d.svg"
+    ],
+    "searchNames": [
+      "6146d"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "Figma / 416:12193"
+    ],
+    "figmaNode": "416:12193"
+  },
+  {
+    "id": "asset-bc113.svg",
+    "name": "旋转90度",
+    "src": "/assets/bc113.svg",
+    "category": "资源图标",
+    "file": "bc113.svg",
+    "aliases": [
+      "bc113.svg"
+    ],
+    "searchNames": [
+      "旋转90度"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "src/PrintSettings.tsx",
+      "Figma / 427:20169"
+    ],
+    "figmaNode": "427:20169"
+  },
+  {
+    "id": "asset-73572.svg",
+    "name": "水平翻转",
+    "src": "/assets/73572.svg",
+    "category": "资源图标",
+    "file": "73572.svg",
+    "aliases": [
+      "73572.svg"
+    ],
+    "searchNames": [
+      "水平翻转"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "Figma / 427:19607"
+    ],
+    "figmaNode": "427:19607"
+  },
+  {
+    "id": "asset-8d3e8.svg",
+    "name": "垂直翻转",
+    "src": "/assets/8d3e8.svg",
+    "category": "资源图标",
+    "file": "8d3e8.svg",
+    "aliases": [
+      "8d3e8.svg"
+    ],
+    "searchNames": [
+      "垂直翻转"
+    ],
+    "usages": [
+      "src/ImageProperties.tsx",
+      "Figma / 427:19562"
+    ],
+    "figmaNode": "427:19562"
+  },
+  {
+    "id": "asset-b6a3a.svg",
+    "name": "b6a3a",
+    "src": "/assets/b6a3a.svg",
+    "category": "资源图标",
+    "file": "b6a3a.svg",
+    "aliases": [
+      "b6a3a.svg"
+    ],
+    "searchNames": [
+      "b6a3a"
+    ],
+    "usages": [
+      "src/ImageToolbar.tsx"
+    ]
+  },
+  {
+    "id": "asset-8677c.svg",
+    "name": "裁剪",
+    "src": "/assets/8677c.svg",
+    "category": "资源图标",
+    "file": "8677c.svg",
+    "aliases": [
+      "8677c.svg"
+    ],
+    "searchNames": [
+      "裁剪"
+    ],
+    "usages": [
+      "src/ImageToolbar.tsx",
+      "Figma / 427:20279"
+    ],
+    "figmaNode": "427:20279"
+  },
+  {
+    "id": "asset-7149c.svg",
+    "name": "橡皮擦",
+    "src": "/assets/7149c.svg",
+    "category": "资源图标",
+    "file": "7149c.svg",
+    "aliases": [
+      "7149c.svg"
+    ],
+    "searchNames": [
+      "橡皮擦"
+    ],
+    "usages": [
+      "src/ImageToolbar.tsx",
+      "Figma / 427:20963"
+    ],
+    "figmaNode": "427:20963"
+  },
+  {
+    "id": "asset-e7364.svg",
+    "name": "描边",
+    "src": "/assets/e7364.svg",
+    "category": "资源图标",
+    "file": "e7364.svg",
+    "aliases": [
+      "e7364.svg"
+    ],
+    "searchNames": [
+      "描边"
+    ],
+    "usages": [
+      "src/ImageToolbar.tsx",
+      "src/MultiImageToolbar.tsx",
+      "src/TextToolbar.tsx",
+      "src/VectorToolbar.tsx",
+      "Figma / 427:21026"
+    ],
+    "figmaNode": "427:21026"
+  },
+  {
+    "id": "asset-782f7.svg",
+    "name": "背景提取",
+    "src": "/assets/782f7.svg",
+    "category": "资源图标",
+    "file": "782f7.svg",
+    "aliases": [
+      "782f7.svg"
+    ],
+    "searchNames": [
+      "背景提取"
+    ],
+    "usages": [
+      "src/ImageToolbar.tsx",
+      "Figma / 427:20932"
+    ],
+    "figmaNode": "427:20932"
+  },
+  {
+    "id": "asset-1c330.svg",
+    "name": "1c330",
+    "src": "/assets/1c330.svg",
+    "category": "资源图标",
+    "file": "1c330.svg",
+    "aliases": [
+      "1c330.svg"
+    ],
+    "searchNames": [
+      "1c330"
+    ],
+    "usages": [
+      "src/ImageToolbar.tsx",
+      "Figma / 416:12256"
+    ],
+    "figmaNode": "416:12256"
+  },
+  {
+    "id": "asset-d7f6e.svg",
+    "name": "高清",
+    "src": "/assets/d7f6e.svg",
+    "category": "资源图标",
+    "file": "d7f6e.svg",
+    "aliases": [
+      "d7f6e.svg"
+    ],
+    "searchNames": [
+      "高清"
+    ],
+    "usages": [
+      "src/ImageToolbar.tsx",
+      "Figma / 427:20744"
+    ],
+    "figmaNode": "427:20744"
+  },
+  {
+    "id": "asset-3bc2d.svg",
+    "name": "文字提取",
+    "src": "/assets/3bc2d.svg",
+    "category": "资源图标",
+    "file": "3bc2d.svg",
+    "aliases": [
+      "3bc2d.svg"
+    ],
+    "searchNames": [
+      "文字提取"
+    ],
+    "usages": [
+      "src/ImageToolbar.tsx",
+      "Figma / 427:20780"
+    ],
+    "figmaNode": "427:20780"
+  },
+  {
+    "id": "asset-b8a80.svg",
+    "name": "调整",
+    "src": "/assets/b8a80.svg",
+    "category": "资源图标",
+    "file": "b8a80.svg",
+    "aliases": [
+      "b8a80.svg"
+    ],
+    "searchNames": [
+      "调整"
+    ],
+    "usages": [
+      "src/ImageToolbar.tsx",
+      "Figma / 427:20391"
+    ],
+    "figmaNode": "427:20391"
+  },
+  {
+    "id": "asset-lucide/chevron-down.svg",
+    "name": "下箭头",
+    "src": "/assets/lucide/chevron-down.svg",
+    "category": "Lucide",
+    "file": "lucide/chevron-down.svg",
+    "aliases": [
+      "lucide/chevron-down.svg"
+    ],
+    "searchNames": [
+      "下箭头"
+    ],
+    "usages": [
+      "src/MixedToolbar.tsx",
+      "src/MultiImageToolbar.tsx",
+      "src/PrintSettings.tsx",
+      "src/TextToolbar.tsx",
+      "src/VectorToolbar.tsx",
+      "src/chat/ChatActivity.tsx",
+      "src/chat/ChatActivityTimeline.tsx",
+      "src/chat/ImageModelPicker.tsx",
+      "src/ui/ColorField.tsx",
+      "src/ui/FontSizeField.tsx",
+      "src/ui/ImageSizePicker.tsx",
+      "src/ui/controls.tsx",
+      "Figma / 427:21145"
+    ],
+    "figmaNode": "427:21145"
+  },
+  {
+    "id": "asset-34c75.svg",
+    "name": "34c75",
+    "src": "/assets/34c75.svg",
+    "category": "资源图标",
+    "file": "34c75.svg",
+    "aliases": [
+      "34c75.svg"
+    ],
+    "searchNames": [
+      "34c75"
+    ],
+    "usages": [
+      "src/PrintSettings.tsx"
+    ]
+  },
+  {
+    "id": "asset-89845.svg",
+    "name": "89845",
+    "src": "/assets/89845.svg",
+    "category": "资源图标",
+    "file": "89845.svg",
+    "aliases": [
+      "89845.svg"
+    ],
+    "searchNames": [
+      "89845"
+    ],
+    "usages": [
+      "src/PrintSettings.tsx"
+    ]
+  },
+  {
+    "id": "asset-69ce7.svg",
+    "name": "拍摄",
+    "src": "/assets/69ce7.svg",
+    "category": "资源图标",
+    "file": "69ce7.svg",
+    "aliases": [
+      "69ce7.svg"
+    ],
+    "searchNames": [
+      "拍摄"
+    ],
+    "usages": [
+      "src/PrintSettings.tsx",
+      "Figma / 416:12334"
+    ],
+    "figmaNode": "416:12334"
+  },
+  {
+    "id": "asset-c46ae.svg",
+    "name": "c46ae",
+    "src": "/assets/c46ae.svg",
+    "category": "资源图标",
+    "file": "c46ae.svg",
+    "aliases": [
+      "c46ae.svg"
+    ],
+    "searchNames": [
+      "c46ae"
+    ],
+    "usages": [
+      "src/PrintSettings.tsx"
+    ]
+  },
+  {
+    "id": "asset-5f24c.svg",
+    "name": "5f24c",
+    "src": "/assets/5f24c.svg",
+    "category": "资源图标",
+    "file": "5f24c.svg",
+    "aliases": [
+      "5f24c.svg"
+    ],
+    "searchNames": [
+      "5f24c"
+    ],
+    "usages": [
+      "src/ToolPicker.tsx",
+      "src/ui/controls.tsx",
+      "Figma / 416:12346"
+    ],
+    "figmaNode": "416:12346"
+  },
+  {
+    "id": "asset-lucide/copy.svg",
+    "name": "copy",
+    "src": "/assets/lucide/copy.svg",
+    "category": "Lucide",
+    "file": "lucide/copy.svg",
+    "aliases": [
+      "lucide/copy.svg"
+    ],
+    "searchNames": [
+      "copy"
+    ],
+    "usages": [
+      "src/VectorToolbar.tsx",
+      "src/chat/ChatResponseActions.tsx",
+      "Figma / 416:12378"
+    ],
+    "figmaNode": "416:12378"
+  },
+  {
+    "id": "asset-wonder/boolean-union.svg",
+    "name": "boolean-union",
+    "src": "/assets/wonder/boolean-union.svg",
+    "category": "Wonder",
+    "file": "wonder/boolean-union.svg",
+    "aliases": [
+      "wonder/boolean-union.svg"
+    ],
+    "searchNames": [
+      "boolean-union"
+    ],
+    "usages": [
+      "src/VectorToolbar.tsx"
+    ]
+  },
+  {
+    "id": "asset-wonder/boolean-subtract.svg",
+    "name": "boolean-subtract",
+    "src": "/assets/wonder/boolean-subtract.svg",
+    "category": "Wonder",
+    "file": "wonder/boolean-subtract.svg",
+    "aliases": [
+      "wonder/boolean-subtract.svg"
+    ],
+    "searchNames": [
+      "boolean-subtract"
+    ],
+    "usages": [
+      "src/VectorToolbar.tsx"
+    ]
+  },
+  {
+    "id": "asset-wonder/boolean-intersect.svg",
+    "name": "boolean-intersect",
+    "src": "/assets/wonder/boolean-intersect.svg",
+    "category": "Wonder",
+    "file": "wonder/boolean-intersect.svg",
+    "aliases": [
+      "wonder/boolean-intersect.svg"
+    ],
+    "searchNames": [
+      "boolean-intersect"
+    ],
+    "usages": [
+      "src/VectorToolbar.tsx"
+    ]
+  },
+  {
+    "id": "asset-wonder/boolean-exclude.svg",
+    "name": "boolean-exclude",
+    "src": "/assets/wonder/boolean-exclude.svg",
+    "category": "Wonder",
+    "file": "wonder/boolean-exclude.svg",
+    "aliases": [
+      "wonder/boolean-exclude.svg"
+    ],
+    "searchNames": [
+      "boolean-exclude"
+    ],
+    "usages": [
+      "src/VectorToolbar.tsx"
+    ]
+  },
+  {
+    "id": "asset-lucide/file-search.svg",
+    "name": "file-search",
+    "src": "/assets/lucide/file-search.svg",
+    "category": "Lucide",
+    "file": "lucide/file-search.svg",
+    "aliases": [
+      "lucide/file-search.svg"
+    ],
+    "searchNames": [
+      "file-search"
+    ],
+    "usages": [
+      "src/chat/ChatActivity.tsx",
+      "src/chat/ChatActivityTimeline.tsx",
+      "Figma / 416:12350"
+    ],
+    "figmaNode": "416:12350"
+  },
+  {
+    "id": "asset-template-imgIc.svg",
+    "name": "template-imgIc",
+    "src": "/assets/template-imgIc.svg",
+    "category": "资源图标",
+    "file": "template-imgIc.svg",
+    "aliases": [
+      "template-imgIc.svg"
+    ],
+    "searchNames": [
+      "template-imgIc"
+    ],
+    "usages": [
+      "src/chat/ChatActivity.tsx",
+      "src/chat/ChatActivityTimeline.tsx",
+      "src/ui/controls.tsx",
+      "Figma / 416:12356"
+    ],
+    "figmaNode": "416:12356"
+  },
+  {
+    "id": "asset-lucide/folder-open.svg",
+    "name": "资产",
+    "src": "/assets/lucide/folder-open.svg",
+    "category": "Lucide",
+    "file": "lucide/folder-open.svg",
+    "aliases": [
+      "lucide/folder-open.svg",
+      "lucide/rail-folder-open.svg"
+    ],
+    "searchNames": [
+      "资产"
+    ],
+    "usages": [
+      "src/chat/ChatActivity.tsx",
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19247"
+    ],
+    "figmaNode": "427:19247"
+  },
+  {
+    "id": "asset-lucide/brain.svg",
+    "name": "brain",
+    "src": "/assets/lucide/brain.svg",
+    "category": "Lucide",
+    "file": "lucide/brain.svg",
+    "aliases": [
+      "lucide/brain.svg"
+    ],
+    "searchNames": [
+      "brain"
+    ],
+    "usages": [
+      "src/chat/ChatActivityTimeline.tsx",
+      "Figma / 416:12363"
+    ],
+    "figmaNode": "416:12363"
+  },
+  {
+    "id": "asset-lucide/copy-check.svg",
+    "name": "copy-check",
+    "src": "/assets/lucide/copy-check.svg",
+    "category": "Lucide",
+    "file": "lucide/copy-check.svg",
+    "aliases": [
+      "lucide/copy-check.svg"
+    ],
+    "searchNames": [
+      "copy-check"
+    ],
+    "usages": [
+      "src/chat/ChatResponseActions.tsx",
+      "Figma / 416:12373"
+    ],
+    "figmaNode": "416:12373"
+  },
+  {
+    "id": "asset-lucide/thumbs-up.svg",
+    "name": "thumbs-up",
+    "src": "/assets/lucide/thumbs-up.svg",
+    "category": "Lucide",
+    "file": "lucide/thumbs-up.svg",
+    "aliases": [
+      "lucide/thumbs-up.svg"
+    ],
+    "searchNames": [
+      "thumbs-up"
+    ],
+    "usages": [
+      "src/chat/ChatResponseActions.tsx",
+      "Figma / 416:12382"
+    ],
+    "figmaNode": "416:12382"
+  },
+  {
+    "id": "asset-lucide/thumbs-down.svg",
+    "name": "thumbs-down",
+    "src": "/assets/lucide/thumbs-down.svg",
+    "category": "Lucide",
+    "file": "lucide/thumbs-down.svg",
+    "aliases": [
+      "lucide/thumbs-down.svg"
+    ],
+    "searchNames": [
+      "thumbs-down"
+    ],
+    "usages": [
+      "src/chat/ChatResponseActions.tsx",
+      "Figma / 416:12386"
+    ],
+    "figmaNode": "416:12386"
+  },
+  {
+    "id": "asset-lucide/rotate-ccw.svg",
+    "name": "rotate-ccw",
+    "src": "/assets/lucide/rotate-ccw.svg",
+    "category": "Lucide",
+    "file": "lucide/rotate-ccw.svg",
+    "aliases": [
+      "lucide/rotate-ccw.svg"
+    ],
+    "searchNames": [
+      "rotate-ccw"
+    ],
+    "usages": [
+      "src/chat/ChatResponseActions.tsx",
+      "src/main.tsx",
+      "Figma / 416:12390"
+    ],
+    "figmaNode": "416:12390"
+  },
+  {
+    "id": "asset-lucide/arrow-up.svg",
+    "name": "arrow-up",
+    "src": "/assets/lucide/arrow-up.svg",
+    "category": "Lucide",
+    "file": "lucide/arrow-up.svg",
+    "aliases": [
+      "lucide/arrow-up.svg"
+    ],
+    "searchNames": [
+      "arrow-up"
+    ],
+    "usages": [
+      "src/chat/ChatThread.tsx",
+      "src/ui/SendButton.tsx",
+      "Figma / 416:12394"
+    ],
+    "figmaNode": "416:12394"
+  },
+  {
+    "id": "asset-164f5.svg",
+    "name": "164f5",
+    "src": "/assets/164f5.svg",
+    "category": "资源图标",
+    "file": "164f5.svg",
+    "aliases": [
+      "164f5.svg"
+    ],
+    "searchNames": [
+      "164f5"
+    ],
+    "usages": [
+      "src/chat/ChatThread.tsx",
+      "Figma / 416:12400"
+    ],
+    "figmaNode": "416:12400"
+  },
+  {
+    "id": "asset-47845.svg",
+    "name": "移动",
+    "src": "/assets/47845.svg",
+    "category": "资源图标",
+    "file": "47845.svg",
+    "aliases": [
+      "47845.svg",
+      "lucide/rail-mouse-pointer-2.svg"
+    ],
+    "searchNames": [
+      "移动"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19202"
+    ],
+    "figmaNode": "427:19202"
+  },
+  {
+    "id": "asset-a015b.svg",
+    "name": "抓手",
+    "src": "/assets/a015b.svg",
+    "category": "资源图标",
+    "file": "a015b.svg",
+    "aliases": [
+      "a015b.svg",
+      "lucide/rail-hand.svg"
+    ],
+    "searchNames": [
+      "抓手"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19179"
+    ],
+    "figmaNode": "427:19179"
+  },
+  {
+    "id": "asset-7e649.svg",
+    "name": "矩形",
+    "src": "/assets/7e649.svg",
+    "category": "资源图标",
+    "file": "7e649.svg",
+    "aliases": [
+      "7e649.svg",
+      "lucide/rail-square.svg"
+    ],
+    "searchNames": [
+      "矩形"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19159"
+    ],
+    "figmaNode": "427:19159"
+  },
+  {
+    "id": "asset-e9d81.svg",
+    "name": "圆形",
+    "src": "/assets/e9d81.svg",
+    "category": "资源图标",
+    "file": "e9d81.svg",
+    "aliases": [
+      "e9d81.svg",
+      "lucide/rail-circle.svg"
+    ],
+    "searchNames": [
+      "圆形"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19408"
+    ],
+    "figmaNode": "427:19408"
+  },
+  {
+    "id": "asset-c4e84.svg",
+    "name": "三角形",
+    "src": "/assets/c4e84.svg",
+    "category": "资源图标",
+    "file": "c4e84.svg",
+    "aliases": [
+      "c4e84.svg",
+      "lucide/rail-triangle.svg"
+    ],
+    "searchNames": [
+      "三角形"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19292"
+    ],
+    "figmaNode": "427:19292"
+  },
+  {
+    "id": "asset-22bbb.svg",
+    "name": "星形",
+    "src": "/assets/22bbb.svg",
+    "category": "资源图标",
+    "file": "22bbb.svg",
+    "aliases": [
+      "22bbb.svg",
+      "lucide/rail-star.svg"
+    ],
+    "searchNames": [
+      "星形"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19139"
+    ],
+    "figmaNode": "427:19139"
+  },
+  {
+    "id": "asset-0847f.svg",
+    "name": "0847f",
+    "src": "/assets/0847f.svg",
+    "category": "资源图标",
+    "file": "0847f.svg",
+    "aliases": [
+      "0847f.svg"
+    ],
+    "searchNames": [
+      "0847f"
+    ],
+    "usages": [
+      "src/main.tsx"
+    ]
+  },
+  {
+    "id": "asset-21875.svg",
+    "name": "21875",
+    "src": "/assets/21875.svg",
+    "category": "资源图标",
+    "file": "21875.svg",
+    "aliases": [
+      "21875.svg"
+    ],
+    "searchNames": [
+      "21875"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "Figma / 416:12443"
+    ],
+    "figmaNode": "416:12443"
+  },
+  {
+    "id": "asset-lucide/case-sensitive.svg",
+    "name": "花字",
+    "src": "/assets/lucide/case-sensitive.svg",
+    "category": "Lucide",
+    "file": "lucide/case-sensitive.svg",
+    "aliases": [
+      "lucide/case-sensitive.svg",
+      "lucide/rail-case-sensitive.svg"
+    ],
+    "searchNames": [
+      "花字"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19222"
+    ],
+    "figmaNode": "427:19222"
+  },
+  {
+    "id": "asset-24491.svg",
+    "name": "素材",
+    "src": "/assets/24491.svg",
+    "category": "资源图标",
+    "file": "24491.svg",
+    "aliases": [
+      "24491.svg"
+    ],
+    "searchNames": [
+      "素材"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19267"
+    ],
+    "figmaNode": "427:19267"
+  },
+  {
+    "id": "asset-lucide/rail-sticker.svg",
+    "name": "模板",
+    "src": "/assets/lucide/rail-sticker.svg",
+    "category": "Lucide",
+    "file": "lucide/rail-sticker.svg",
+    "aliases": [
+      "lucide/rail-sticker.svg"
+    ],
+    "searchNames": [
+      "模板"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19312"
+    ],
+    "figmaNode": "427:19312"
+  },
+  {
+    "id": "asset-b8753.svg",
+    "name": "b8753",
+    "src": "/assets/b8753.svg",
+    "category": "资源图标",
+    "file": "b8753.svg",
+    "aliases": [
+      "b8753.svg"
+    ],
+    "searchNames": [
+      "b8753"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "Figma / 416:12469"
+    ],
+    "figmaNode": "416:12469"
+  },
+  {
+    "id": "asset-e233f.svg",
+    "name": "e233f",
+    "src": "/assets/e233f.svg",
+    "category": "资源图标",
+    "file": "e233f.svg",
+    "aliases": [
+      "e233f.svg"
+    ],
+    "searchNames": [
+      "e233f"
+    ],
+    "usages": [
+      "src/main.tsx"
+    ]
+  },
+  {
+    "id": "asset-a6b64.svg",
+    "name": "a6b64",
+    "src": "/assets/a6b64.svg",
+    "category": "资源图标",
+    "file": "a6b64.svg",
+    "aliases": [
+      "a6b64.svg"
+    ],
+    "searchNames": [
+      "a6b64"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "Figma / 416:12483"
+    ],
+    "figmaNode": "416:12483"
+  },
+  {
+    "id": "asset-f2c08.svg",
+    "name": "f2c08",
+    "src": "/assets/f2c08.svg",
+    "category": "资源图标",
+    "file": "f2c08.svg",
+    "aliases": [
+      "f2c08.svg"
+    ],
+    "searchNames": [
+      "f2c08"
+    ],
+    "usages": [
+      "src/main.tsx"
+    ]
+  },
+  {
+    "id": "asset-lucide/locate-fixed.svg",
+    "name": "locate-fixed",
+    "src": "/assets/lucide/locate-fixed.svg",
+    "category": "Lucide",
+    "file": "lucide/locate-fixed.svg",
+    "aliases": [
+      "lucide/locate-fixed.svg"
+    ],
+    "searchNames": [
+      "locate-fixed"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "Figma / 416:12495"
+    ],
+    "figmaNode": "416:12495"
+  },
+  {
+    "id": "asset-6b332.svg",
+    "name": "6b332",
+    "src": "/assets/6b332.svg",
+    "category": "资源图标",
+    "file": "6b332.svg",
+    "aliases": [
+      "6b332.svg"
+    ],
+    "searchNames": [
+      "6b332"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "Figma / 416:12503"
+    ],
+    "figmaNode": "416:12503"
+  },
+  {
+    "id": "asset-82a68.svg",
+    "name": "82a68",
+    "src": "/assets/82a68.svg",
+    "category": "资源图标",
+    "file": "82a68.svg",
+    "aliases": [
+      "82a68.svg"
+    ],
+    "searchNames": [
+      "82a68"
+    ],
+    "usages": [
+      "src/main.tsx",
+      "Figma / 416:12507"
+    ],
+    "figmaNode": "416:12507"
+  },
+  {
+    "id": "asset-8c3cf.svg",
+    "name": "8c3cf",
+    "src": "/assets/8c3cf.svg",
+    "category": "资源图标",
+    "file": "8c3cf.svg",
+    "aliases": [
+      "8c3cf.svg",
+      "19d2c.svg"
+    ],
+    "searchNames": [
+      "8c3cf",
+      "19d2c"
+    ],
+    "usages": [
+      "src/main.tsx"
+    ]
+  },
+  {
+    "id": "asset-4ec71.svg",
+    "name": "4ec71",
+    "src": "/assets/4ec71.svg",
+    "category": "资源图标",
+    "file": "4ec71.svg",
+    "aliases": [
+      "4ec71.svg"
+    ],
+    "searchNames": [
+      "4ec71"
+    ],
+    "usages": [
+      "src/selectionControls.ts"
+    ]
+  },
+  {
+    "id": "asset-7c976.svg",
+    "name": "7c976",
+    "src": "/assets/7c976.svg",
+    "category": "资源图标",
+    "file": "7c976.svg",
+    "aliases": [
+      "7c976.svg"
+    ],
+    "searchNames": [
+      "7c976"
+    ],
+    "usages": [
+      "src/selectionControls.ts"
+    ]
+  },
+  {
+    "id": "asset-5d009.svg",
+    "name": "5d009",
+    "src": "/assets/5d009.svg",
+    "category": "资源图标",
+    "file": "5d009.svg",
+    "aliases": [
+      "5d009.svg"
+    ],
+    "searchNames": [
+      "5d009"
+    ],
+    "usages": [
+      "src/style.css",
+      "src/ui/controls.css"
+    ]
+  },
+  {
+    "id": "asset-10b47.svg",
+    "name": "10b47",
+    "src": "/assets/10b47.svg",
+    "category": "资源图标",
+    "file": "10b47.svg",
+    "aliases": [
+      "10b47.svg"
+    ],
+    "searchNames": [
+      "10b47"
+    ],
+    "usages": [
+      "src/style.css"
+    ]
+  },
+  {
+    "id": "asset-lucide/file.svg",
+    "name": "项目文件",
+    "src": "/assets/lucide/file.svg",
+    "category": "Lucide",
+    "file": "lucide/file.svg",
+    "aliases": [
+      "lucide/file.svg"
+    ],
+    "searchNames": [
+      "项目文件"
+    ],
+    "usages": [
+      "src/style.css",
+      "Figma / 427:19751"
+    ],
+    "figmaNode": "427:19751"
+  },
+  {
+    "id": "asset-8db56.svg",
+    "name": "文字",
+    "src": "/assets/8db56.svg",
+    "category": "资源图标",
+    "file": "8db56.svg",
+    "aliases": [
+      "8db56.svg",
+      "lucide/rail-type.svg"
+    ],
+    "searchNames": [
+      "文字"
+    ],
+    "usages": [
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19354"
+    ],
+    "figmaNode": "427:19354"
+  },
+  {
+    "id": "asset-lucide/rail-panels-top-left.svg",
+    "name": "rail-panels-top-left",
+    "src": "/assets/lucide/rail-panels-top-left.svg",
+    "category": "Lucide",
+    "file": "lucide/rail-panels-top-left.svg",
+    "aliases": [
+      "lucide/rail-panels-top-left.svg"
+    ],
+    "searchNames": [
+      "rail-panels-top-left"
+    ],
+    "usages": [
+      "src/ui/EditorRails.tsx",
+      "Figma / 416:12457"
+    ],
+    "figmaNode": "416:12457"
+  },
+  {
+    "id": "asset-lucide/plus.svg",
+    "name": "上传",
+    "src": "/assets/lucide/plus.svg",
+    "category": "Lucide",
+    "file": "lucide/plus.svg",
+    "aliases": [
+      "lucide/plus.svg",
+      "lucide/rail-plus.svg"
+    ],
+    "searchNames": [
+      "上传"
+    ],
+    "usages": [
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19437"
+    ],
+    "figmaNode": "427:19437"
+  },
+  {
+    "id": "asset-d728b.svg",
+    "name": "d728b",
+    "src": "/assets/d728b.svg",
+    "category": "资源图标",
+    "file": "d728b.svg",
+    "aliases": [
+      "d728b.svg"
+    ],
+    "searchNames": [
+      "d728b"
+    ],
+    "usages": [
+      "src/ui/EditorRails.tsx"
+    ]
+  },
+  {
+    "id": "asset-9d1f1.svg",
+    "name": "9d1f1",
+    "src": "/assets/9d1f1.svg",
+    "category": "资源图标",
+    "file": "9d1f1.svg",
+    "aliases": [
+      "9d1f1.svg"
+    ],
+    "searchNames": [
+      "9d1f1"
+    ],
+    "usages": [
+      "src/ui/PanelIcon.tsx",
+      "src/ui/ProjectNavigation.tsx",
+      "Figma / 416:12551"
+    ],
+    "figmaNode": "416:12551"
+  },
+  {
+    "id": "asset-lucide/ellipsis.svg",
+    "name": "ellipsis",
+    "src": "/assets/lucide/ellipsis.svg",
+    "category": "Lucide",
+    "file": "lucide/ellipsis.svg",
+    "aliases": [
+      "lucide/ellipsis.svg"
+    ],
+    "searchNames": [
+      "ellipsis"
+    ],
+    "usages": [
+      "src/ui/PanelIcon.tsx",
+      "Figma / 416:12287"
+    ],
+    "figmaNode": "416:12287"
+  },
+  {
+    "id": "asset-87ba7.svg",
+    "name": "首页",
+    "src": "/assets/87ba7.svg",
+    "category": "资源图标",
+    "file": "87ba7.svg",
+    "aliases": [
+      "87ba7.svg"
+    ],
+    "searchNames": [
+      "首页"
+    ],
+    "usages": [
+      "src/ui/ProjectNavigation.tsx",
+      "Figma / 427:19725"
+    ],
+    "figmaNode": "427:19725"
+  },
+  {
+    "id": "asset-e70cc.svg",
+    "name": "e70cc",
+    "src": "/assets/e70cc.svg",
+    "category": "资源图标",
+    "file": "e70cc.svg",
+    "aliases": [
+      "e70cc.svg"
+    ],
+    "searchNames": [
+      "e70cc"
+    ],
+    "usages": [
+      "src/ui/ProjectNavigation.tsx"
+    ]
+  },
+  {
+    "id": "asset-crop-imgFrame2036091902.svg",
+    "name": "crop-imgFrame2036091902",
+    "src": "/assets/crop-imgFrame2036091902.svg",
+    "category": "资源图标",
+    "file": "crop-imgFrame2036091902.svg",
+    "aliases": [
+      "crop-imgFrame2036091902.svg"
+    ],
+    "searchNames": [
+      "crop-imgFrame2036091902"
+    ],
+    "usages": [
+      "src/ui/RatioGrid.tsx",
+      "Figma / 416:12122"
+    ],
+    "figmaNode": "416:12122"
+  },
+  {
+    "id": "asset-lucide/rail-blend.svg",
+    "name": "纹理",
+    "src": "/assets/lucide/rail-blend.svg",
+    "category": "Lucide",
+    "file": "lucide/rail-blend.svg",
+    "aliases": [
+      "lucide/rail-blend.svg"
+    ],
+    "searchNames": [
+      "纹理"
+    ],
+    "usages": [
+      "src/ui/EditorRails.tsx",
+      "Figma / 427:19478"
+    ],
+    "figmaNode": "427:19478"
+  },
+  {
+    "id": "asset-f6a4b.svg",
+    "name": "旋转 90°",
+    "src": "/assets/f6a4b.svg",
+    "category": "资源图标",
+    "file": "f6a4b.svg",
+    "aliases": [
+      "f6a4b.svg"
+    ],
+    "searchNames": [
+      "旋转 90°"
+    ],
+    "usages": [
+      "Figma / 414:18894"
+    ],
+    "figmaNode": "414:18894"
+  },
+  {
+    "id": "asset-lucide/copy-minus.svg",
+    "name": "copy-minus",
+    "src": "/assets/lucide/copy-minus.svg",
+    "category": "Lucide",
+    "file": "lucide/copy-minus.svg",
+    "aliases": [
+      "lucide/copy-minus.svg"
+    ],
+    "searchNames": [
+      "copy-minus"
+    ],
+    "usages": [
+      "Figma / 416:12292"
+    ],
+    "figmaNode": "416:12292"
+  },
+  {
+    "id": "asset-figma/rotate.svg",
+    "name": "f6a4b",
+    "src": "/assets/figma/rotate.svg",
+    "category": "资源图标",
+    "file": "figma/rotate.svg",
+    "aliases": [
+      "figma/rotate.svg"
+    ],
+    "searchNames": [
+      "f6a4b"
+    ],
+    "usages": [
+      "Figma / 416:12331"
+    ],
+    "figmaNode": "416:12331"
+  },
+  {
+    "id": "asset-lucide/chevron-right.svg",
+    "name": "右箭头",
+    "src": "/assets/lucide/chevron-right.svg",
+    "category": "Lucide",
+    "file": "lucide/chevron-right.svg",
+    "aliases": [
+      "lucide/chevron-right.svg"
+    ],
+    "searchNames": [
+      "右箭头"
+    ],
+    "usages": [
+      "Figma / 427:21124"
+    ],
+    "figmaNode": "427:21124"
+  },
+  {
+    "id": "asset-lucide/chevron-up.svg",
+    "name": "上箭头",
+    "src": "/assets/lucide/chevron-up.svg",
+    "category": "Lucide",
+    "file": "lucide/chevron-up.svg",
+    "aliases": [
+      "lucide/chevron-up.svg"
+    ],
+    "searchNames": [
+      "上箭头"
+    ],
+    "usages": [
+      "Figma / 427:21166"
+    ],
+    "figmaNode": "427:21166"
+  }
+]

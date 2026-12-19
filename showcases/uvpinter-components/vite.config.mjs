@@ -1,0 +1,1 @@
+import{defineConfig}from'vite';import react from'@vitejs/plugin-react';export default defineConfig({base:'/assets/works/uvpinter/components/',publicDir:false,plugins:[react()],build:{target:'esnext',outDir:'../../assets/works/uvpinter/components',emptyOutDir:false}});

@@ -1,0 +1,461 @@
+[
+  {
+    "file": "lucide/images.svg",
+    "name": "images",
+    "figmaNode": "416:12098",
+    "aliases": []
+  },
+  {
+    "file": "lucide/scan.svg",
+    "name": "scan",
+    "figmaNode": "416:12104",
+    "aliases": []
+  },
+  {
+    "file": "9a04e.svg",
+    "name": "9a04e",
+    "figmaNode": "416:12108",
+    "aliases": []
+  },
+  {
+    "file": "54a79.svg",
+    "name": "54a79",
+    "figmaNode": "416:12112",
+    "aliases": []
+  },
+  {
+    "file": "lucide/panel-left-close.svg",
+    "name": "panel-left-close",
+    "figmaNode": "416:12118",
+    "aliases": []
+  },
+  {
+    "file": "crop-imgFrame2036091902.svg",
+    "name": "crop-imgFrame2036091902",
+    "figmaNode": "416:12122",
+    "aliases": []
+  },
+  {
+    "file": "6146d.svg",
+    "name": "6146d",
+    "figmaNode": "416:12193",
+    "aliases": []
+  },
+  {
+    "file": "f6a4b.svg",
+    "name": "旋转 90°",
+    "figmaNode": "414:18894",
+    "aliases": []
+  },
+  {
+    "file": "1c330.svg",
+    "name": "1c330",
+    "figmaNode": "416:12256",
+    "aliases": []
+  },
+  {
+    "file": "lucide/ellipsis.svg",
+    "name": "ellipsis",
+    "figmaNode": "416:12287",
+    "aliases": []
+  },
+  {
+    "file": "lucide/copy-minus.svg",
+    "name": "copy-minus",
+    "figmaNode": "416:12292",
+    "aliases": []
+  },
+  {
+    "file": "da791.svg",
+    "name": "da791",
+    "figmaNode": "416:12297",
+    "aliases": []
+  },
+  {
+    "file": "53c50.svg",
+    "name": "53c50",
+    "figmaNode": "416:12305",
+    "aliases": []
+  },
+  {
+    "file": "46cd8.svg",
+    "name": "46cd8",
+    "figmaNode": "416:12310",
+    "aliases": []
+  },
+  {
+    "file": "figma/rotate.svg",
+    "name": "f6a4b",
+    "figmaNode": "416:12331",
+    "aliases": []
+  },
+  {
+    "file": "69ce7.svg",
+    "name": "拍摄",
+    "figmaNode": "416:12334",
+    "aliases": []
+  },
+  {
+    "file": "5f24c.svg",
+    "name": "5f24c",
+    "figmaNode": "416:12346",
+    "aliases": []
+  },
+  {
+    "file": "lucide/file-search.svg",
+    "name": "file-search",
+    "figmaNode": "416:12350",
+    "aliases": []
+  },
+  {
+    "file": "template-imgIc.svg",
+    "name": "template-imgIc",
+    "figmaNode": "416:12356",
+    "aliases": []
+  },
+  {
+    "file": "lucide/brain.svg",
+    "name": "brain",
+    "figmaNode": "416:12363",
+    "aliases": []
+  },
+  {
+    "file": "lucide/copy-check.svg",
+    "name": "copy-check",
+    "figmaNode": "416:12373",
+    "aliases": []
+  },
+  {
+    "file": "lucide/copy.svg",
+    "name": "copy",
+    "figmaNode": "416:12378",
+    "aliases": []
+  },
+  {
+    "file": "lucide/thumbs-up.svg",
+    "name": "thumbs-up",
+    "figmaNode": "416:12382",
+    "aliases": []
+  },
+  {
+    "file": "lucide/thumbs-down.svg",
+    "name": "thumbs-down",
+    "figmaNode": "416:12386",
+    "aliases": []
+  },
+  {
+    "file": "lucide/rotate-ccw.svg",
+    "name": "rotate-ccw",
+    "figmaNode": "416:12390",
+    "aliases": []
+  },
+  {
+    "file": "lucide/arrow-up.svg",
+    "name": "arrow-up",
+    "figmaNode": "416:12394",
+    "aliases": []
+  },
+  {
+    "file": "164f5.svg",
+    "name": "164f5",
+    "figmaNode": "416:12400",
+    "aliases": []
+  },
+  {
+    "file": "21875.svg",
+    "name": "21875",
+    "figmaNode": "416:12443",
+    "aliases": []
+  },
+  {
+    "file": "lucide/rail-panels-top-left.svg",
+    "name": "rail-panels-top-left",
+    "figmaNode": "416:12457",
+    "aliases": []
+  },
+  {
+    "file": "b8753.svg",
+    "name": "b8753",
+    "figmaNode": "416:12469",
+    "aliases": []
+  },
+  {
+    "file": "a6b64.svg",
+    "name": "a6b64",
+    "figmaNode": "416:12483",
+    "aliases": []
+  },
+  {
+    "file": "lucide/locate-fixed.svg",
+    "name": "locate-fixed",
+    "figmaNode": "416:12495",
+    "aliases": []
+  },
+  {
+    "file": "6b332.svg",
+    "name": "6b332",
+    "figmaNode": "416:12503",
+    "aliases": []
+  },
+  {
+    "file": "82a68.svg",
+    "name": "82a68",
+    "figmaNode": "416:12507",
+    "aliases": []
+  },
+  {
+    "file": "9d1f1.svg",
+    "name": "9d1f1",
+    "figmaNode": "416:12551",
+    "aliases": []
+  },
+  {
+    "file": "lucide/rail-star.svg",
+    "aliases": [
+      "22bbb.svg"
+    ],
+    "name": "星形",
+    "figmaNode": "427:19139"
+  },
+  {
+    "file": "lucide/rail-circle.svg",
+    "aliases": [
+      "e9d81.svg"
+    ],
+    "name": "圆形",
+    "figmaNode": "427:19408"
+  },
+  {
+    "file": "lucide/rail-square.svg",
+    "aliases": [
+      "7e649.svg"
+    ],
+    "name": "矩形",
+    "figmaNode": "427:19159"
+  },
+  {
+    "file": "lucide/rail-triangle.svg",
+    "aliases": [
+      "c4e84.svg",
+      "crop-imgFrame2036091903.svg"
+    ],
+    "name": "三角形",
+    "figmaNode": "427:19292"
+  },
+  {
+    "file": "24491.svg",
+    "aliases": [],
+    "name": "素材",
+    "figmaNode": "427:19267"
+  },
+  {
+    "file": "lucide/rail-case-sensitive.svg",
+    "aliases": [
+      "lucide/case-sensitive.svg"
+    ],
+    "name": "花字",
+    "figmaNode": "427:19222"
+  },
+  {
+    "file": "lucide/rail-type.svg",
+    "aliases": [
+      "8db56.svg"
+    ],
+    "name": "文字",
+    "figmaNode": "427:19354"
+  },
+  {
+    "file": "lucide/rail-mouse-pointer-2.svg",
+    "aliases": [
+      "47845.svg"
+    ],
+    "name": "移动",
+    "figmaNode": "427:19202"
+  },
+  {
+    "file": "lucide/rail-hand.svg",
+    "aliases": [
+      "a015b.svg",
+      "lucide/hand.svg"
+    ],
+    "name": "抓手",
+    "figmaNode": "427:19179"
+  },
+  {
+    "file": "lucide/rail-sticker.svg",
+    "aliases": [
+      "acbbc.svg"
+    ],
+    "name": "模板",
+    "figmaNode": "427:19312"
+  },
+  {
+    "file": "lucide/rail-folder-open.svg",
+    "aliases": [
+      "lucide/folder-open.svg"
+    ],
+    "name": "资产",
+    "figmaNode": "427:19247"
+  },
+  {
+    "file": "lucide/rail-plus.svg",
+    "aliases": [
+      "lucide/plus.svg"
+    ],
+    "name": "上传",
+    "figmaNode": "427:19437"
+  },
+  {
+    "file": "lucide/rail-blend.svg",
+    "aliases": [],
+    "name": "纹理",
+    "figmaNode": "427:19478"
+  },
+  {
+    "file": "lucide/rail-image-plus.svg",
+    "aliases": [
+      "65f6a.svg"
+    ],
+    "name": "AI 图片",
+    "figmaNode": "427:19528"
+  },
+  {
+    "file": "lucide/file.svg",
+    "aliases": [],
+    "name": "项目文件",
+    "figmaNode": "427:19751"
+  },
+  {
+    "file": "87ba7.svg",
+    "aliases": [],
+    "name": "首页",
+    "figmaNode": "427:19725"
+  },
+  {
+    "file": "3bc2d.svg",
+    "aliases": [],
+    "name": "文字提取",
+    "figmaNode": "427:20780"
+  },
+  {
+    "file": "d7f6e.svg",
+    "aliases": [],
+    "name": "高清",
+    "figmaNode": "427:20744"
+  },
+  {
+    "file": "7149c.svg",
+    "aliases": [],
+    "name": "橡皮擦",
+    "figmaNode": "427:20963"
+  },
+  {
+    "file": "e7364.svg",
+    "aliases": [],
+    "name": "描边",
+    "figmaNode": "427:21026"
+  },
+  {
+    "file": "8677c.svg",
+    "aliases": [],
+    "name": "裁剪",
+    "figmaNode": "427:20279"
+  },
+  {
+    "file": "782f7.svg",
+    "aliases": [],
+    "name": "背景提取",
+    "figmaNode": "427:20932"
+  },
+  {
+    "file": "b8a80.svg",
+    "aliases": [],
+    "name": "调整",
+    "figmaNode": "427:20391"
+  },
+  {
+    "file": "43140.svg",
+    "aliases": [],
+    "name": "左对齐",
+    "figmaNode": "427:20437"
+  },
+  {
+    "file": "69c2c.svg",
+    "aliases": [],
+    "name": "水平居中",
+    "figmaNode": "427:20465"
+  },
+  {
+    "file": "9f01d.svg",
+    "aliases": [],
+    "name": "右对齐",
+    "figmaNode": "427:20492"
+  },
+  {
+    "file": "b7c54.svg",
+    "aliases": [],
+    "name": "顶对齐",
+    "figmaNode": "427:20520"
+  },
+  {
+    "file": "cb623.svg",
+    "aliases": [],
+    "name": "垂直居中",
+    "figmaNode": "427:20548"
+  },
+  {
+    "file": "d96f9.svg",
+    "aliases": [],
+    "name": "底对齐",
+    "figmaNode": "427:20575"
+  },
+  {
+    "file": "8d3e8.svg",
+    "aliases": [],
+    "name": "垂直翻转",
+    "figmaNode": "427:19562"
+  },
+  {
+    "file": "73572.svg",
+    "aliases": [],
+    "name": "水平翻转",
+    "figmaNode": "427:19607"
+  },
+  {
+    "file": "bc113.svg",
+    "aliases": [],
+    "name": "旋转90度",
+    "figmaNode": "427:20169"
+  },
+  {
+    "file": "lucide/chevron-left.svg",
+    "aliases": [
+      "ee728.svg",
+      "text-imgArrowLeft.svg"
+    ],
+    "name": "左箭头",
+    "figmaNode": "427:21102"
+  },
+  {
+    "file": "lucide/chevron-right.svg",
+    "aliases": [],
+    "name": "右箭头",
+    "figmaNode": "427:21124"
+  },
+  {
+    "file": "lucide/chevron-down.svg",
+    "aliases": [
+      "5ff60.svg",
+      "e3393.svg",
+      "be4ad.svg"
+    ],
+    "name": "下箭头",
+    "figmaNode": "427:21145"
+  },
+  {
+    "file": "lucide/chevron-up.svg",
+    "aliases": [],
+    "name": "上箭头",
+    "figmaNode": "427:21166"
+  }
+]

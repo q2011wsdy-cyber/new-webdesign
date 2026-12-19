@@ -1,0 +1,1 @@
+.assistant-avatar{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:0;vertical-align:middle}.assistant-avatar>svg{display:block;width:100%;height:100%;overflow:visible}.assistant-avatar [data-part=body]>circle,.assistant-avatar [data-part=left]>circle,.assistant-avatar [data-part=right]>circle{transition:fill 200ms ease-out}
