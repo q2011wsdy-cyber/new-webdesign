@@ -1,0 +1,4 @@
+/* Plan B reuses the complete home page. Only the case presentation differs. */
+.work-screen .work-bento{grid-auto-columns:min(72vw,1100px);gap:36px!important;scroll-snap-type:x proximity}
+.work-screen .work-tile,.work-screen .generic-work-cover{height:calc(100svh - 280px)!important;max-height:680px;aspect-ratio:auto!important}
+@media(max-width:720px){.work-screen .work-bento{grid-auto-columns:86vw;gap:20px!important}.work-screen .work-tile,.work-screen .generic-work-cover{height:min(58svh,100vw)!important}}
