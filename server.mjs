@@ -8,6 +8,7 @@ const root = process.cwd();
 const port = Number(process.env.PORT || 4173);
 const dataFile = join(root, 'data', 'site-content.json');
 const uploadDir = join(root, 'assets', 'uploads');
+const redirects = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8')).redirects || [];
 const allowedExt = new Set(['.webp', '.png', '.jpg', '.jpeg', '.gif', '.mp4']);
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -42,6 +43,13 @@ function readBody(req, limit = 140 * 1024 * 1024) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const redirect = redirects.find(route => route.source === url.pathname);
+    if (redirect) {
+      const destination = new URL(redirect.destination, url);
+      if (!destination.search) destination.search = url.search;
+      res.writeHead(redirect.permanent ? 308 : 307, { location: `${destination.pathname}${destination.search}${destination.hash}` });
+      return res.end();
+    }
     if (url.pathname === '/api/content' && req.method === 'GET') {
       return json(res, 200, JSON.parse(await readFile(dataFile, 'utf8')));
     }

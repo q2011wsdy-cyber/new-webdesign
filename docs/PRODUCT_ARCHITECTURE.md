@@ -20,25 +20,33 @@
 
 ```mermaid
 flowchart TD
-  Home[首页：ascii-terminal.html / index.html]
-  Works[案例瀑布流]
-  Harbor[货拉拉 / Harbor 案例]
+  Home[首页：/]
+  Works[横向案例浏览]
+  About[About 与兴趣插图]
+  Harbor[货拉拉案例]
   Pimax[Pimax 案例]
-  Future[未来案例入口：AI OS、OPPO]
+  Printer[3D 打印屏幕 UI]
+  Atomform[Atomform]
 
   Home --> Works
+  Home --> About
   Works --> Harbor
   Works --> Pimax
-  Works --> Future
+  Works --> Printer
+  Works --> Atomform
   Harbor -->|关闭 / 返回| Home
   Pimax -->|关闭 / 返回| Home
+  Printer -->|关闭 / 返回| Home
+  Atomform -->|关闭 / 返回| Home
 ```
 
 ### 首页
 
 - Hero：姓名与个人介绍。
-- Selected works：案例卡片入口；点击有轻微放大并过渡进入详情页。
-- Footer：版本和更新时间。
+- Work：滚轮和拖拽横向浏览案例，最后一个案例之后继续滚动进入 About。
+- About：点阵标题、个人介绍、工作经历与工作之外；兴趣词悬停切换下方半屏通栏 ASCII 插图。
+- Footer：随文档正常滚动。
+- 只有一个正式首页入口 `/`；`home-preview.html`、`ascii-terminal.html`、`index-planb.html` 统一跳转到 `/`，不保留旧首页页面。
 - 已移除：Writing、Lab、Contact 内容区。
 
 ### 案例详情页
@@ -54,8 +62,7 @@ flowchart TD
 
 ```text
 new websign/
-├── index.html                         # 首页入口（与 ascii-terminal.html 同内容）
-├── ascii-terminal.html                # 首页入口
+├── index.html                         # 唯一首页入口，线上地址 /
 ├── work-harbor.html                   # Harbor 案例入口
 ├── work-pimax.html                    # Pimax 案例入口 + 中英内容数据
 ├── frames/
@@ -63,6 +70,13 @@ new websign/
 │   ├── work-harbor-page.jsx           # 通用案例详情模板
 │   ├── site-topbar.jsx                # 全站顶栏、主题/语言切换、色板
 │   └── site-cursor.js                 # 自定义光标
+├── components/
+│   ├── WorkDiscovery.jsx              # 横向案例封面、滚轮与拖拽
+│   ├── HomeSceneMotion.js             # Work / About 连贯滚动与 Tab 同步
+│   └── AsciiRunningCat.js             # 半屏区域内的 ASCII 猫动画
+├── styles/
+│   ├── home-base.css                  # 首页基础视觉样式
+│   └── home.css                       # 正式首页布局与互动样式
 ├── assets/
 │   ├── works/                         # 首页与案例主视觉
 │   └── works/pimax/                   # Pimax 画廊素材
@@ -90,7 +104,7 @@ new websign/
 
 ## 5. 关键设计规则
 
-1. 首页案例图片在自适应尺寸中使用等比例完整显示，避免素材裁切。
+1. 首页简介与案例在顶部控件下方的可用区域整体垂直居中；封面保持 16:10，按可用宽高等比放大，同屏案例数量不固定。窄屏不超出可用宽度，切换尺寸保留当前案例位置。
 2. 所有已发布案例必须配置 `title`、`subtitle` 和 `cover.src`。
 3. 自定义内容由 `sections[].blocks[]` 编排；Pimax 画廊仍使用单列原始比例与圆角。
 4. 页面过渡需兼容 `prefers-reduced-motion`，启用时保留普通跳转。

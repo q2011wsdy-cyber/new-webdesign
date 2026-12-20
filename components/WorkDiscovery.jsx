@@ -1,22 +1,25 @@
-function PreviewProjectCover({ work, theme }) {
+function WorkProjectCover({ work, theme }) {
   const covers = {
     '02': 'assets/works/preview-covers/pimax.png',
     '01': 'assets/works/preview-covers/huolala.png',
     'uvpinter': 'assets/works/preview-covers/atomform.png',
     'uv-print': 'assets/works/preview-covers/3d-print.png',
   };
-  return <div className="work-tile" style={{position:'relative',overflow:'hidden',background:'#181818'}}>
+  const backgrounds = { '02':'#66cd26', '01':'#fa4d00', 'uvpinter':'#06aeff', 'uv-print':'#07060c' };
+  return <div className="work-tile" style={{position:'relative',overflow:'hidden',background:backgrounds[work.n] || '#181818'}}>
     <img className="work-upload-cover" src={covers[work.n] || work.cover?.src || work.img} alt={work.t} draggable={false}/>
+    {work.n === '02' && <img className="work-upload-cover discovery-hover-cover" src="assets/works/pimax/home-preview-opening-animated.svg" alt="" aria-hidden="true" draggable={false}/>}
   </div>;
 }
 
-/** Independent homepage experiment. The published homepage does not load this file. */
-function WorkDiscoveryPreview({ works, lang, theme, onOpen }) {
+/** Horizontal project gallery for the homepage. */
+function WorkDiscovery({ works, lang, theme, onOpen }) {
   const rail = React.useRef(null);
   const drag = React.useRef(null);
   const stopWheel = React.useRef(() => {});
   const suppressClick = React.useRef(false);
   const rememberedScroll = React.useRef(0);
+  const layout = React.useRef({ width:0, gap:12, viewport:0, max:0 });
   const mode = 'rail';
   const [dragging, setDragging] = React.useState(false);
   const zh = lang === 'zh';
@@ -25,9 +28,10 @@ function WorkDiscoveryPreview({ works, lang, theme, onOpen }) {
   const update = React.useCallback(() => {
     const node = rail.current;
     if (!node || mode !== 'rail') return;
-    rememberedScroll.current = node.scrollLeft;
+    // Ignore the browser's temporary clamping while a new viewport is measured.
+    if (!layout.current.viewport || Math.abs(node.clientWidth - layout.current.viewport) < 1) rememberedScroll.current = node.scrollLeft;
   }, [mode]);
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const node = rail.current;
     const resize = () => {
       node.parentElement.style.setProperty('--discovery-viewport', `${document.documentElement.clientWidth}px`);
@@ -37,24 +41,40 @@ function WorkDiscoveryPreview({ works, lang, theme, onOpen }) {
       const chapter = node.closest('.preview-first-screen');
       const intro = chapter?.querySelector('.preview-intro');
       const px = value => parseFloat(value) || 0;
-      const naturalWidth = innerWidth <= 640 ? node.clientWidth * .86 : (node.clientWidth - inset - gap * 2) / 2.1;
-      let width = naturalWidth;
+      const previous = layout.current, left = rememberedScroll.current;
+      const atEnd = previous.max > 0 && left >= previous.max - 1;
+      const naturalWidth = matchMedia('(max-width: 767px)').matches ? node.clientWidth * .86 : (node.clientWidth - inset - gap * 2) / 2.1;
+      const fullWidth = Math.max(72, node.clientWidth - inset * 2);
+      let width = Math.min(naturalWidth, fullWidth);
       if (chapter && intro) {
         const style = getComputedStyle(chapter);
         const captionHeight = Math.max(...[...node.querySelectorAll('.discovery-caption')].map(caption =>
           caption.getBoundingClientRect().height + px(getComputedStyle(caption).marginTop)));
         const reserved = px(style.paddingTop) + px(style.paddingBottom) + intro.getBoundingClientRect().height
           + px(getComputedStyle(intro).marginBottom) + captionHeight;
-        width = Math.min(naturalWidth, Math.max(72, innerHeight - reserved) * 1.6);
+        const availableHeight = Math.max(72, chapter.clientHeight - reserved);
+        // Use tall viewports for larger covers; visible card count follows the space.
+        const coverHeight = Math.min(availableHeight, Math.max(naturalWidth / 1.6, availableHeight * .82));
+        width = Math.min(fullWidth, coverHeight * 1.6);
       }
       node.style.setProperty('--discovery-card-width', `${width}px`);
       node.style.setProperty('--discovery-cover-height', `${width / 1.6}px`);
+      const max = Math.max(0, node.scrollWidth - node.clientWidth);
+      if (previous.width && (Math.abs(width - previous.width) > .5 || node.clientWidth !== previous.viewport)) {
+        stopWheel.current();
+        node.scrollLeft = atEnd ? max : Math.min(max, left / (previous.width + previous.gap) * (width + gap));
+      }
+      layout.current = { width, gap, max, viewport:node.clientWidth };
       update();
     };
     const observer = new ResizeObserver(resize);
     observer.observe(node);
     const chapter = node.closest('.preview-first-screen');
-    if (chapter) observer.observe(chapter);
+    if (chapter) {
+      observer.observe(chapter);
+      const intro = chapter.querySelector('.preview-intro');
+      if (intro) observer.observe(intro);
+    }
     window.addEventListener('resize', resize);
     resize();
     node.scrollLeft = mode === 'rail' ? rememberedScroll.current : 0;
@@ -160,7 +180,7 @@ function WorkDiscoveryPreview({ works, lang, theme, onOpen }) {
       }}>
       {projects.map(work => <li className="discovery-card" key={work.n}>
         <a className="work-card" href={work.href} aria-label={work.t} onClick={onOpen(work.href)}>
-          <PreviewProjectCover work={work} theme={theme}/>
+          <WorkProjectCover work={work} theme={theme}/>
           <div className="discovery-caption"><span>{work.t}</span><span>{work.y || (work.n === 'uvpinter' ? '2026' : '')}</span></div>
         </a>
       </li>)}
@@ -168,4 +188,4 @@ function WorkDiscoveryPreview({ works, lang, theme, onOpen }) {
 
   </section>;
 }
-window.WorkDiscoveryPreview = WorkDiscoveryPreview;
+window.WorkDiscovery = WorkDiscovery;

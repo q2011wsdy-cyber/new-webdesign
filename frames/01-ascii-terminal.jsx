@@ -1,4 +1,4 @@
-// Frame 01 v2: ASCII Terminal — 带图作品网格 + 浮动 chatbot + 光标变形
+// Homepage: horizontal work discovery, About and ASCII interests.
 
 if (typeof window.getSiteCursorStyle !== 'function') {
   window.getSiteCursorStyle = function getSiteCursorStyleFallback(cur, C) {
@@ -27,6 +27,13 @@ const SELECTED_WORKS_DOTS = [
   [98.018,26.08], [106.018,26.08], [114.018,26.08], [122.018,26.08], [145.986,26.08], [153.986,26.08], [2.08,18.08], [34.08,18.08], [50.049,18.08], [82.049,18.08], [98.018,18.08],
   [130.018,18.08], [145.986,18.08], [161.986,18.08], [2.08,10.08], [34.08,10.08], [50.049,10.08], [82.049,10.08], [98.018,10.08], [130.018,10.08], [145.986,10.08], [169.986,10.08],
   [2.08,2.08], [34.08,2.08], [58.049,2.08], [66.049,2.08], [74.049,2.08], [98.018,2.08], [106.018,2.08], [114.018,2.08], [122.018,2.08], [145.986,2.08], [177.986,2.08],
+];
+
+const PREVIEW_WORK_HISTORY = [
+  { company: 'Atomform', roleZh: '资深产品设计师', roleEn: 'Senior Product Designer', dates: '2026.06-2026.09' },
+  { company: 'Huolala', roleZh: '资深产品设计师', roleEn: 'Senior Product Designer', dates: '2021.09-2026.06' },
+  { company: 'OPPO', roleZh: 'UI 设计师', roleEn: 'UI Designer', dates: '2019.03-2021.09' },
+  { company: 'Meitu', roleZh: '视觉设计师', roleEn: 'Visual Designer', dates: '2017.11-2017.01' },
 ];
 
 const HERO_SLIDES = [
@@ -220,79 +227,8 @@ function HeroPortraitBadge() {
   </Surface>;
 }
 
-function WorkDragRail({ children, className, lang }) {
-  const rail = React.useRef(null);
-  const gesture = React.useRef(null);
-  const blockClick = React.useRef(false);
-  const [cursor, setCursor] = React.useState(null);
-  const [dragging, setDragging] = React.useState(false);
-  const finish = () => {
-    if (!gesture.current) return;
-    const moved = gesture.current.moved;
-    gesture.current = null;
-    setDragging(false);
-    if (moved) {
-      const el = rail.current;
-      const step = el.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap);
-      el.scrollTo({left:Math.round(el.scrollLeft / step) * step, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    }
-  };
-  return <div className="work-drag-wrap">
-    <div ref={rail} tabIndex="0" role="region" aria-label={lang === 'en' ? 'Drag to browse selected work' : '拖拽浏览案例'} className={className + (dragging ? ' is-dragging' : '')}
-      onDragStart={event=>event.preventDefault()}
-      onPointerDown={event=>{
-        if(event.pointerType !== 'mouse' || event.button !== 0) return;
-        blockClick.current=false;
-        gesture.current={x:event.clientX, scroll:rail.current.scrollLeft,moved:false,id:event.pointerId};
-      }}
-      onPointerMove={event=>{
-        if(event.pointerType==='mouse') setCursor({x:event.clientX,y:event.clientY});
-        const g=gesture.current;if(!g)return;
-        const delta=event.clientX-g.x;
-        if(Math.abs(delta)>6&&!g.moved){g.moved=true;blockClick.current=true;setDragging(true);rail.current.setPointerCapture(g.id);}
-        if(g.moved){event.preventDefault();rail.current.scrollLeft=g.scroll-delta;}
-      }}
-      onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
-      onPointerLeave={()=>{if(!gesture.current)setCursor(null);}}
-      onClickCapture={event=>{if(blockClick.current){event.preventDefault();event.stopPropagation();blockClick.current=false;}}}
-      onKeyDown={event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();rail.current.scrollBy({left:(event.key==='ArrowRight'?1:-1)*rail.current.firstElementChild.getBoundingClientRect().width,behavior:'smooth'});}}}>
-      {children}
-    </div>
-    {cursor&&<div className={'work-drag-cursor'+(dragging?' is-dragging':'')} style={{left:cursor.x,top:cursor.y}} aria-hidden="true">← <span>{dragging ? (lang==='en'?'DRAGGING':'拖动中') : (lang==='en'?'DRAG':'拖拽')}</span> →</div>}
-  </div>;
-}
-
-function AsciiHeroSection({ lang, children }) {
-  const [active, setActive] = React.useState(0);
-  const [paused, setPaused] = React.useState(false);
-  const [reduced, setReduced] = React.useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const slides = [HERO_SLIDES[2], HERO_SLIDES[1], HERO_SLIDES[0]];
-  React.useEffect(() => {
-    const media = matchMedia('(prefers-reduced-motion: reduce)');
-    const change = () => setReduced(media.matches);
-    media.addEventListener('change', change);
-    return () => media.removeEventListener('change', change);
-  }, []);
-  React.useEffect(() => {
-    if (paused || reduced) return;
-    const timer = setInterval(() => setActive(value => (value + 1) % slides.length), 5000);
-    return () => clearInterval(timer);
-  }, [paused, reduced, active]);
-  React.useEffect(() => {document.documentElement.style.setProperty('--hero-current-color', ['#020405','#f64983','#4977f6'][active]);}, [active]);
-  return <section id="about" className={'home-hero hero-backdrop hero-backdrop--' + slides[active].id}>
-    <div className="hero-backdrop-scenes" aria-label={lang === 'en' ? 'Creative inspirations' : '创作灵感'}>
-      {slides.map((slide, index) => <article key={slide.id} className={'hero-backdrop-scene' + (index === active ? ' is-active' : '')} aria-hidden={index !== active}>
-        <div className="hero-backdrop-art"><HeroAsciiArt id={slide.id} label={slide.alt} art={HERO_ART_LAYOUT[slide.id].art}/></div>
-        <p className="hero-backdrop-caption">{slide[lang]}</p>
-      </article>)}
-    </div>
-    <div className="hero-copy hero-backdrop-copy">{children}</div>
-    <div className="hero-backdrop-controls">
-      {slides.map((slide,index) => <button type="button" key={slide.id} aria-label={(lang === 'en' ? 'Show ' : '显示：') + slide[lang]} aria-pressed={index===active} onClick={()=>setActive(index)}><span/></button>)}
-      <button className="hero-backdrop-pause" type="button" onClick={()=>setPaused(value=>!value)} aria-label={paused ? '播放' : '暂停'}>{paused ? '▶' : 'Ⅱ'}</button>
-    </div>
-    <a className="hero-backdrop-next" href="#works" aria-label={lang === 'en' ? 'View selected work' : '查看作品'}>↓</a>
-  </section>;
+function AsciiHeroSection({ children }) {
+  return <section id="about" className="preview-intro"><div className="preview-intro-copy">{children}</div></section>;
 }
 
 function HeroDecodeText({ text, className, delay = 0, duration = 760 }) {
@@ -414,6 +350,40 @@ function PlayMedia({ item }) {
   </div>;
 }
 
+function PreviewInterestStage({ active, theme }) {
+  const canvas = React.useRef(null);
+  const field = React.useRef(null);
+  React.useEffect(() => {
+    const renderer = window.createAsciiInterestField(canvas.current);
+    field.current = renderer;
+    return () => { renderer.destroy(); field.current = null; };
+  }, []);
+  React.useEffect(() => { field.current?.setActive(active); }, [active, theme]);
+  return <div className="preview-interest-stage" id="preview-interest-artwork" data-interest="cat" data-interest-mode={active ? 'manual' : 'auto'} aria-hidden="true">
+    <canvas ref={canvas} className="preview-interest-backdrop" />
+  </div>;
+}
+
+function PreviewInterestTrigger({ id, label, active, onPreview, onClear, onToggle }) {
+  const touchFocus = React.useRef(false);
+  return <button type="button" className={`preview-interest-trigger preview-interest-trigger--${id}`}
+    data-interest-trigger={id} aria-pressed={active} aria-controls="preview-interest-artwork"
+    onPointerDown={event => { touchFocus.current = event.pointerType === 'touch'; }}
+    onKeyDown={() => { touchFocus.current = false; }}
+    onPointerEnter={event => { if (event.pointerType !== 'touch') onPreview(id); }}
+    onPointerLeave={event => { if (event.pointerType !== 'touch') onClear(id); }}
+    onFocus={event => { if (event.currentTarget.matches(':focus-visible')) onPreview(id); }}
+    onBlur={event => { if (!touchFocus.current || event.relatedTarget) onClear(id); }}
+    onClick={event => onToggle(id, event.nativeEvent.pointerType === 'touch' || matchMedia('(hover: none)').matches)}>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {id === 'cat' ? <><path d="m5 10-1-7 5 3a10 10 0 0 1 6 0l5-3-1 7v5a7 7 0 0 1-14 0Z"/><path d="M8 12h.01M16 12h.01m-5 3 1 1 1-1M3 14l4 1m10 0 4-1"/></>
+      : id === 'eye' ? <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></>
+      : <><path d="m14 4 6 6-9 9-8 2 2-8Z"/><path d="m12 6 6 6M4 16l4 4M18 3l3 3"/></>}
+    </svg>
+    <span>{label}</span>
+  </button>;
+}
+
 function AsciiTerminal() {
   const SiteTopbar = window.SiteTopbar;
   const GlassSurface = window.GlassSurface;
@@ -426,6 +396,10 @@ function AsciiTerminal() {
   const [lang, setLang] = React.useState(() => {
     try { return localStorage.getItem('ascii-lang') === 'en' ? 'en' : 'zh'; } catch { return 'zh'; }
   });
+  const [interestPreview, setInterestPreview] = React.useState(null);
+  const showInterest = id => setInterestPreview(id);
+  const clearInterest = id => setInterestPreview(current => current === id ? null : current);
+  const toggleInterest = (id, toggle) => setInterestPreview(current => toggle && current === id ? null : id);
   const [leavingCase, setLeavingCase] = React.useState(null);
   const [returnedFromCase, setReturnedFromCase] = React.useState(() => {
     try {
@@ -523,23 +497,80 @@ function AsciiTerminal() {
   }, [returnedFromCase]);
 
   const rootRef = React.useRef(null);
+  React.useEffect(() => window.setupHomeSceneMotion?.(rootRef.current), [theme]);
 
   React.useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    const onMove = (e) => {
-      setCur(c => ({ ...c, x: e.clientX, y: e.clientY, visible: true, mode: e.target.closest('.work-drag-wrap') ? 'case' : (c.mode === 'case' ? 'link' : c.mode) }));
+    if (!interestPreview) return;
+    const closeOnEscape = event => { if (event.key === 'Escape') setInterestPreview(null); };
+    const closeOutside = event => { if (!event.target.closest?.('.preview-interest-trigger, .preview-interest-stage')) setInterestPreview(null); };
+    const closeOffscreen = () => {
+      const trigger = rootRef.current?.querySelector(`[data-interest-trigger="${interestPreview}"]`);
+      const rect = trigger?.getBoundingClientRect();
+      const stage = rootRef.current?.querySelector('.preview-interest-stage')?.getBoundingClientRect();
+      const visible = box => box && box.bottom > 64 && box.top < innerHeight;
+      if (!visible(rect) && !visible(stage)) setInterestPreview(null);
     };
-    const onLeave = () => setCur(c => ({ ...c, visible: false }));
-    el.addEventListener('mousemove', onMove);
-    el.addEventListener('mouseleave', onLeave);
+    const closeOnWork = event => { if (event.detail === 'work') setInterestPreview(null); };
+    rootRef.current?.addEventListener('preview-view-change', closeOnWork);
+    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('pointerdown', closeOutside);
+    window.addEventListener('scroll', closeOffscreen, { passive: true });
     return () => {
-      el.removeEventListener('mousemove', onMove);
-      el.removeEventListener('mouseleave', onLeave);
+      rootRef.current?.removeEventListener('preview-view-change', closeOnWork);
+      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('pointerdown', closeOutside);
+      window.removeEventListener('scroll', closeOffscreen);
+    };
+  }, [interestPreview]);
+
+  React.useEffect(() => {
+    let point = null, frame = 0, settleUntil = 0;
+    const modeAt = (x, y) => {
+      const target = document.elementFromPoint(x, y);
+      if (!target) return 'default';
+      if (target.closest('.discovery-preview')) return 'case';
+      if (target.closest('input, textarea, [contenteditable="true"]')) return 'text';
+      if (target.closest('a, button, select, [role="button"]')) return 'link';
+      let node;
+      if (document.caretPositionFromPoint) node = document.caretPositionFromPoint(x, y)?.offsetNode;
+      else if (document.caretRangeFromPoint) node = document.caretRangeFromPoint(x, y)?.startContainer;
+      if (node?.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return 'default';
+      // Text ranges exclude the empty part of a paragraph's full-width box.
+      const range = document.createRange(); range.selectNodeContents(node);
+      return [...range.getClientRects()].some(rect => x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) ? 'text' : 'default';
+    };
+    const paint = now => {
+      frame = 0;
+      if (!point) return;
+      const { x, y } = point, mode = modeAt(x, y);
+      setCur(c => c.x === x && c.y === y && c.mode === mode && c.visible ? c : { x, y, mode, visible: true });
+      if (now < settleUntil) frame = requestAnimationFrame(paint);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    const onLeave = () => {
+      point = null; settleUntil = 0; cancelAnimationFrame(frame); frame = 0;
+      setCur(c => c.visible ? { ...c, visible: false } : c);
+    };
+    const onMove = event => {
+      if (event.pointerType !== 'mouse') { onLeave(); return; }
+      point = { x: event.clientX, y: event.clientY }; schedule();
+    };
+    const onScroll = () => { if (point) { settleUntil = performance.now() + 600; schedule(); } };
+    const onPointerDown = event => { if (event.pointerType !== 'mouse') onLeave(); };
+    document.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerdown', onPointerDown, { passive: true });
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
+    window.addEventListener('blur', onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('scroll', onScroll, true);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('blur', onLeave);
     };
   }, []);
-
-  const setMode = (m) => setCur(c => ({ ...c, mode: m }));
 
   const s = {
     wrap: {
@@ -549,10 +580,10 @@ function AsciiTerminal() {
       fontSize: 'var(--font-size-body)',
       lineHeight: 1.7,
       width: '100%',
-      maxWidth: 1166,
+      maxWidth: 'none',
       margin: '0 auto',
-      minHeight: '100%',
-      padding: '20px var(--page-gutter) 80px',
+      minHeight: '100svh',
+      padding: 0,
       position: 'relative',
       cursor: 'none',
       transition: 'background-color var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out)',
@@ -561,12 +592,12 @@ function AsciiTerminal() {
       display: 'block',
       gap: 32,
       marginBottom: 0,
-      width: 'min(100%, 1120px)',
+      width: '100%',
     },
     bigLine: {
       fontSize: 'clamp(32px, 3.7vw, 43px)', lineHeight: 1.42, color: C.bigFg,
       letterSpacing: -0.3, fontFamily: 'inherit',
-      maxWidth: 'min(1120px, 100%)',
+      maxWidth: '100%',
     },
     heroLead: {
       display: 'block',
@@ -605,7 +636,7 @@ function AsciiTerminal() {
       paddingBottom: 1,
     },
     footer: {
-      marginTop: 60, paddingTop: 16,
+      position: 'relative', margin: 0, padding: '36px var(--page-gutter)', flex: 'none',
       color: C.faint, fontSize: 11,
       display: 'flex', justifyContent: 'center', textAlign: 'center',
     },
@@ -638,7 +669,7 @@ function AsciiTerminal() {
       heroLead: "Hi, I’m Super Lee.",
       heroBodyLines: [
         'AI-Native designer.',
-        'I explore the fusion of AI and taste, shaping a distinct aesthetic for digital products.',
+        'I explore the fusion of AI\nand taste, shaping a distinct\naesthetic for digital products.',
       ],
       creativePrefix: 'My creative drive comes from ',
       creativeWords: ['curiosity', 'reading', 'travel', 'reflection'],
@@ -659,7 +690,7 @@ function AsciiTerminal() {
       heroLead: "Hi, I’m Super Lee.",
       heroBodyLines: [
         'AI-Native designer.',
-        '我正在探索 AI 与品味的融合，塑造独特的数字产品审美。',
+        '我正在探索 AI 与品味的融合，\n塑造独特的数字产品审美。',
       ],
       creativePrefix: '我的创作动力，源于',
       creativeWords: ['好奇', '阅读', '旅行', '思考'],
@@ -709,15 +740,6 @@ function AsciiTerminal() {
 
   const cursorBlock = window.getSiteCursorStyle(cur, C, dark);
 
-  const textProbe = {
-    onMouseEnter: () => setMode('text'),
-    onMouseLeave: () => setMode('default'),
-  };
-  const linkProbe = {
-    onMouseEnter: () => setMode('link'),
-    onMouseLeave: () => setMode('default'),
-  };
-
   /** 同页 #锚点：显式滚动（#works / #writing / …） */
   const onNavClick = (href) => (e) => {
     if (!href.startsWith('#') || href.length < 2) return;
@@ -743,7 +765,7 @@ function AsciiTerminal() {
   };
 
   return (
-    <div ref={rootRef} style={s.wrap}>
+    <div ref={rootRef} className="home-discovery-page" data-preview-lang={lang} data-interest={interestPreview || undefined} style={s.wrap}>
       <style>{`
         @keyframes cursor-blink { 0%,50%{opacity:1} 50.01%,100%{opacity:0} }
         @keyframes cur-pulse { 0%,50%{opacity:1} 50.01%,100%{opacity:0.25} }
@@ -952,7 +974,6 @@ function AsciiTerminal() {
         compactHero
         logo={<HeroPortraitBadge />}
         brand="Super lee"
-        linkProbe={linkProbe}
         dark={dark}
         theme={theme}
         setTheme={setTheme}
@@ -962,10 +983,27 @@ function AsciiTerminal() {
         anchorClickFactory={onNavClick}
       />
 
+      <nav className="preview-section-nav" aria-label={lang === 'zh' ? '页面导航' : 'Page navigation'} data-view="work">
+        <GlassSurface className="home-section-tabs" controlCount={2}>
+        <span className="preview-nav-indicator" aria-hidden="true" />
+        <a className="site-liquid-button" href="#works" data-preview-nav="work" aria-label="Work" aria-current="page" aria-controls="case-gallery">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <span>Work</span>
+        </a>
+        <a className="site-liquid-button" href="#about" data-preview-nav="about" aria-label="About" aria-controls="preview-about-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 19a8 8 0 0 1 16 0c0 2-16 2-16 0Z"/></svg>
+          <span>About</span>
+        </a>
+        </GlassSurface>
+      </nav>
+
+      <div className="preview-scroll-track" id="works">
+      <div className="preview-stage">
+      <section className="preview-first-screen">
       <AsciiHeroSection lang={lang}>
         <div style={s.intro}>
-          <div {...textProbe}>
-            <div style={s.bigLine}>
+          <div>
+            <div className="preview-intro-layout" style={s.bigLine}>
               <span className="hero-lead" style={s.heroLead}>
                 <HeroDecodeText key={`lead-${lang}`} text={text.heroLead} className="hero-decode-lead" delay={0} duration={520} />
                 <HeroDecodeText key={`role-${lang}`} text={text.heroBodyLines[0]} className="hero-decode-role" delay={190} duration={520} />
@@ -985,74 +1023,57 @@ function AsciiTerminal() {
         </div>
       </AsciiHeroSection>
 
-      <section id="works" className="work-screen">
-      {/* Works — published cases, Pimax followed by Huolala */}
-      <div
-        className="home-section-heading home-scroll-item">
-        <svg
-          width="181"
-          height="53"
-          viewBox="0 0 181 53"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label={text.worksTitle}
-          style={{ display: 'block', width: 'min(180px, 42vw)', height: 'auto' }}
-        >
-          <defs>
-            <filter id="selected-works-round-dots" x="-5%" y="-12%" width="110%" height="124%" colorInterpolationFilters="sRGB">
-              <feGaussianBlur stdDeviation="1.15" />
-              <feColorMatrix
-                type="matrix"
-                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
-              />
-            </filter>
-          </defs>
-          <path
-            filter="url(#selected-works-round-dots)"
-            style={{ display: 'none' }}
-            d="M4.16016 52.1602H0V48H4.16016V52.1602ZM36.1602 52.1602H32V48H36.1602V52.1602ZM60.1289 52.1602H55.9688V48H60.1289V52.1602ZM68.1289 52.1602H63.9688V48H68.1289V52.1602ZM76.1289 52.1602H71.9688V48H76.1289V52.1602ZM100.098 52.1602H95.9375V48H100.098V52.1602ZM132.098 52.1602H127.938V48H132.098V52.1602ZM148.066 52.1602H143.906V48H148.066V52.1602ZM180.066 52.1602H175.906V48H180.066V52.1602ZM4.16016 44.1602H0V40H4.16016V44.1602ZM12.1602 44.1602H8V40H12.1602V44.1602ZM28.1602 44.1602H24V40H28.1602V44.1602ZM36.1602 44.1602H32V40H36.1602V44.1602ZM52.1289 44.1602H47.9688V40H52.1289V44.1602ZM84.1289 44.1602H79.9688V40H84.1289V44.1602ZM100.098 44.1602H95.9375V40H100.098V44.1602ZM124.098 44.1602H119.938V40H124.098V44.1602ZM148.066 44.1602H143.906V40H148.066V44.1602ZM172.066 44.1602H167.906V40H172.066V44.1602ZM4.16016 36.1602H0V32H4.16016V36.1602ZM20.1602 36.1602H16V32H20.1602V36.1602ZM36.1602 36.1602H32V32H36.1602V36.1602ZM52.1289 36.1602H47.9688V32H52.1289V36.1602ZM84.1289 36.1602H79.9688V32H84.1289V36.1602ZM100.098 36.1602H95.9375V32H100.098V36.1602ZM116.098 36.1602H111.938V32H116.098V36.1602ZM148.066 36.1602H143.906V32H148.066V36.1602ZM164.066 36.1602H159.906V32H164.066V36.1602ZM4.16016 28.1602H0V24H4.16016V28.1602ZM20.1602 28.1602H16V24H20.1602V28.1602ZM36.1602 28.1602H32V24H36.1602V28.1602ZM52.1289 28.1602H47.9688V24H52.1289V28.1602ZM84.1289 28.1602H79.9688V24H84.1289V28.1602ZM100.098 28.1602H95.9375V24H100.098V28.1602ZM108.098 28.1602H103.938V24H108.098V28.1602ZM116.098 28.1602H111.938V24H116.098V28.1602ZM124.098 28.1602H119.938V24H124.098V28.1602ZM148.066 28.1602H143.906V24H148.066V28.1602ZM156.066 28.1602H151.906V24H156.066V28.1602ZM4.16016 20.1602H0V16H4.16016V20.1602ZM36.1602 20.1602H32V16H36.1602V20.1602ZM52.1289 20.1602H47.9688V16H52.1289V20.1602ZM84.1289 20.1602H79.9688V16H84.1289V20.1602ZM100.098 20.1602H95.9375V16H100.098V20.1602ZM132.098 20.1602H127.938V16H132.098V20.1602ZM148.066 20.1602H143.906V16H148.066V20.1602ZM164.066 20.1602H159.906V16H164.066V20.1602ZM4.16016 12.1602H0V8H4.16016V12.1602ZM36.1602 12.1602H32V8H36.1602V12.1602ZM52.1289 12.1602H47.9688V8H52.1289V12.1602ZM84.1289 12.1602H79.9688V8H84.1289V12.1602ZM100.098 12.1602H95.9375V8H100.098V12.1602ZM132.098 12.1602H127.938V8H132.098V12.1602ZM148.066 12.1602H143.906V8H148.066V12.1602ZM172.066 12.1602H167.906V8H172.066V12.1602ZM4.16016 4.16016H0V0H4.16016V4.16016ZM36.1602 4.16016H32V0H36.1602V4.16016ZM60.1289 4.16016H55.9688V0H60.1289V4.16016ZM68.1289 4.16016H63.9688V0H68.1289V4.16016ZM76.1289 4.16016H71.9688V0H76.1289V4.16016ZM100.098 4.16016H95.9375V0H100.098V4.16016ZM108.098 4.16016H103.938V0H108.098V4.16016ZM116.098 4.16016H111.938V0H116.098V4.16016ZM124.098 4.16016H119.938V0H124.098V4.16016ZM148.066 4.16016H143.906V0H148.066V4.16016ZM180.066 4.16016H175.906V0H180.066V4.16016Z"
-            fill={theme === 'dark' ? '#ffffff' : '#111111'}
-          />
-          {SELECTED_WORKS_DOTS.map(([cx, cy], index) => (
-            <circle
-              key={`${cx}-${cy}`}
-              className="selected-works-dots"
-              cx={cx}
-              cy={cy}
-              r="2.08"
-              fill={theme === 'dark' ? '#ffffff' : '#111111'}
-              style={{
-                '--dot-duration': `${0.75 + ((index * 17) % 16) / 10}s`,
-                '--dot-delay': `${-((index * 23) % 31) / 10}s`,
-                '--dot-min-opacity': 0.16 + ((index * 11) % 6) * 0.08,
-              }}
-            />
-          ))}
-        </svg>
-      </div>
-      <WorkDragRail lang={lang} className={`work-bento${leavingCase ? ' is-transitioning' : ''}${returnedFromCase ? ' is-returning' : ''}`}>
-        {selectedWorks.map(w => w.placeholder ? (
-          <article key={w.n} className="work-card home-scroll-item">
-            <div className="generic-work-cover" style={{ position: 'relative', aspectRatio: '521 / 605', borderRadius: 30 }}>
-              <span aria-hidden="true">{w.n === 'freight-ai' ? 'AI' : 'UV'}</span>
-            </div>
-            <div className="work-caption"><h3>{w.t}</h3><p>{lang === 'zh' ? '即将更新' : 'Coming soon'}</p></div>
-          </article>
-        ) : (
-          <a
-            key={w.n}
-            className={`work-card home-scroll-item${leavingCase === w.href ? ' is-leaving' : ''}`}
-            href={w.href || '#'}
-            onClick={onWorkClick(w.href)}
-            {...linkProbe}
-            style={{ textDecoration: 'none', color: 'inherit', display: 'block', cursor: 'none' }}>
-            <window.CaseWorkTile {...w} theme={theme} />
-            <div className="work-caption"><h3>{w.t}</h3><p>{w.description}</p></div>
-          </a>
-        ))}
-      </WorkDragRail>
+      <window.WorkDiscovery works={selectedWorks} lang={lang} theme={theme} onOpen={onWorkClick} />
       </section>
+      <div className="preview-stories" aria-label={lang === 'zh' ? '关于我' : 'About me'}>
+        <section className="preview-story-panel preview-about" id="preview-about-content" aria-labelledby="preview-about-heading">
+          <div className="preview-about-copy">
+            <header className="preview-about-header">
+              <h2 id="preview-about-heading"><picture>
+                <source media="(prefers-reduced-motion: reduce)" srcSet="assets/home/about-title.svg" />
+                <img className="preview-about-title" src="assets/home/about-title-animated.svg" width="228" height="52" alt="About" />
+              </picture></h2>
+            </header>
+            <section className="preview-about-bio" aria-labelledby="preview-bio-heading">
+              <h3 id="preview-bio-heading">{lang === 'zh' ? '个人介绍' : 'Introduction'}</h3>
+              <div className="preview-about-bio-copy">
+              <p>{lang === 'zh' ? '我是一名拥有 10 年工作经验的资深 UI 设计师，曾在货拉拉、OPPO、美图与 Atomform 工作。' : 'I’m a senior UI designer with 10 years of experience, having worked at Huolala, OPPO, Meitu and Atomform.'}</p>
+              <p>{lang === 'zh' ? '擅长 UI 视觉设计与动效设计，关注界面的视觉表达，以及操作中细腻、连贯的体验。' : 'I specialise in UI visual and motion design, with a focus on visual expression and thoughtful, fluid interactions.'}</p>
+              <p>{lang === 'zh' ? '具备与 AI 协作、将完整设计案例落地的实践经验，让交互构想与体验设计成为可操作的产品。' : 'I have hands-on experience delivering complete projects with AI, turning interaction ideas and experience design into working products.'}</p>
+              </div>
+            </section>
+            <section className="preview-about-background" aria-labelledby="preview-background-heading">
+              <h3 id="preview-background-heading">{lang === 'zh' ? '工作经历' : 'Background'}</h3>
+              <ul>{PREVIEW_WORK_HISTORY.map(job => <li key={job.company}>
+                <span className="preview-background-company">{job.company}</span>
+                <span className="preview-background-role">{lang === 'zh' ? job.roleZh : job.roleEn}</span>
+                <span className="preview-background-dates" aria-label={job.dates ? undefined : (lang === 'zh' ? '任职时间待补充' : 'Dates to be added')}>{job.dates || '—'}</span>
+              </li>)}</ul>
+            </section>
+            <section className="preview-interests" aria-labelledby="preview-interests-heading">
+              <h3 id="preview-interests-heading">{lang === 'zh' ? '工作之外' : 'Outside work'}</h3>
+              <div className="preview-interests-copy">
+                <p>{lang === 'zh' ? '喜欢的东西，都跟好奇心有关。' : 'The things I love are all connected by curiosity.'}</p>
+                <p>{lang === 'zh' ? '我养了两只好奇心很强的' : 'I live with two very curious '}
+                  <PreviewInterestTrigger id="cat" label={lang === 'zh' ? '猫' : 'cats'} active={interestPreview === 'cat'} onPreview={showInterest} onClear={clearInterest} onToggle={toggleInterest}/>
+                  {lang === 'zh' ? '。' : '.'}
+                </p>
+                <p>{lang === 'zh' ? '我喜欢' : 'I enjoy '}
+                  <PreviewInterestTrigger id="eye" label={lang === 'zh' ? '旅行' : 'travelling'} active={interestPreview === 'eye'} onPreview={showInterest} onClear={clearInterest} onToggle={toggleInterest}/>
+                  {lang === 'zh' ? '，了解不同文化。' : ' and learning about different cultures.'}
+                </p>
+                <p>{lang === 'zh' ? '还喜欢跟' : 'I also love '}
+                  <PreviewInterestTrigger id="coffee" label={lang === 'zh' ? '创作' : 'creative activities'} active={interestPreview === 'coffee'} onPreview={showInterest} onClear={clearInterest} onToggle={toggleInterest}/>
+                  {lang === 'zh' ? '相关的活动，例如写作，辩论，设计。' : ' such as writing, debating and design.'}
+                </p>
+              </div>
+            </section>
+          </div>
+          <PreviewInterestStage active={interestPreview} theme={theme}/>
+        </section>
+      </div>
+      </div>
+      </div>
       <div className={`case-transition-veil${leavingCase ? ' is-visible' : ''}`} aria-hidden="true" />
 
       <window.SiteCopyright style={s.footer} />
@@ -1062,7 +1083,6 @@ function AsciiTerminal() {
         type="button"
         aria-label="打开 ask-bot 对话"
         aria-expanded={chatOpen}
-        {...linkProbe}
         onClick={() => setChatOpen(true)}
         style={{
           position: 'fixed',
@@ -1114,7 +1134,6 @@ function AsciiTerminal() {
                 <button
                   type="button"
                   aria-label="关闭"
-                  {...linkProbe}
                   onClick={() => setChatOpen(false)}
                   style={{
                     background: 'transparent',
@@ -1134,7 +1153,7 @@ function AsciiTerminal() {
               <span style={s.prompt}>bot&gt;</span>
               <span> I'm SuperLee. This bot is trained on this site. Ask about projects, process, or just say hello.</span>
             </div>
-            <div style={s.chatInput} {...textProbe}>
+            <div style={s.chatInput}>
               <span style={{ color: C.green }}>you&gt;</span>
               <span>type a question…</span>
               <span style={{
@@ -1147,7 +1166,7 @@ function AsciiTerminal() {
       )}
 
       {/* Custom block cursor */}
-      <div className="site-block-cursor" style={{ ...cursorBlock, opacity: cursorBlock.opacity, display: cur.mode === 'case' ? 'none' : undefined }} />
+      <div className="discovery-site-cursor" style={{ ...cursorBlock, opacity: cur.mode === 'case' ? 0 : cursorBlock.opacity }} />
 
     </div>
   );

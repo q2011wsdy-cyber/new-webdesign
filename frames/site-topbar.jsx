@@ -212,17 +212,6 @@ function SiteTopbar({
     width: closeHref ? 154 : 'fit-content',
     height: 'var(--control-height)',
     '--liquid-scroll-shift': '0px',
-    '--glass-fill': dark ? 'rgba(8,8,8,.24)' : 'rgba(255,255,255,.68)',
-    '--glass-edge': dark
-      ? 'inset 1.75px 1.75px 1px -1px #fff, inset -1.75px -1.75px 2px -1px #fff, inset 0 0 1px .25px rgba(255,255,255,.1)'
-      : 'inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.44)',
-    '--glass-sheen': dark
-      ? 'radial-gradient(120% 140% at 18% -38%, rgba(255,255,255,.13) 0%, rgba(255,255,255,.03) 36%, rgba(0,0,0,.12) 100%)'
-      : 'radial-gradient(120% 140% at 18% -38%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.34) 42%, rgba(222,218,206,.18) 100%)',
-    '--glass-outer-shadow': 'var(--shadow-glass)',
-    '--glass-surface-background': 'linear-gradient(-75deg, #ffffff0d, #ffffff38, #ffffff0d)',
-    '--glass-surface-shadow-hover': 'inset 0 .125em .125em #0000000d, inset 0 -.125em .125em #ffffff80, 0 .15em .05em -.1em #00000040, 0 0 .05em .1em inset #ffffff80, 0 0 0 0 #fff',
-    '--glass-surface-shadow-active': 'inset 0 .125em .125em #0000000d, inset 0 -.125em .125em #ffffff80, 0 .125em .125em -.125em #0003, 0 0 .1em .25em inset #fff3, 0 .225em .05em 0 #0000000d, 0 .25em 0 0 #ffffffbf, inset 0 .25em .05em 0 #00000026',
   };
 
   return (
@@ -243,20 +232,23 @@ function SiteTopbar({
           padding: 4px;
           border: 0;
           border-radius: var(--radius-pill);
-          background: ${dark ? 'rgba(255,255,255,.035)' : 'rgba(255,255,255,.16)'};
-          -webkit-backdrop-filter: blur(12px) saturate(1.5);
-          backdrop-filter: blur(12px) saturate(1.5);
-          box-shadow: inset 0 0 2px 1px ${dark ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.8)'},
-            inset 0 0 10px 4px ${dark ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.06)'},
-            0 4px 16px rgba(17,17,26,.05), 0 8px 24px rgba(17,17,26,.05);
-          transition: background-color var(--duration-normal), box-shadow var(--duration-normal);
+          background: ${dark
+            ? 'linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025) 35%, rgba(255,255,255,.045))'
+            : 'linear-gradient(180deg, rgba(255,255,255,.55), rgba(0,0,0,.025) 30%, rgba(255,255,255,.16) 65%, rgba(255,255,255,.55))'};
+          -webkit-backdrop-filter: blur(8px) saturate(1.15);
+          backdrop-filter: blur(8px) saturate(1.15);
+          box-shadow: none;
+          transition: background-color var(--duration-normal);
         }
         .site-liquid-controls[data-svg-glass="true"] {
-          backdrop-filter: var(--surface-filter) saturate(1.5);
+          backdrop-filter: var(--surface-filter) blur(3px) saturate(1.15);
         }
         .site-liquid-controls::after {
           content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-          box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(255,255,255,.16);
+          border: 1px solid;
+          border-color: ${dark
+            ? 'rgba(255,255,255,.22) rgba(255,255,255,.14) rgba(255,255,255,.12)'
+            : 'rgba(0,0,0,.10) rgba(0,0,0,.20) rgba(0,0,0,.12)'};
         }
         .site-glass-filter { position: absolute; width: 100%; height: 100%; inset: 0; opacity: 0; pointer-events: none; z-index: -1; }
         .site-liquid-button {
@@ -272,19 +264,16 @@ function SiteTopbar({
           transition:
             transform var(--duration-normal) var(--ease-out),
             color var(--duration-normal) var(--ease-out),
-            background var(--duration-normal) var(--ease-out),
-            box-shadow var(--duration-normal) var(--ease-out);
+            background var(--duration-normal) var(--ease-out);
         }
         .site-liquid-controls[data-control-count="2"] .site-liquid-button {
           flex: 0 0 auto;
         }
         .site-liquid-button:hover {
-          background: var(--glass-surface-background);
-          box-shadow: var(--glass-surface-shadow-hover);
+          background: ${dark ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.035)'};
         }
         .site-liquid-button:active {
-          background: var(--glass-surface-background);
-          box-shadow: var(--glass-surface-shadow-active);
+          background: ${dark ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.065)'};
           transform: translateY(1px) scale(.98);
         }
         @media (prefers-reduced-motion: reduce) {

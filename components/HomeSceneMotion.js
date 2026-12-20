@@ -1,5 +1,5 @@
 /** Work hands off to About on one axis; the remaining content scrolls in natural document flow. */
-window.setupPreviewSceneMotion = function setupPreviewSceneMotion(root) {
+window.setupHomeSceneMotion = function setupHomeSceneMotion(root) {
   const track = root?.querySelector('.preview-scroll-track');
   const stage = root?.querySelector('.preview-stage');
   const first = root?.querySelector('.preview-first-screen');
@@ -12,7 +12,10 @@ window.setupPreviewSceneMotion = function setupPreviewSceneMotion(root) {
   const body = document.body;
   const base = getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim() || '#ffffff';
   const probe = document.createElement('span'); probe.style.color = base; root.append(probe);
-  const baseRGB = getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(Number); probe.remove();
+  const baseRGB = getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(Number);
+  probe.style.color = 'var(--color-fg)';
+  const ink = getComputedStyle(probe).color;
+  probe.remove();
   const clamp = v => Math.max(0, Math.min(1, v));
   const ease = v => { const p = clamp(v); return p * p * (3 - 2 * p); };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -25,7 +28,7 @@ window.setupPreviewSceneMotion = function setupPreviewSceneMotion(root) {
   body.style.setProperty('--preview-scene-bg', `rgb(${baseRGB.map(Math.round).join(',')})`);
   body.style.setProperty('--preview-dots-opacity', '1');
   body.style.setProperty('--preview-dots-color', `rgba(${mix([255,255,255], [0,0,0], light).map(Math.round).join(',')},.25)`);
-  root.style.setProperty('--scene-ink', `rgb(${mix([255,255,255], [26,23,20], light).map(Math.round).join(',')})`);
+  root.style.setProperty('--scene-ink', ink);
 
   const paint = () => {
     const p = current;
