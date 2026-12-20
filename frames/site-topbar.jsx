@@ -233,15 +233,15 @@ function SiteTopbar({
           border: 0;
           border-radius: var(--radius-pill);
           background: ${dark
-            ? 'linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025) 35%, rgba(255,255,255,.045))'
-            : 'linear-gradient(180deg, rgba(255,255,255,.55), rgba(0,0,0,.025) 30%, rgba(255,255,255,.16) 65%, rgba(255,255,255,.55))'};
-          -webkit-backdrop-filter: blur(8px) saturate(1.15);
-          backdrop-filter: blur(8px) saturate(1.15);
+            ? 'linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02) 35%, rgba(255,255,255,.035))'
+            : 'linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.06) 35%, rgba(255,255,255,.16))'};
+          -webkit-backdrop-filter: blur(12px) saturate(1.5);
+          backdrop-filter: blur(12px) saturate(1.5);
           box-shadow: none;
           transition: background-color var(--duration-normal);
         }
         .site-liquid-controls[data-svg-glass="true"] {
-          backdrop-filter: var(--surface-filter) blur(3px) saturate(1.15);
+          backdrop-filter: var(--surface-filter) saturate(1.5);
         }
         .site-liquid-controls::after {
           content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;

@@ -204,12 +204,6 @@
   .hero-slide, .hero-carousel-controls { transition: none; }
   .hero-carousel-controls { opacity: 1; }
 }
-.hero-topbar .site-liquid-controls,
-.hero-portrait-badge.site-liquid-controls,
-.preview-section-nav .site-liquid-controls {
-  /* Keep the case-study GlassSurface refraction, highlights and fallback. */
-  filter: grayscale(1);
-}
 .hero-topbar .site-liquid-button, .preview-section-nav .site-liquid-button { color: var(--color-muted) !important; }
 
 /* All three silhouettes share the same glyph metrics; only grid dimensions differ. */
