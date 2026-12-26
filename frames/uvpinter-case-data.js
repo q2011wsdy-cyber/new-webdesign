@@ -133,7 +133,7 @@ window.__workCaseData = {
           {
             "type": "video",
             "id": "uvpinter-workflow",
-            "src": "assets/works/uvpinter/video/ai-workflow.mp4",
+            "src": "assets/works/uvpinter/video/ai-workflow.mp4?v=home-loading-1",
             "alt": "AI 创作与打印工作流",
             "aspectRatio": "1920/1204",
             "radius": 22,
@@ -333,7 +333,7 @@ window.__workCaseData = {
           {
             "type": "video",
             "id": "uvpinter-workflow",
-            "src": "assets/works/uvpinter/video/ai-workflow.mp4",
+            "src": "assets/works/uvpinter/video/ai-workflow.mp4?v=home-loading-1",
             "alt": "AI 创作与打印工作流",
             "aspectRatio": "1920/1204",
             "radius": 22,

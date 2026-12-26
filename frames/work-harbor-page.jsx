@@ -105,7 +105,7 @@ function CaseDotGallery() {
   return <canvas ref={canvas} data-lens-source="true" role="img" aria-label="Animated dot artwork gallery" style={{display:'block',width:'100%',height:'auto',aspectRatio:'934 / 465',borderRadius:20}} />;
 }
 
-function CaseViewportVideo({ src, preload, ...props }) {
+function CaseViewportVideo({ src, preload, videoRef, ...props }) {
   const ref = React.useRef(null);
   const [near, setNear] = React.useState(false);
   React.useEffect(() => {
@@ -121,7 +121,7 @@ function CaseViewportVideo({ src, preload, ...props }) {
     observer.observe(node);
     return () => observer.disconnect();
   }, [near, src]);
-  return <video {...props} ref={ref} src={near ? src : undefined}
+  return <video {...props} ref={node=>{ref.current=node;if(videoRef)videoRef.current=node;}} src={near ? src : undefined}
     preload={near ? (preload || 'metadata') : 'none'} />;
 }
 
@@ -356,7 +356,7 @@ function CaseSinglePlayVideo({ media, lang }) {
   }, []);
   const label = playing ? (lang === 'en' ? 'Pause' : '暂停') : (lang === 'en' ? 'Play' : '播放');
   return <div className="case-single-play-video" style={{ position: 'relative' }}>
-    <video ref={ref} className="case-media-content" src={media.src} poster={media.poster} autoPlay={Boolean(media.autoplay)} loop={Boolean(media.loop)} muted playsInline preload="metadata"
+    <CaseViewportVideo videoRef={ref} className="case-media-content" src={media.src} poster={media.poster} autoPlay={Boolean(media.autoplay)} loop={Boolean(media.loop)} muted playsInline preload="metadata"
       aria-label={media.alt} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
       style={{ display: 'block', width: '100%', aspectRatio: media.aspectRatio }} />
     <button type="button" aria-label={label} title={label} onClick={() => {
@@ -385,7 +385,7 @@ function CaseBroadcastVideo({ media, lang }) {
     timeline.current?.style.setProperty('--broadcast-progress', `${progress * 100}%`);
   };
   return <>
-    <video className="case-media-content" src={media.src} poster={media.poster}
+    <CaseViewportVideo className="case-media-content" src={media.src} poster={media.poster}
       autoPlay muted loop playsInline preload="auto"
       aria-label={media.alt || media.label}
       onTimeUpdate={syncStage} onSeeking={syncStage} onLoadedData={syncStage}
@@ -538,12 +538,20 @@ function CaseWeatherTabs({ media, lang }) {
   const active = options.find(option => option.id === selected) || options[0];
   const visible = selected;
   const videoNodes = React.useRef({});
+  const stageRef=React.useRef(null);
+  const [near,setNear]=React.useState(false);
+  React.useEffect(()=>{
+    if(near)return;
+    if(typeof IntersectionObserver!=='function'){setNear(true);return;}
+    const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){setNear(true);observer.disconnect();}},{rootMargin:'900px 0px'});
+    observer.observe(stageRef.current);return()=>observer.disconnect();
+  },[near]);
   React.useEffect(() => {
     Object.entries(videoNodes.current).forEach(([id, node]) => {
       if (node && id !== selected) node.pause();
     });
     const video = videoNodes.current[selected];
-    if (video) {
+    if (near && video) {
       video.currentTime = 0;
       const observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.isIntersecting)) video.play().catch(() => {});
@@ -552,11 +560,11 @@ function CaseWeatherTabs({ media, lang }) {
       observer.observe(video);
       return () => observer.disconnect();
     }
-  }, [selected]);
+  }, [selected,near]);
   const english = lang === 'en';
   const labels = english ? { snow: 'Snow', rain: 'Rain', dust: 'Dust' } : { snow: '下雪', rain: '下雨', dust: '沙尘' };
   const tabs = React.useRef(null);
-  return <figure className="case-scroll-item case-weather" style={{margin:0}}>
+  return <figure ref={stageRef} className="case-scroll-item case-weather" style={{margin:0}}>
     <div className={`case-weather-stage${media.copy ? ' case-weather-stage--with-copy' : ''}`}>
       {media.copy && <div className="case-weather-copy"><h2>{media.copy.title}</h2>{media.copy.body && <p>{media.copy.body}</p>}</div>}
       <WeatherGlassTabs options={options} labels={labels} selected={active?.id} choose={setSelected} english={english} tabs={tabs} />
@@ -567,9 +575,9 @@ function CaseWeatherTabs({ media, lang }) {
             key={option.id}
             ref={node => { videoNodes.current[option.id] = node; }}
             className={`case-weather-video${visible === option.id ? ' is-visible' : ''}`}
-            src={option.media.src}
+            src={near ? option.media.src : undefined}
             poster={option.media.poster}
-            preload={selected === option.id ? 'auto' : 'metadata'} muted playsInline
+            preload={near ? (selected === option.id ? 'auto' : 'metadata') : 'none'} muted playsInline
             aria-hidden={visible !== option.id}
             onEnded={event => {
               if (selected !== option.id) return;
@@ -1226,7 +1234,7 @@ function WorkHarborPage() {
     if (!block) return null;
     const type = block.type || 'text';
 
-    if (type === 'intent-showcase') return <div key={key} className="case-intent-showcase case-scroll-item"><div className="case-intent-scene"><img src={block.scene} alt="通过语音表达货运需求" loading={window.prepareHuolalaMedia ? 'eager' : 'lazy'} decoding="async" /></div><div className="case-intent-stage"><div className="case-intent-phone"><video src={block.src} poster={block.poster} autoPlay muted loop playsInline preload="metadata" aria-label="AI 语音交互演示" /><img src={block.phone} alt="手机边框" loading={window.prepareHuolalaMedia ? 'eager' : 'lazy'} decoding="async" /></div></div></div>;
+    if (type === 'intent-showcase') return <div key={key} className="case-intent-showcase case-scroll-item"><div className="case-intent-scene"><img src={block.scene} alt="通过语音表达货运需求" loading={window.prepareHuolalaMedia ? 'eager' : 'lazy'} decoding="async" /></div><div className="case-intent-stage"><div className="case-intent-phone"><CaseViewportVideo src={block.src} poster={block.poster} autoPlay muted loop playsInline preload="metadata" aria-label="AI 语音交互演示" /><img src={block.phone} alt="手机边框" loading={window.prepareHuolalaMedia ? 'eager' : 'lazy'} decoding="async" /></div></div></div>;
     if (type === 'design-pair') return <div key={key} className="case-design-pair">
       {block.items.map((item, index) => <figure key={index} className="case-scroll-item">
         <div className="case-exploration-label">EXPLORATION {index + 1}</div>

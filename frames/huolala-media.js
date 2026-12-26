@@ -1,6 +1,6 @@
 // Keep published case assets on one revision and provide lightweight video previews.
 (() => {
-  const revision = 'huolala-media-4';
+  const revision = 'huolala-media-5';
   const inlineMedia = JSON.parse(document.getElementById('huolala-pricing-media')?.textContent || '{}');
   const inlineKeys = {
     'af4706048535d642.webp': 'pricing',

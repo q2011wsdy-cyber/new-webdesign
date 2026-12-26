@@ -267,8 +267,10 @@ function HeroDecodeText({ text, className, delay = 0, duration = 760 }) {
       if (visibleProgress < 1) frame = window.requestAnimationFrame(tick);
     };
 
-    frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
+    const begin = () => { frame = window.requestAnimationFrame(tick); };
+    if (window.__homeLoadingActive) window.addEventListener('home:ready',begin,{once:true});
+    else begin();
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener('home:ready',begin); };
   }, [text, delay, duration]);
 
   return <span

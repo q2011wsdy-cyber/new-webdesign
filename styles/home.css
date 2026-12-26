@@ -42,13 +42,16 @@ body:has(.discovery-preview:hover) .discovery-site-cursor{opacity:0!important}
 .discovery-card .work-upload-cover{object-fit:cover!important}
 :root[data-theme="dark"] .discovery-card>.work-card[href="work-uv-print.html"] .work-tile::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.13);border-radius:inherit;pointer-events:none;z-index:3}
 .discovery-hover-cover{display:none;background:#181818;pointer-events:none}
-video.discovery-hover-cover{background:#f4f6fa}
+video.discovery-hover-cover{display:block;background:#f4f6fa;opacity:0}
+html[data-home-loading] .hero-decode{animation-play-state:paused!important}
 @media(hover:hover){
   .discovery-card>.work-card:hover .discovery-hover-cover{display:block}
-  .discovery-card>.work-card:hover .work-upload-cover:has(+ .discovery-hover-cover){visibility:hidden}
+  .discovery-card>.work-card:hover video.discovery-hover-cover[data-preview-ready="true"]{opacity:1}
+  .discovery-card>.work-card:hover .work-upload-cover:has(+ img.discovery-hover-cover){visibility:hidden}
 }
 .discovery-card>.work-card:focus-visible .discovery-hover-cover{display:block}
-.discovery-card>.work-card:focus-visible .work-upload-cover:has(+ .discovery-hover-cover){visibility:hidden}
+.discovery-card>.work-card:focus-visible video.discovery-hover-cover[data-preview-ready="true"]{opacity:1}
+.discovery-card>.work-card:focus-visible .work-upload-cover:has(+ img.discovery-hover-cover){visibility:hidden}
 .discovery-caption{display:grid;justify-items:center;gap:3px;margin-top:16px;padding:0 4px;font-size:13px;line-height:1.4;text-align:center;overflow-wrap:anywhere;opacity:0;transform:translateY(4px);transition:opacity 200ms var(--discovery-ease),transform 260ms var(--discovery-ease)}
 .discovery-caption>span:last-child{font-size:11px;color:var(--color-muted)}
 .discovery-card:hover .discovery-caption,.discovery-card:focus-within .discovery-caption{opacity:1;transform:none}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh">
 <head>
-  <script>window.__STATIC_CONTENT__ = true;</script>
+  <script>window.__STATIC_CONTENT__ = true;window.__homeLoadingActive = true;document.documentElement.setAttribute('data-home-loading','');</script>
   <meta charset="utf-8" />
   <title>Super Lee</title>
   <link rel="canonical" href="https://www.superlee.design/">
@@ -16,23 +16,31 @@
     html, body, #root { margin: 0; padding: 0; width: 100%; min-height: 100%; }
     body { background: var(--color-bg); }
     * { box-sizing: border-box; }
+    #home-loading { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: #111; color: #f4f4f4; font: 400 clamp(64px, 12vw, 160px)/1 ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; letter-spacing: -.08em; transition: opacity 360ms cubic-bezier(.2,.8,.2,1); }
+    :root[data-theme="light"] #home-loading { background: #f5f5f5; color: #181818; }
+    #home-loading.is-done { opacity: 0; pointer-events: none; }
+    html[data-home-loading] { overflow: hidden; }
+    @media(prefers-reduced-motion:reduce) { #home-loading {transition:none;} }
   </style>
   <script src="vendor/react.production.min.js"></script>
   <script src="vendor/react-dom.production.min.js"></script>
   <script src="vendor/babel.min.js"></script>
   <script src="frames/site-cursor.js?v=paul-morph-1"></script>
   <link href="styles/home-base.css?v=glass-refraction-1" rel="stylesheet">
-  <link href="styles/home.css?v=no-top-tint-31" rel="stylesheet">
+  <link href="styles/home.css?v=home-loading-1" rel="stylesheet">
   <link href="styles/case-scroll.css?v=chrome-controls-32" rel="stylesheet">
 </head>
 <body>
-  <div id="root"></div>
+  <div id="home-loading" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-loading-count>00</span></div>
+  <div id="root" inert></div>
+  <script src="components/HomeLoading.js?v=1" onerror="window.__homeLoadingActive=false;document.documentElement.removeAttribute('data-home-loading');document.getElementById('root').inert=false;document.getElementById('home-loading').remove();window.dispatchEvent(new Event('home:ready'))"></script>
+  <noscript><style>#home-loading{display:none!important}html[data-home-loading]{overflow:auto}</style></noscript>
   <script type="text/babel" src="frames/site-topbar.jsx?v=chrome-controls-32"></script>
   <script src="frames/hero-ascii-art.js?v=6"></script>
   <script src="components/HomeSceneMotion.js?v=no-top-tint-31"></script>
   <script src="components/AsciiRunningCat.js?v=fullwidth-restore-27"></script>
-  <script type="text/babel" src="components/WorkDiscovery.jsx?v=fixed-viewport-23"></script>
-  <script type="text/babel" src="frames/01-ascii-terminal.jsx?v=about-mova-14"></script>
+  <script type="text/babel" src="components/WorkDiscovery.jsx?v=home-loading-1"></script>
+  <script type="text/babel" src="frames/01-ascii-terminal.jsx?v=home-loading-1"></script>
   <script type="text/babel" data-presets="react">
     (function boot() {
       if (!window.React || !window.ReactDOM || !window.AsciiTerminal || !window.SiteTopbar || !window.getAsciiThemePalette) {

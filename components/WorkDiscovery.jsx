@@ -2,34 +2,48 @@ function WorkVideoPreview({ src, poster }) {
   const preview = React.useRef(null);
   React.useEffect(() => {
     const video = preview.current;
+    const card = video.closest('.work-card');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    // The same hover/focus CSS that reveals Pimax controls playback here.
-    let visible = false;
+    let visible = false, intent = false;
     const update = () => {
-      if (visible && !document.hidden && !reduced.matches) {
-        video.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+      if (intent && visible && !document.hidden && !reduced.matches && !window.__homeLoadingActive) {
+        if (!video.getAttribute('src')) { video.preload = 'auto'; video.src = src; }
+        video.play().catch(() => {});
       } else {
         video.pause();
         if (video.currentTime) video.currentTime = 0;
       }
     };
+    const enter = () => { intent = true; update(); };
+    const leave = () => { intent = card.matches(':hover') || card.matches(':focus-visible'); update(); };
+    const ready = () => { video.dataset.previewReady = 'true'; update(); };
+    const afterLoading = () => { intent=card.matches(':hover')||card.matches(':focus-visible'); update(); };
+    const failed = () => { delete video.dataset.previewReady; if (video.src.startsWith('blob:')) video.removeAttribute('src'); };
     const observer = new IntersectionObserver(entries => {
-      visible = entries[entries.length - 1].isIntersecting;
-      update();
+      visible = entries[entries.length - 1].isIntersecting; update();
     });
     observer.observe(video);
-    reduced.addEventListener('change', update);
-    document.addEventListener('visibilitychange', update);
+    card.addEventListener('pointerenter',enter); card.addEventListener('pointerleave',leave);
+    card.addEventListener('focusin',enter); card.addEventListener('focusout',leave);
+    video.addEventListener('loadeddata',ready); video.addEventListener('error',failed);
+    if (video.readyState >= 2) ready();
+    window.addEventListener('home:ready',afterLoading);
+    reduced.addEventListener('change',update);
+    document.addEventListener('visibilitychange',update);
     return () => {
       observer.disconnect();
-      reduced.removeEventListener('change', update);
-      document.removeEventListener('visibilitychange', update);
+      card.removeEventListener('pointerenter',enter); card.removeEventListener('pointerleave',leave);
+      card.removeEventListener('focusin',enter); card.removeEventListener('focusout',leave);
+      video.removeEventListener('loadeddata',ready); video.removeEventListener('error',failed);
+      window.removeEventListener('home:ready',afterLoading);
+      reduced.removeEventListener('change',update);
+      document.removeEventListener('visibilitychange',update);
       video.pause();
     };
   }, [src]);
   return <video ref={preview} className="work-upload-cover discovery-hover-cover" aria-hidden="true"
     muted playsInline loop preload="none" disablePictureInPicture
-    poster={poster} src={src} />;
+    poster={poster} data-home-preview-src={src} />;
 }
 
 function WorkProjectCover({ work, theme }) {
@@ -46,15 +60,14 @@ function WorkProjectCover({ work, theme }) {
   const backgrounds = { '02':'#66cd26', '01':'#fa4d00', 'uvpinter':'#06aeff', 'uv-print':'#07060c' };
   const cover = covers[work.n];
   const coverWidth = work.n === '01' || work.n === '02' ? 4074 : 2716;
-  const responsiveCover = cover ? `${cover.replace('.webp','-1280.webp')} 1280w, ${cover.replace('.webp','-2048.webp')} 2048w, ${cover} ${coverWidth}w` : undefined;
+  const responsiveCover = cover ? `${cover.replace('.webp','-1280.webp')}?v=packed-2 1280w, ${cover.replace('.webp','-2048.webp')}?v=packed-2 2048w, ${cover}?v=packed-2 ${coverWidth}w` : undefined;
   return <div className="work-tile" style={{position:'relative',overflow:'hidden'}}>
-    <img className="work-upload-cover" style={{background:backgrounds[work.n] || '#181818'}} src={cover || work.cover?.src || work.img} srcSet={responsiveCover} sizes={cover ? '(max-width: 767px) 100vw, (max-aspect-ratio: 4/3) 100vw, 55vw' : undefined} decoding="async" alt={work.t} draggable={false}/>
+    <img className="work-upload-cover" style={{background:backgrounds[work.n] || '#181818'}} src={cover ? cover + '?v=packed-2' : work.cover?.src || work.img} srcSet={responsiveCover} sizes={cover ? '(max-width: 767px) 100vw, (max-aspect-ratio: 4/3) 100vw, 55vw' : undefined} decoding="async" alt={work.t} draggable={false}/>
     {hoverCover && <img className="work-upload-cover discovery-hover-cover" src={hoverCover} alt="" aria-hidden="true" draggable={false}/>}
     {work.n === '01' && <WorkVideoPreview
-      poster="assets/works/huolala-weather/waiting-experience.webp?v=huolala-media-4"
-      src="assets/works/huolala-weather/waiting-experience.mp4?v=huolala-media-4" />}
+      src="assets/works/huolala-weather/waiting-experience.mp4?v=huolala-media-5" />}
     {work.n === 'uvpinter' && <WorkVideoPreview
-      poster={covers[work.n]} src="assets/works/uvpinter/video/ai-workflow.mp4" />}
+      src="assets/works/uvpinter/video/ai-workflow.mp4?v=home-loading-1" />}
   </div>;
 }
 
@@ -181,11 +194,14 @@ function WorkDiscovery({ works, lang, theme, onOpen }) {
   };
   React.useEffect(() => {
     if (reduced()) return;
-    [...rail.current.children].forEach((card, index) => {
+    const animateCards = () => [...rail.current.children].forEach((card, index) => {
       card.animate([{ opacity: .4, transform: 'translateY(9px)' }, { opacity: 1, transform: 'translateY(0)' }], {
         duration: 330, delay: index * 25, easing: 'cubic-bezier(.2,.8,.2,1)',
       });
     });
+    if (window.__homeLoadingActive) window.addEventListener('home:ready',animateCards,{once:true});
+    else animateCards();
+    return () => window.removeEventListener('home:ready',animateCards);
   }, [mode]);
   const pointerDown = event => {
     suppressClick.current = false;

@@ -4,8 +4,8 @@
   const manifest = /* BUILD_MANIFEST */ null;
   if (!manifest || !window.fetch || !window.AbortController || !window.performance) return;
   const network = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  const backgroundLimit = 1024 * 1024;
-  const totalLimit = 3 * 1024 * 1024;
+  const backgroundLimit = 512 * 1024;
+  const totalLimit = 2 * 1024 * 1024;
   const fetched = new Set();
   const attempted = new Map();
   let spent = 0, backgroundSpent = 0, running = null, ready = false;
@@ -34,7 +34,9 @@
       Math.min(rect.bottom, innerHeight, rail?.bottom ?? Infinity) > Math.max(rect.top, 0, rail?.top ?? 0);
   }
   function homeBusy() {
-    if (performance.now() - lastScroll < 450) return true;
+    if (window.__homeLoadingActive || performance.now() - lastScroll < 450) return true;
+    const activePreview = document.querySelector?.("#case-gallery a.work-card:hover video[data-home-preview-src], #case-gallery a.work-card:focus-visible video[data-home-preview-src]");
+    if (activePreview && activePreview.dataset.previewReady !== "true") return true;
     for (const img of document.images) {
       if (!img.complete && visible(img)) return true;
     }
@@ -93,7 +95,7 @@
     const timeout = setTimeout(() => controller.abort(), 6500);
     attempted.set(task.url, (attempted.get(task.url) || 0) + 1);
     try {
-      const response = await fetch(task.url, { signal: controller.signal, priority: task.intent ? 'auto' : 'low',
+      const response = await fetch(task.url, { signal: controller.signal, priority: 'low',
         credentials: 'same-origin', cache: 'default' });
       if (response.ok) {
         await response.arrayBuffer(); // Complete the transfer into the HTTP cache.
@@ -114,11 +116,12 @@
     const key = casePath(link);
     if (!key || link.contains(event.relatedTarget)) return;
     clearTimeout(hoverTimer);
+    if (running && running.key !== key) cancel();
     hoverTimer = setTimeout(() => {
       hover = key;
       if (running && running.key !== key) cancel();
       schedule(0);
-    }, 120);
+    }, 900);
   }
   function unintent(event) {
     const link = target(event);
@@ -146,7 +149,8 @@
   window.addEventListener('online', () => schedule());
   window.addEventListener('offline', cancel);
   // Wait for all initial page resources, the first paint, and a quiet interval.
-  const start = () => setTimeout(() => { ready = true; schedule(0); }, 1800);
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start, { once: true });
+  const start = () => setTimeout(() => { ready = true; schedule(0); }, 4000);
+  if (window.__homeLoadingActive) window.addEventListener('home:ready',start,{once:true});
+  else if (document.readyState === 'complete') start();
+  else window.addEventListener('load',start,{once:true});
 })();

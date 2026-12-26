@@ -43,7 +43,7 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/freight-ai/ai-calling.mp4?v=2",
+            "src": "assets/works/freight-ai/ai-calling.mp4?v=5",
             "alt": "AI 帮找车诊断过程",
             "aspectRatio": "16/9",
             "singlePlay": true,
@@ -70,7 +70,7 @@ window.__workCaseData = {
             "type": "intent-showcase",
             "scene": "assets/works/freight-ai/visual-scene.jpg",
             "phone": "assets/works/freight-ai/visual-phone-lossless.webp",
-            "src": "assets/works/freight-ai/intent-phone.mp4"
+            "src": "assets/works/freight-ai/intent-phone.mp4?v=5"
           }
         ]
       },
@@ -86,7 +86,7 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/freight-ai/phone-mockup.mp4?v=3",
+            "src": "assets/works/freight-ai/phone-mockup.mp4?v=5",
             "alt": "手机端 AI 语音交互演示",
             "aspectRatio": "2048/1148",
             "singlePlay": true,
@@ -158,7 +158,7 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/freight-ai/ai-calling.mp4?v=2",
+            "src": "assets/works/freight-ai/ai-calling.mp4?v=5",
             "alt": "AI-assisted driver matching diagnosis",
             "aspectRatio": "16/9",
             "singlePlay": true,
@@ -185,7 +185,7 @@ window.__workCaseData = {
             "type": "intent-showcase",
             "scene": "assets/works/freight-ai/visual-scene.jpg",
             "phone": "assets/works/freight-ai/visual-phone-lossless.webp",
-            "src": "assets/works/freight-ai/intent-phone.mp4"
+            "src": "assets/works/freight-ai/intent-phone.mp4?v=5"
           }
         ]
       },
@@ -201,7 +201,7 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/freight-ai/phone-mockup.mp4?v=3",
+            "src": "assets/works/freight-ai/phone-mockup.mp4?v=5",
             "alt": "Mobile AI voice interaction demo",
             "aspectRatio": "2048/1148",
             "singlePlay": true,

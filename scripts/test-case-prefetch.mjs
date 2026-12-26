@@ -41,11 +41,11 @@ function simulate(connection, { hold = false } = {}) {
 const fast={effectiveType:'4g',downlink:15,rtt:40,saveData:false};
 const s=simulate(fast);
 await s.advance(5000); assert.equal(s.calls.length,0,'no requests before load');
-s.load(); await s.advance(1799); assert.equal(s.calls.length,0,'no requests before quiet interval');
+s.load(); await s.advance(3999); assert.equal(s.calls.length,0,'no requests before quiet interval');
 await s.advance(200); assert.match(s.calls[0].url,/work-huolala\.html$/);
 await s.advance(10000); assert.ok(s.calls.some(c=>c.url.endsWith('work-pimax.html')));
 assert.ok(s.calls.every(c=>c.options.priority==='low' && !/\.(webp|jpg|mp4)$/.test(c.url)));
-s.hover(1); await s.advance(10000); assert.ok(s.calls.some(c=>c.url.endsWith('img-2-lossless.webp') && c.options.priority==='auto'));
+s.hover(1); await s.advance(10000); assert.ok(s.calls.some(c=>c.url.endsWith('img-2-lossless.webp') && c.options.priority==='low'));
 const slow=simulate({...fast,effectiveType:'3g'});
 slow.load(); await slow.advance(10000); assert.equal(slow.calls.length,0);
 slow.hover(1); await slow.advance(5000); assert.equal(slow.calls.length,1); assert.match(slow.calls[0].url,/work-pimax\.html$/);
@@ -53,7 +53,7 @@ for(const connection of [{...fast,saveData:true},{...fast,effectiveType:'2g'}]){
   const off=simulate(connection); off.load(); off.hover(1); await off.advance(10000); assert.equal(off.calls.length,0);
 }
 const switcher=simulate(fast,{hold:true});
-switcher.load(); await switcher.advance(1900); switcher.hover(1); await switcher.advance(600);
+switcher.load(); await switcher.advance(4100); switcher.hover(1); await switcher.advance(1400);
 assert.ok(switcher.calls[0].options.signal.aborted,'abort lower-priority request');
 assert.match(switcher.calls[1].url,/work-pimax\.html$/);
 console.log('PASS: load gate, quiet delay, fast background, hover priority, image-only intent, 3G/saving data/2G, cancellation, no video.');
