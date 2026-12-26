@@ -1,0 +1,51 @@
+name: Deploy portfolio to Cloudflare Pages
+
+# The current website source lives on this branch. Other branches must not
+# inadvertently overwrite the live site. The Pages production branch is main.
+on:
+  push:
+    branches:
+      - codex/portfolio-performance-optimized
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: superlee-portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Manual runs are subject to the same production source branch rule.
+    if: github.ref == 'refs/heads/codex/portfolio-performance-optimized'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build production site
+        run: npm run build
+
+      - name: Validate loading and prefetch behavior
+        run: |
+          node scripts/test-case-prefetch.mjs
+          node scripts/test-home-loading.mjs
+          test -s dist/index.html
+
+      - name: Deploy to existing Cloudflare Pages project
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=superlee-portfolio-test --branch=main
