@@ -1,3 +1,24 @@
+// Intrinsic dimensions reserve the final image boxes before lazy loading.
+// Keeping the original aspect ratios prevents below-fold assets from bunching
+// at the top of the page and competing with the first visible content.
+const caseImageSizes = {
+  'pimax/img-2-lossless.webp': [1920,1080],
+  'pimax/img-3-lossless.webp': [1920,1080],
+  'pimax/img-4-lossless.webp': [2133,2160],
+  'pimax/img-6-lossless.webp': [3840,2160],
+  'pimax/img-9-lossless.webp': [3840,2160],
+  'pimax/img-13-lossless.webp': [3840,2160],
+  'pimax/device-cards-animated.svg': [460,466],
+  'pimax/music-detail/music-phone.svg': [460,528],
+  'pimax/listening-animated.svg': [940,465],
+  'pimax/radar-animated.svg': [460,465],
+  'pimax/bluetooth-animated.svg': [460,465],
+  'pimax/typography.png': [1880,1058],
+  'pimax/final-interface.webp': [2400,1350],
+  'uv-print/bento-system-animated.svg': [1920,1320],
+  'uv-print/motion-modules-animated.svg': [1920,1080],
+  ...Object.fromEntries(['case-06.jpg','case-07.jpg','case-04.jpg','case-11.jpg','printing-errors-materials.jpg','case-10.jpg','case-05-lossless.webp','case-03-lossless.webp'].map(name=>['uv-print/'+name,[1920,1080]]))
+};
 function CaseDotGallery() {
   const canvas = React.useRef(null);
   React.useEffect(() => {
@@ -55,17 +76,31 @@ function CaseDotGallery() {
     const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active)resume();else{cancelAnimationFrame(frame);frame=0;}},{rootMargin:'80px'});
     observer.observe(node);const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(node);
     document.addEventListener('visibilitychange',resume);reduced.addEventListener('change',()=>{lastTile=-Infinity;resume();},{signal:controller.signal});
+    // Defer the large Pimax artwork and motion data until the gallery is
+    // near the viewport; its existing animation clock and render loop stay intact.
+    let requested = false;
+    const loadAssets = () => {
+    if (requested || disposed) return;
+    requested = true;
     Promise.all([
       fetch('assets/works/pimax/gallery-canvas-motion.json?v=27',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Gallery data unavailable');return r.json();}),
-      new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src='assets/works/pimax/gallery-canvas-base.svg?v=27';})
+      new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src='assets/works/pimax/gallery-canvas-base-packed.svg?v=27';})
     ]).then(([motion,image])=>{
       if(disposed)return;data=motion;base=image;
       for(const key in data.tracks)data.tracks[key]=data.tracks[key].map(([t,v,step])=>[t,color(v),step]);
       for(const shape of data.shapes){const [kind,g]=shape;const path=new Path2D();if(kind==='circle')path.arc(g[0],g[1],g[2],0,Math.PI*2);else if(kind==='rect')path.roundRect(g[0],g[1],g[2],g[3],g[4]);else path.addPath(new Path2D(g));shape.path=path;}
       data.blissPath=new Path2D();for(const g of data.bliss)data.blissPath.roundRect(g[0],g[1],g[2],g[3],g[4]);
       resize();resume();
-    }).catch(error=>{if(disposed||error.name==='AbortError')return;const image=new Image();image.onload=()=>{if(disposed)return;resize();ctx.drawImage(image,0,0,node.width,node.height);};image.src='assets/works/pimax/img-7-lossless.webp';});
-    return()=>{disposed=true;controller.abort();cancelAnimationFrame(frame);observer.disconnect();resizeObserver.disconnect();document.removeEventListener('visibilitychange',resume);};
+    }).catch(error=>{if(disposed||error.name==='AbortError')return;const image=new Image();image.onload=()=>{if(disposed)return;resize();ctx.drawImage(image,0,0,node.width,node.height);};image.src='assets/works/pimax/img-7-lossless-packed.webp';});
+    };
+    const preloadObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        preloadObserver.disconnect();
+        loadAssets();
+      }
+    }, {rootMargin:'900px 0px'});
+    preloadObserver.observe(node);
+    return()=>{disposed=true;controller.abort();cancelAnimationFrame(frame);observer.disconnect();preloadObserver.disconnect();resizeObserver.disconnect();document.removeEventListener('visibilitychange',resume);};
   },[]);
   return <canvas ref={canvas} data-lens-source="true" role="img" aria-label="Animated dot artwork gallery" style={{display:'block',width:'100%',height:'auto',aspectRatio:'934 / 465',borderRadius:20}} />;
 }
@@ -1087,6 +1122,8 @@ function WorkHarborPage() {
     const media = typeof rawMedia === 'string' ? { type: 'image', src: rawMedia } : (rawMedia || {});
     const type = media.type || 'image';
     const radius = media.radius == null ? 12 : media.radius;
+    const imagePath = (media.src || '').split('?')[0].replace(/^assets\/works\//,'');
+    const imageSize = caseImageSizes[imagePath] || caseImageSizes[imagePath.replace(/-packed(?=\.)/,'')] || caseImageSizes[imagePath.replace(/-packed\.webp$/,'.png')] || caseImageSizes[imagePath.replace(/-packed\.webp$/,'.jpg')];
     let content;
 
     if (type === 'dot-gallery') {
@@ -1143,6 +1180,8 @@ function WorkHarborPage() {
           draggable={false}
           src={media.src}
           alt={media.alt || media.title || ''}
+          width={imageSize?.[0]}
+          height={imageSize?.[1]}
           loading={media.loading || 'lazy'}
           decoding="async"
           fetchPriority={media.fetchPriority}

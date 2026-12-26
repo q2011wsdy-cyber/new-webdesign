@@ -40,3 +40,6 @@ const { optimizeStatic } = await import('./optimize-static.mjs');
 await optimizeStatic(out);
 const { pruneStatic } = await import('./prune-static.mjs');
 await pruneStatic(out);
+
+const { buildCasePrefetch } = await import('./case-prefetch.mjs');
+await buildCasePrefetch(out);

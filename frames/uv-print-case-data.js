@@ -89,7 +89,8 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/uv-print/print-interfaces-continuous-loop.mp4",
+            "src": "assets/works/uv-print/print-interfaces-continuous-loop-webfast.mp4",
+            "poster": "assets/works/uv-print/print-video-poster.webp",
             "alt": "三种打印界面位移循环演示",
             "radius": 20,
             "autoplay": true,
@@ -113,7 +114,8 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/uv-print/control-demo-soft-bounce.mp4",
+            "src": "assets/works/uv-print/control-demo-soft-bounce-webfast.mp4",
+            "poster": "assets/works/uv-print/control-video-poster.webp",
             "alt": "打印控制交互动画演示",
             "radius": 20,
             "autoplay": true,
@@ -131,7 +133,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/uv-print/case-05-lossless.webp",
+            "src": "assets/works/uv-print/case-05-lossless-packed.webp",
             "alt": "UV 打印创作工具 · 案例 05",
             "radius": 20
           },
@@ -143,7 +145,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/uv-print/case-03-lossless.webp",
+            "src": "assets/works/uv-print/case-03-lossless-packed.webp",
             "alt": "UV 打印创作工具 · 案例 03",
             "radius": 20
           }
@@ -242,7 +244,8 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/uv-print/print-interfaces-continuous-loop.mp4",
+            "src": "assets/works/uv-print/print-interfaces-continuous-loop-webfast.mp4",
+            "poster": "assets/works/uv-print/print-video-poster.webp",
             "alt": "Three print interfaces in a sliding loop",
             "radius": 20,
             "autoplay": true,
@@ -266,7 +269,8 @@ window.__workCaseData = {
           },
           {
             "type": "video",
-            "src": "assets/works/uv-print/control-demo-soft-bounce.mp4",
+            "src": "assets/works/uv-print/control-demo-soft-bounce-webfast.mp4",
+            "poster": "assets/works/uv-print/control-video-poster.webp",
             "alt": "打印控制交互动画演示",
             "radius": 20,
             "autoplay": true,
@@ -284,7 +288,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/uv-print/case-05-lossless.webp",
+            "src": "assets/works/uv-print/case-05-lossless-packed.webp",
             "alt": "UV 打印创作工具 · 案例 05",
             "radius": 20
           },
@@ -296,7 +300,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/uv-print/case-03-lossless.webp",
+            "src": "assets/works/uv-print/case-03-lossless-packed.webp",
             "alt": "UV 打印创作工具 · 案例 03",
             "radius": 20
           }
