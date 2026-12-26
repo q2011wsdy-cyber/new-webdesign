@@ -1,14 +1,60 @@
+function WorkVideoPreview({ src, poster }) {
+  const preview = React.useRef(null);
+  React.useEffect(() => {
+    const video = preview.current;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    // The same hover/focus CSS that reveals Pimax controls playback here.
+    let visible = false;
+    const update = () => {
+      if (visible && !document.hidden && !reduced.matches) {
+        video.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+      } else {
+        video.pause();
+        if (video.currentTime) video.currentTime = 0;
+      }
+    };
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
+      update();
+    });
+    observer.observe(video);
+    reduced.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener('change', update);
+      document.removeEventListener('visibilitychange', update);
+      video.pause();
+    };
+  }, [src]);
+  return <video ref={preview} className="work-upload-cover discovery-hover-cover" aria-hidden="true"
+    muted playsInline loop preload="none" disablePictureInPicture
+    poster={poster} src={src} />;
+}
+
 function WorkProjectCover({ work, theme }) {
   const covers = {
-    '02': 'assets/works/preview-covers/pimax.png',
-    '01': 'assets/works/preview-covers/huolala.png',
-    'uvpinter': 'assets/works/preview-covers/atomform.png',
-    'uv-print': 'assets/works/preview-covers/3d-print.png',
+    '02': 'assets/works/preview-covers/pimax.webp',
+    '01': 'assets/works/preview-covers/huolala.webp',
+    'uvpinter': 'assets/works/preview-covers/atomform.webp',
+    'uv-print': 'assets/works/preview-covers/3d-print.webp',
   };
+  const hoverCover = {
+    '02': 'assets/works/pimax/home-preview-opening-animated.svg',
+    'uv-print': 'assets/works/uv-print/motion-modules-animated.svg?v=light-short-wait-30',
+  }[work.n];
   const backgrounds = { '02':'#66cd26', '01':'#fa4d00', 'uvpinter':'#06aeff', 'uv-print':'#07060c' };
-  return <div className="work-tile" style={{position:'relative',overflow:'hidden',background:backgrounds[work.n] || '#181818'}}>
-    <img className="work-upload-cover" src={covers[work.n] || work.cover?.src || work.img} alt={work.t} draggable={false}/>
-    {work.n === '02' && <img className="work-upload-cover discovery-hover-cover" src="assets/works/pimax/home-preview-opening-animated.svg" alt="" aria-hidden="true" draggable={false}/>}
+  const cover = covers[work.n];
+  const coverWidth = work.n === '01' || work.n === '02' ? 4074 : 2716;
+  const responsiveCover = cover ? `${cover.replace('.webp','-1280.webp')} 1280w, ${cover.replace('.webp','-2048.webp')} 2048w, ${cover} ${coverWidth}w` : undefined;
+  return <div className="work-tile" style={{position:'relative',overflow:'hidden'}}>
+    <img className="work-upload-cover" style={{background:backgrounds[work.n] || '#181818'}} src={cover || work.cover?.src || work.img} srcSet={responsiveCover} sizes={cover ? '(max-width: 767px) 100vw, (max-aspect-ratio: 4/3) 100vw, 55vw' : undefined} decoding="async" alt={work.t} draggable={false}/>
+    {hoverCover && <img className="work-upload-cover discovery-hover-cover" src={hoverCover} alt="" aria-hidden="true" draggable={false}/>}
+    {work.n === '01' && <WorkVideoPreview
+      poster="assets/works/huolala-weather/waiting-experience.webp?v=huolala-media-4"
+      src="assets/works/huolala-weather/waiting-experience.mp4?v=huolala-media-4" />}
+    {work.n === 'uvpinter' && <WorkVideoPreview
+      poster={covers[work.n]} src="assets/works/uvpinter/video/ai-workflow.mp4" />}
   </div>;
 }
 
@@ -22,14 +68,18 @@ function WorkDiscovery({ works, lang, theme, onOpen }) {
   const layout = React.useRef({ width:0, gap:12, viewport:0, max:0 });
   const mode = 'rail';
   const [dragging, setDragging] = React.useState(false);
+  const [edges, setEdges] = React.useState({ start: true, end: false });
   const zh = lang === 'zh';
-  const projects = works.map(work => ({...work, t:work.n === 'uvpinter' ? 'Atomform' : work.n === 'uv-print' ? (zh ? '3D 打印屏幕 UI 设计' : '3D Printer UI') : work.t, y:work.n === '02' ? '2024' : work.y || '2026'}));
+  const projects = works.map(work => ({...work, t:work.n === 'uvpinter' ? 'Atomform' : work.n === 'uv-print' ? (zh ? 'MOVA 3D 打印' : 'MOVA 3D Printing') : work.t, y:work.y || '2026'}));
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const update = React.useCallback(() => {
     const node = rail.current;
     if (!node || mode !== 'rail') return;
     // Ignore the browser's temporary clamping while a new viewport is measured.
     if (!layout.current.viewport || Math.abs(node.clientWidth - layout.current.viewport) < 1) rememberedScroll.current = node.scrollLeft;
+    const start = node.scrollLeft <= 2;
+    const end = node.scrollLeft >= node.scrollWidth - node.clientWidth - 2;
+    setEdges(previous => previous.start === start && previous.end === end ? previous : { start, end });
   }, [mode]);
   React.useLayoutEffect(() => {
     const node = rail.current;
@@ -43,22 +93,32 @@ function WorkDiscovery({ works, lang, theme, onOpen }) {
       const px = value => parseFloat(value) || 0;
       const previous = layout.current, left = rememberedScroll.current;
       const atEnd = previous.max > 0 && left >= previous.max - 1;
-      const naturalWidth = matchMedia('(max-width: 767px)').matches ? node.clientWidth * .86 : (node.clientWidth - inset - gap * 2) / 2.1;
+      const mobile = matchMedia('(max-width: 767px)').matches;
+      const naturalWidth = mobile ? node.clientWidth * .9 : (node.clientWidth - inset - gap * 2) / 2.1;
       const fullWidth = Math.max(72, node.clientWidth - inset * 2);
       let width = Math.min(naturalWidth, fullWidth);
+      let mediaHeight = width / 1.6;
       if (chapter && intro) {
         const style = getComputedStyle(chapter);
         const captionHeight = Math.max(...[...node.querySelectorAll('.discovery-caption')].map(caption =>
           caption.getBoundingClientRect().height + px(getComputedStyle(caption).marginTop)));
+        const arrows = node.parentElement.querySelector('.discovery-arrows');
+        const arrowsHeight = arrows ? arrows.getBoundingClientRect().height + px(getComputedStyle(arrows).marginTop) : 0;
         const reserved = px(style.paddingTop) + px(style.paddingBottom) + intro.getBoundingClientRect().height
-          + px(getComputedStyle(intro).marginBottom) + captionHeight;
+          + px(getComputedStyle(intro).marginBottom) + captionHeight + (mobile ? arrowsHeight : 0);
         const availableHeight = Math.max(72, chapter.clientHeight - reserved);
         // Use tall viewports for larger covers; visible card count follows the space.
         const coverHeight = Math.min(availableHeight, Math.max(naturalWidth / 1.6, availableHeight * .82));
-        width = Math.min(fullWidth, coverHeight * 1.6);
+        if (mobile) {
+          width = fullWidth;
+          mediaHeight = Math.min(availableHeight, width * .88);
+        } else {
+          width = Math.min(fullWidth, coverHeight * 1.6);
+          mediaHeight = width / 1.6;
+        }
       }
       node.style.setProperty('--discovery-card-width', `${width}px`);
-      node.style.setProperty('--discovery-cover-height', `${width / 1.6}px`);
+      node.style.setProperty('--discovery-cover-height', `${mediaHeight}px`);
       const max = Math.max(0, node.scrollWidth - node.clientWidth);
       if (previous.width && (Math.abs(width - previous.width) > .5 || node.clientWidth !== previous.viewport)) {
         stopWheel.current();
@@ -95,7 +155,7 @@ function WorkDiscovery({ works, lang, theme, onOpen }) {
       frame = requestAnimationFrame(animate);
     };
     const wheel = event => {
-      if (event.ctrlKey || event.metaKey || drag.current || window.scrollY > 1) return;
+      if (event.ctrlKey || event.metaKey || drag.current || (node.closest('.home-discovery-page')?.querySelector('.preview-scroll-track')?.scrollTop || window.scrollY) > 1) return;
       const delta = (Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY)
         * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? node.clientWidth : 1);
       if (!delta) return;
@@ -116,7 +176,8 @@ function WorkDiscovery({ works, lang, theme, onOpen }) {
     const node = rail.current;
     if (!node || mode !== 'rail') return;
     const step = node.children[0]?.getBoundingClientRect().width + (parseFloat(getComputedStyle(node).columnGap) || 12);
-    node.scrollBy({ left: step * direction, behavior: reduced() ? 'instant' : 'smooth' });
+    const index = Math.round(node.scrollLeft / step);
+    node.scrollTo({ left: Math.max(0, Math.min(node.scrollWidth - node.clientWidth, (index + direction) * step)), behavior: reduced() ? 'instant' : 'smooth' });
   };
   React.useEffect(() => {
     if (reduced()) return;
@@ -185,6 +246,17 @@ function WorkDiscovery({ works, lang, theme, onOpen }) {
         </a>
       </li>)}
     </ul>
+    <div className="discovery-arrows" aria-label={zh ? '切换案例' : 'Switch projects'}>
+      {[-1, 1].map(direction => <button key={direction} type="button" disabled={direction < 0 ? edges.start : edges.end}
+        aria-label={direction < 0 ? (zh ? '上一个案例' : 'Previous project') : (zh ? '下一个案例' : 'Next project')}
+        onClick={() => go(direction)}>
+        <window.GlassSurface>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {direction < 0 ? <path d="M19 12H5m6-6-6 6 6 6"/> : <path d="M5 12h14m-6-6 6 6-6 6"/>}
+        </svg>
+        </window.GlassSurface>
+      </button>)}
+    </div>
 
   </section>;
 }

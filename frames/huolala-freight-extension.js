@@ -75,6 +75,7 @@
         {
           "type": "video",
           "src": "assets/works/freight-ai/phone-mockup.mp4?v=media-fix-2",
+          "frame": false,
           "alt": "手机端 AI 语音交互演示",
           "aspectRatio": "2048/1148",
           "singlePlay": true,
@@ -84,7 +85,8 @@
         },
         {
           "type": "image",
-          "src": "assets/works/freight-ai/intent-components-wide.png?v=media-fix-2",
+          "src": "assets/works/freight-ai/intent-components-wide-lossless.webp?v=media-fix-2",
+          "frame": false,
           "alt": "推荐司机、加价呼叫与拉妹补充货物资料",
           "aspectRatio": "16/9",
           "fit": "contain",
@@ -92,7 +94,8 @@
         },
         {
           "type": "image",
-          "src": "assets/works/freight-ai/intent-scenarios.png?v=media-fix-2",
+          "src": "assets/works/freight-ai/intent-scenarios-lossless.webp?v=media-fix-2",
+          "frame": false,
           "alt": "拉妹对话场景：添加备注、加价呼叫和推荐司机",
           "aspectRatio": "16/9",
           "fit": "contain",
@@ -176,6 +179,7 @@
         {
           "type": "video",
           "src": "assets/works/freight-ai/phone-mockup.mp4?v=media-fix-2",
+          "frame": false,
           "alt": "Mobile AI voice interaction demo",
           "aspectRatio": "2048/1148",
           "singlePlay": true,
@@ -185,7 +189,8 @@
         },
         {
           "type": "image",
-          "src": "assets/works/freight-ai/intent-components-wide.png?v=media-fix-2",
+          "src": "assets/works/freight-ai/intent-components-wide-lossless.webp?v=media-fix-2",
+          "frame": false,
           "alt": "Driver recommendations, price increases and AI-assisted cargo details",
           "aspectRatio": "16/9",
           "fit": "contain",
@@ -193,7 +198,8 @@
         },
         {
           "type": "image",
-          "src": "assets/works/freight-ai/intent-scenarios.png?v=media-fix-2",
+          "src": "assets/works/freight-ai/intent-scenarios-lossless.webp?v=media-fix-2",
+          "frame": false,
           "alt": "AI assistant conversations about order notes, fare increases and driver recommendations",
           "aspectRatio": "16/9",
           "fit": "contain",

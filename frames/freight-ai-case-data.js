@@ -69,7 +69,7 @@ window.__workCaseData = {
           {
             "type": "intent-showcase",
             "scene": "assets/works/freight-ai/visual-scene.jpg",
-            "phone": "assets/works/freight-ai/visual-phone.png",
+            "phone": "assets/works/freight-ai/visual-phone-lossless.webp",
             "src": "assets/works/freight-ai/intent-phone.mp4"
           }
         ]
@@ -96,7 +96,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/freight-ai/intent-components-wide.png",
+            "src": "assets/works/freight-ai/intent-components-wide-lossless.webp",
             "alt": "推荐司机、加价呼叫与拉妹补充货物资料",
             "aspectRatio": "16/9",
             "fit": "contain",
@@ -104,7 +104,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/freight-ai/intent-scenarios.png",
+            "src": "assets/works/freight-ai/intent-scenarios-lossless.webp",
             "alt": "拉妹对话场景：添加备注、加价呼叫和推荐司机",
             "aspectRatio": "16/9",
             "fit": "contain",
@@ -184,7 +184,7 @@ window.__workCaseData = {
           {
             "type": "intent-showcase",
             "scene": "assets/works/freight-ai/visual-scene.jpg",
-            "phone": "assets/works/freight-ai/visual-phone.png",
+            "phone": "assets/works/freight-ai/visual-phone-lossless.webp",
             "src": "assets/works/freight-ai/intent-phone.mp4"
           }
         ]
@@ -211,7 +211,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/freight-ai/intent-components-wide.png",
+            "src": "assets/works/freight-ai/intent-components-wide-lossless.webp",
             "alt": "Driver recommendations, price increases and AI-assisted cargo details",
             "aspectRatio": "16/9",
             "fit": "contain",
@@ -219,7 +219,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/freight-ai/intent-scenarios.png",
+            "src": "assets/works/freight-ai/intent-scenarios-lossless.webp",
             "alt": "AI assistant conversations about order notes, fare increases and driver recommendations",
             "aspectRatio": "16/9",
             "fit": "contain",

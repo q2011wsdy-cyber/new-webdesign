@@ -1,9 +1,9 @@
 window.__workCaseData = {
   "zh": {
     "id": "uv-print",
-    "title": "3D 打印屏幕 UI 设计",
+    "title": "MOVA 3D 打印",
     "className": "huolala-case",
-    "subtitle": "Pimax智能灯串项目希望通过软硬件的有机结合，为用户提供一个易于操作且功能丰富、具备可玩性的解决方案。\n\n我在其中作为产品设计师的角色，与委托人、开发团队密切合作，从0到1主导了视觉方向的定义、UX与UI设计的完整交付。",
+    "subtitle": "一款支持四色打印的 3D 打印机的屏幕设计，结合硬件外观与实际操作场景，探索软件视觉方向，重点解决多色打印过程中设备状态的实时可视化问题。同时引入 Bento Grid 设计原则，让界面更清晰，也具备更好的扩展性。",
     "compactCaseLayout": true,
     "overviewLayout": "compact",
     "hideIndex": true,
@@ -131,7 +131,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/uv-print/case-05.jpg",
+            "src": "assets/works/uv-print/case-05-lossless.webp",
             "alt": "UV 打印创作工具 · 案例 05",
             "radius": 20
           },
@@ -143,7 +143,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/uv-print/case-03.jpg",
+            "src": "assets/works/uv-print/case-03-lossless.webp",
             "alt": "UV 打印创作工具 · 案例 03",
             "radius": 20
           }
@@ -284,7 +284,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/uv-print/case-05.jpg",
+            "src": "assets/works/uv-print/case-05-lossless.webp",
             "alt": "UV 打印创作工具 · 案例 05",
             "radius": 20
           },
@@ -296,7 +296,7 @@ window.__workCaseData = {
           },
           {
             "type": "image",
-            "src": "assets/works/uv-print/case-03.jpg",
+            "src": "assets/works/uv-print/case-03-lossless.webp",
             "alt": "UV 打印创作工具 · 案例 03",
             "radius": 20
           }

@@ -1,0 +1,8 @@
+/* Same JetBrains Mono family and weights; served from the website itself. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./JetBrainsMono-Variable.ttf') format('truetype');
+}

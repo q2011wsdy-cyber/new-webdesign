@@ -5,11 +5,21 @@ window.setupHomeSceneMotion = function setupHomeSceneMotion(root) {
   const first = root?.querySelector('.preview-first-screen');
   const panels = [...(root?.querySelectorAll('.preview-story-panel') || [])];
   const about = panels[0];
+  const interests = about?.querySelector('.preview-interest-screen');
   const nav = root?.querySelector('.preview-section-nav');
   if (!track || !stage || !first || panels.length !== 1 || !nav) return;
+  const spacer=document.createElement('div');
+  spacer.setAttribute('aria-hidden','true');
+  spacer.style.pointerEvents='none';
+  track.appendChild(spacer);
   const links = [...nav.querySelectorAll('[data-preview-nav]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const body = document.body;
+  const nativeScroll=matchMedia('(max-width:767px)').matches;
+  const scrollHost=nativeScroll?window:track;
+  let themeTint=document.querySelector('meta[name="theme-color"]');
+  if(themeTint){themeTint.remove();themeTint=null;}
+
   const base = getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim() || '#ffffff';
   const probe = document.createElement('span'); probe.style.color = base; root.append(probe);
   const baseRGB = getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(Number);
@@ -21,6 +31,7 @@ window.setupHomeSceneMotion = function setupHomeSceneMotion(root) {
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   let frame = 0, initialFrame = 0, target = 0, current = 0;
   let viewport = Math.max(1, stage.clientHeight), aboutEnd = 2, maxProgress = 1;
+  let interestTop = Infinity;
 
   // Hover artwork is decorative; the page keeps its selected theme.
   const luminance = (baseRGB[0] * .2126 + baseRGB[1] * .7152 + baseRGB[2] * .0722) / 255;
@@ -57,6 +68,19 @@ window.setupHomeSceneMotion = function setupHomeSceneMotion(root) {
     root.dataset.sceneProgress = p.toFixed(4);
     root.dataset.aboutEnd = aboutEnd.toFixed(4);
     root.dataset.scene = p < .5 ? 'cases' : 'about';
+    // Paint one continuous backdrop under both panels, in either scroll direction.
+    const artwork = interests?.querySelector('.preview-interest-stage');
+    const artworkTop = interestTop + (artwork?.offsetTop || 0);
+    const entered = p - Math.max(1.02, artworkTop / viewport);
+    const fade = ease(entered / .38);
+    const darkInkNeeded = light && fade < .54;
+    const sceneColor='rgb(' + baseRGB.map(c => Math.round(c * (1 - fade))).join(',') + ')';
+    body.style.setProperty('--preview-scene-bg',sceneColor);
+
+    body.style.setProperty('--preview-dots-opacity', String(1 - fade));
+    root.style.setProperty('--scene-ink', darkInkNeeded || !fade ? ink : '#f5f5f5');
+    root.style.setProperty('--art-opacity', String(light ? fade : 1));
+    root.toggleAttribute('data-interest-screen', fade >= .54);
   };
   const tick = () => {
     frame = 0;
@@ -66,22 +90,37 @@ window.setupHomeSceneMotion = function setupHomeSceneMotion(root) {
     if (current !== target) frame = requestAnimationFrame(tick);
   };
   const update = () => {
-    const top = track.getBoundingClientRect().top + scrollY;
-    target = Math.max(0, Math.min(maxProgress, (scrollY - top) / viewport));
+    target = Math.max(0, Math.min(maxProgress, (nativeScroll?window.scrollY:track.scrollTop) / viewport));
     if (!frame) frame = requestAnimationFrame(tick);
   };
   const measure = () => {
     viewport = Math.max(1, stage.clientHeight);
-    aboutEnd = 1 + Math.max(viewport, about.scrollHeight) / viewport;
+    const copy=about.querySelector('.preview-about-copy');
+    const title=about.querySelector('.preview-about-header');
+    const cover=first.querySelector('.work-tile');
+    const last=about.querySelector('.preview-about-background li:last-child');
+    const caption=interests?.querySelector('h3');
+    if(copy && title && cover){
+      const endOfCover=cover.getBoundingClientRect().bottom-first.getBoundingClientRect().top;
+      const titleShift=parseFloat(getComputedStyle(title).top)||0;
+      copy.style.paddingTop=Math.max(0,200-viewport+endOfCover-titleShift)+'px';
+    }
+    if(last && caption){
+      const margin=parseFloat(getComputedStyle(interests).marginTop)||0;
+      const gap=caption.getBoundingClientRect().top-last.getBoundingClientRect().bottom;
+      if(Math.abs(gap-200)>.5) interests.style.marginTop=(margin+200-gap)+'px';
+    }
+    aboutEnd = 1 + Math.max(viewport, interests ? interests.offsetTop + interests.offsetHeight : about.scrollHeight) / viewport;
+    interestTop = interests?.offsetTop ?? Infinity;
     // Once the sticky stage reaches the last readable portion of About, it
     // unpins and carries About into the footer without leftover card scenes.
     maxProgress = aboutEnd - 1;
-    track.style.height = `${aboutEnd * viewport}px`;
+    spacer.style.height=nativeScroll?'0px':`${(aboutEnd-1)*viewport}px`;
+    track.style.setProperty('--home-track-height',`${aboutEnd*viewport}px`);
     update();
   };
   const navigate = (view, smooth = true) => {
-    const top = track.getBoundingClientRect().top + scrollY;
-    window.scrollTo({top:top + (view === 'about' ? viewport : 0), behavior:smooth && !reduce.matches ? 'smooth' : 'instant'});
+    scrollHost.scrollTo({top:(view === 'about' ? viewport : 0), behavior:smooth && !reduce.matches ? 'smooth' : 'instant'});
   };
   const onNavClick = event => {
     const link = event.target.closest('[data-preview-nav]');
@@ -95,23 +134,25 @@ window.setupHomeSceneMotion = function setupHomeSceneMotion(root) {
   };
   measure();
   current = target; paint();
-  if (location.hash === '#about') initialFrame = requestAnimationFrame(() => navigate('about', false));
+  if (location.hash === '#about' && (nativeScroll?window.scrollY:track.scrollTop) < viewport * .5) initialFrame = requestAnimationFrame(() => navigate('about', false));
   const observer = new ResizeObserver(measure);
   observer.observe(stage); observer.observe(about);
+  const cover=first.querySelector('.work-tile');if(cover) observer.observe(cover);
   nav.addEventListener('click', onNavClick);
   window.addEventListener('hashchange', onHashChange);
-  window.addEventListener('scroll', update, {passive:true});
+  scrollHost.addEventListener('scroll', update, {passive:true});
   window.addEventListener('resize', measure);
   reduce.addEventListener('change', update);
   return () => {
-    cancelAnimationFrame(frame); cancelAnimationFrame(initialFrame); observer.disconnect();
+    cancelAnimationFrame(frame); cancelAnimationFrame(initialFrame); observer.disconnect(); spacer.remove();
     nav.removeEventListener('click', onNavClick);
     window.removeEventListener('hashchange', onHashChange);
-    window.removeEventListener('scroll', update);
+    scrollHost.removeEventListener('scroll', update);
     window.removeEventListener('resize', measure);
     reduce.removeEventListener('change', update);
     body.style.removeProperty('--preview-scene-bg');
     body.style.removeProperty('--preview-dots-opacity');
     body.style.removeProperty('--preview-dots-color');
+    root.removeAttribute('data-interest-screen');
   };
 };

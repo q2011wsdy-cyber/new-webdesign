@@ -1,17 +1,128 @@
 /* Blur the viewport edges without fading the artwork into the page. */
 .case-scroll-diffusion {
+  --fade-height: clamp(54px, 12vh, 112px);
+  --bleed: var(--safe-edge);
   position: fixed;
   inset-inline: 0;
-  height: clamp(54px, 12vh, 112px);
+  /* Extend the strongest blur under Safari's chrome; keep the fade in the content area. */
+  height: calc(var(--fade-height) + var(--safe-edge) + var(--bleed));
   z-index: 8;
   pointer-events: none;
 }
-.case-scroll-diffusion--top { top: 0; --diffusion-direction: to top; }
-.case-scroll-diffusion--bottom { bottom: 0; --diffusion-direction: to bottom; }
+.case-scroll-diffusion--top {
+  --safe-edge: env(safe-area-inset-top, 0px);
+  --diffusion-direction: to top;
+  top: calc(-1 * var(--bleed));
+}
+.case-scroll-diffusion--bottom {
+  --safe-edge: env(safe-area-inset-bottom, 0px);
+  --diffusion-direction: to bottom;
+  bottom: calc(-1 * var(--bleed));
+}
+/* iOS Safari can report zero insets while painting content behind both bars. */
+@supports (-webkit-touch-callout: none) {
+  .case-scroll-diffusion {
+    --bleed: max(120px, var(--safe-edge));
+  }
+}
 .case-scroll-diffusion span {
+  --fade: linear-gradient(var(--diffusion-direction),
+    transparent calc(var(--fade-height) * var(--diffusion-start)),
+    #000 calc(var(--fade-height) * var(--diffusion-end)));
   position: absolute;
   inset: 0;
+  -webkit-backdrop-filter: blur(var(--diffusion-radius));
   backdrop-filter: blur(var(--diffusion-radius));
-  mask-image: linear-gradient(var(--diffusion-direction), transparent var(--diffusion-start), #000 var(--diffusion-end));
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
 }
 
+@media(min-width:1800px) and (min-height:900px){
+  :root:has(#root > :is(.huolala-case,.pimax-case)){
+    --case-large-unit:clamp(1px,.111111svh,2.4px);
+    --page-gutter:clamp(48px,3.35vw,128px);
+    --page-padding:calc(20 * var(--case-large-unit)) var(--page-gutter) 0;
+    --control-height:calc(42 * var(--case-large-unit));
+    --control-inner-height:calc(var(--control-height) - 8px);
+    --font-size-title:calc(44 * var(--case-large-unit));
+    --font-size-body:calc(13 * var(--case-large-unit));
+    --font-size-label:calc(10 * var(--case-large-unit));
+    --font-size-caption:calc(11 * var(--case-large-unit));
+  }
+  #root > :is(.huolala-case,.pimax-case) > div:has(> .site-case-close){
+    padding-top:calc(20 * var(--case-large-unit))!important;
+    font-size:calc(13 * var(--case-large-unit))!important;
+  }
+  #root .site-case-close{font-size:calc(20 * var(--case-large-unit))}
+  #root .site-liquid-controls[data-control-count="2"] .site-liquid-button{
+    font-size:calc(13 * var(--case-large-unit))!important;
+    padding-inline:calc(9 * var(--case-large-unit))!important;
+  }
+  #root .site-liquid-controls[data-control-count="2"] svg:not(.site-glass-filter){
+    width:calc(15 * var(--case-large-unit));height:calc(15 * var(--case-large-unit));
+  }
+  #root :is(.huolala-case,.pimax-case) .case-detail-grid{
+    width:min(100%,calc(940 * var(--case-large-unit)))!important;
+    margin-top:calc(80 * var(--case-large-unit))!important;
+  }
+  #root :is(.huolala-case,.pimax-case) #overview h1{
+    font-size:calc(44 * var(--case-large-unit))!important;
+    margin-bottom:calc(24 * var(--case-large-unit))!important;
+  }
+  #root :is(.huolala-case,.pimax-case) #overview > div:first-child{max-width:none}
+  #root #overview.case-overview .case-meta-grid,
+  #root .case-overview .case-overview-intro{
+    width:min(100%,calc(680 * var(--case-large-unit)))!important;
+    max-width:calc(680 * var(--case-large-unit))!important;
+  }
+  #root #overview.case-overview .case-meta-grid{
+    gap:calc(16 * var(--case-large-unit)) calc(28 * var(--case-large-unit))!important;
+    margin-bottom:calc(28 * var(--case-large-unit))!important;
+  }
+  #root .case-overview .case-meta-grid > div{gap:calc(8 * var(--case-large-unit))}
+  #root .case-overview .case-meta-grid > div > div{font-size:calc(14 * var(--case-large-unit))!important}
+  #root .case-overview .case-overview-intro{
+    font-size:calc(16 * var(--case-large-unit))!important;
+    margin-bottom:calc(40 * var(--case-large-unit))!important;
+  }
+  #root .case-project-link{
+    font-size:calc(14 * var(--case-large-unit))!important;
+    gap:calc(6 * var(--case-large-unit));
+    margin-bottom:calc(18 * var(--case-large-unit))!important;
+  }
+  #root .uvpinter-case #overview:has(.case-project-link) .case-overview-intro{
+    margin-bottom:calc(20 * var(--case-large-unit))!important;
+  }
+  #root .huolala-case{--case-section-gap:calc(96 * var(--case-large-unit))}
+  #root .pimax-case{--pimax-copy-space-before:calc(128 * var(--case-large-unit));--pimax-copy-space-after:calc(72 * var(--case-large-unit))}
+  #root :is(.huolala-case,.pimax-case) .case-editorial-copy{
+    width:min(100%,calc(640 * var(--case-large-unit)))!important;
+    max-width:calc(640 * var(--case-large-unit))!important;
+    margin-block:calc(88 * var(--case-large-unit)) calc(40 * var(--case-large-unit));
+  }
+  #root :is(.huolala-case,.pimax-case) .case-editorial-copy h2{font-size:calc(24 * var(--case-large-unit))!important}
+  #root :is(.huolala-case,.pimax-case) .case-editorial-copy p{font-size:calc(18 * var(--case-large-unit))!important}
+  #root .case-detail-main > section{scroll-margin-top:calc(110 * var(--case-large-unit))!important}
+  #root :is(.huolala-case,.pimax-case) .case-detail-main > section > div{gap:calc(32 * var(--case-large-unit))!important}
+  #root .case-preview-rail{width:calc(48 * var(--case-large-unit))}
+  #root .case-preview-rail a{flex-basis:calc(40 * var(--case-large-unit));width:calc(48 * var(--case-large-unit))}
+  #root .case-preview-tick{width:calc(40 * var(--case-large-unit));height:calc(2 * var(--case-large-unit))}
+  #root .case-preview-card{left:calc(64 * var(--case-large-unit));width:calc(260 * var(--case-large-unit));font-size:calc(13 * var(--case-large-unit))}
+  #root .case-preview-card p{font-size:calc(12 * var(--case-large-unit))}
+  #root .huolala-case .case-story-carousel{--story-card-width:min(calc(864 * var(--case-large-unit)),calc(100vw - 64px))}
+  #root .huolala-case .case-story-controls{width:min(100%,calc(940 * var(--case-large-unit)))}
+  #root .case-next-project{font-size:calc(16 * var(--case-large-unit))}
+  #root .pimax-case-end{margin-top:calc(80 * var(--case-large-unit));padding-block:calc(80 * var(--case-large-unit)) calc(24 * var(--case-large-unit))}
+  #root .case-next-label{font-size:calc(14 * var(--case-large-unit))}
+  #root .pimax-footer-dots{width:calc(56 * var(--case-large-unit))}
+  #root .pimax-footer-copyright{font-size:calc(12 * var(--case-large-unit))}
+  #root .case-design-pair figcaption h3{font-size:calc(20 * var(--case-large-unit))!important}
+  #root .case-design-pair figcaption p{font-size:calc(14 * var(--case-large-unit))!important}
+  .case-scroll-diffusion{--fade-height:clamp(112px,12svh,240px)}
+}
+
+
+@media (hover:none),(pointer:coarse){.discovery-site-cursor,.case-page-cursor,.case-glass-cursor{display:none!important}}
+.huolala-case .case-media-frame:has(video[src*="freight-ai/ai-calling"]){border:0!important;box-shadow:none!important}
+
+body:has(.home-discovery-page) > .case-scroll-diffusion{z-index:8}

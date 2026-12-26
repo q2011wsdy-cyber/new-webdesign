@@ -30,10 +30,10 @@ const SELECTED_WORKS_DOTS = [
 ];
 
 const PREVIEW_WORK_HISTORY = [
-  { company: 'Atomform', roleZh: '资深产品设计师', roleEn: 'Senior Product Designer', dates: '2026.06-2026.09' },
+  { company: 'MOVA', roleZh: '资深产品设计师', roleEn: 'Senior Product Designer', dates: '2026.06-2026.09' },
   { company: 'Huolala', roleZh: '资深产品设计师', roleEn: 'Senior Product Designer', dates: '2021.09-2026.06' },
   { company: 'OPPO', roleZh: 'UI 设计师', roleEn: 'UI Designer', dates: '2019.03-2021.09' },
-  { company: 'Meitu', roleZh: '视觉设计师', roleEn: 'Visual Designer', dates: '2017.11-2017.01' },
+  { company: 'Meitu', roleZh: '视觉设计师', roleEn: 'Visual Designer', dates: '2017.11-2019.01' },
 ];
 
 const HERO_SLIDES = [
@@ -350,38 +350,15 @@ function PlayMedia({ item }) {
   </div>;
 }
 
-function PreviewInterestStage({ active, theme }) {
+function PreviewInterestStage({ onSceneChange }) {
   const canvas = React.useRef(null);
-  const field = React.useRef(null);
   React.useEffect(() => {
-    const renderer = window.createAsciiInterestField(canvas.current);
-    field.current = renderer;
-    return () => { renderer.destroy(); field.current = null; };
-  }, []);
-  React.useEffect(() => { field.current?.setActive(active); }, [active, theme]);
-  return <div className="preview-interest-stage" id="preview-interest-artwork" data-interest="cat" data-interest-mode={active ? 'manual' : 'auto'} aria-hidden="true">
+    const renderer = window.createAsciiInterestField(canvas.current, onSceneChange);
+    return () => { renderer.destroy(); };
+  }, [onSceneChange]);
+  return <div className="preview-interest-stage" id="preview-interest-artwork" data-interest-mode="auto" aria-hidden="true">
     <canvas ref={canvas} className="preview-interest-backdrop" />
   </div>;
-}
-
-function PreviewInterestTrigger({ id, label, active, onPreview, onClear, onToggle }) {
-  const touchFocus = React.useRef(false);
-  return <button type="button" className={`preview-interest-trigger preview-interest-trigger--${id}`}
-    data-interest-trigger={id} aria-pressed={active} aria-controls="preview-interest-artwork"
-    onPointerDown={event => { touchFocus.current = event.pointerType === 'touch'; }}
-    onKeyDown={() => { touchFocus.current = false; }}
-    onPointerEnter={event => { if (event.pointerType !== 'touch') onPreview(id); }}
-    onPointerLeave={event => { if (event.pointerType !== 'touch') onClear(id); }}
-    onFocus={event => { if (event.currentTarget.matches(':focus-visible')) onPreview(id); }}
-    onBlur={event => { if (!touchFocus.current || event.relatedTarget) onClear(id); }}
-    onClick={event => onToggle(id, event.nativeEvent.pointerType === 'touch' || matchMedia('(hover: none)').matches)}>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {id === 'cat' ? <><path d="m5 10-1-7 5 3a10 10 0 0 1 6 0l5-3-1 7v5a7 7 0 0 1-14 0Z"/><path d="M8 12h.01M16 12h.01m-5 3 1 1 1-1M3 14l4 1m10 0 4-1"/></>
-      : id === 'eye' ? <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></>
-      : <><path d="m14 4 6 6-9 9-8 2 2-8Z"/><path d="m12 6 6 6M4 16l4 4M18 3l3 3"/></>}
-    </svg>
-    <span>{label}</span>
-  </button>;
 }
 
 function AsciiTerminal() {
@@ -396,10 +373,7 @@ function AsciiTerminal() {
   const [lang, setLang] = React.useState(() => {
     try { return localStorage.getItem('ascii-lang') === 'en' ? 'en' : 'zh'; } catch { return 'zh'; }
   });
-  const [interestPreview, setInterestPreview] = React.useState(null);
-  const showInterest = id => setInterestPreview(id);
-  const clearInterest = id => setInterestPreview(current => current === id ? null : current);
-  const toggleInterest = (id, toggle) => setInterestPreview(current => toggle && current === id ? null : id);
+  const [interestScene, setInterestScene] = React.useState('cat');
   const [leavingCase, setLeavingCase] = React.useState(null);
   const [returnedFromCase, setReturnedFromCase] = React.useState(() => {
     try {
@@ -428,7 +402,7 @@ function AsciiTerminal() {
 
   React.useEffect(() => {
     let active = true;
-    const loadContent = () => fetch(window.__STATIC_CONTENT__ ? '/data/site-content.json' : '/api/content', { cache: window.__STATIC_CONTENT__ ? 'default' : 'no-store' })
+    const loadContent = () => fetch(window.__STATIC_CONTENT__ ? '/data/site-content.json?v=works-2' : '/api/content', { cache: window.__STATIC_CONTENT__ ? 'default' : 'no-store' })
       .then(response => response.ok ? response.json() : Promise.reject(new Error('Content unavailable')))
       .then(content => { if (active) setCmsContent(content); })
       .catch(() => {});
@@ -499,29 +473,6 @@ function AsciiTerminal() {
   const rootRef = React.useRef(null);
   React.useEffect(() => window.setupHomeSceneMotion?.(rootRef.current), [theme]);
 
-  React.useEffect(() => {
-    if (!interestPreview) return;
-    const closeOnEscape = event => { if (event.key === 'Escape') setInterestPreview(null); };
-    const closeOutside = event => { if (!event.target.closest?.('.preview-interest-trigger, .preview-interest-stage')) setInterestPreview(null); };
-    const closeOffscreen = () => {
-      const trigger = rootRef.current?.querySelector(`[data-interest-trigger="${interestPreview}"]`);
-      const rect = trigger?.getBoundingClientRect();
-      const stage = rootRef.current?.querySelector('.preview-interest-stage')?.getBoundingClientRect();
-      const visible = box => box && box.bottom > 64 && box.top < innerHeight;
-      if (!visible(rect) && !visible(stage)) setInterestPreview(null);
-    };
-    const closeOnWork = event => { if (event.detail === 'work') setInterestPreview(null); };
-    rootRef.current?.addEventListener('preview-view-change', closeOnWork);
-    window.addEventListener('keydown', closeOnEscape);
-    window.addEventListener('pointerdown', closeOutside);
-    window.addEventListener('scroll', closeOffscreen, { passive: true });
-    return () => {
-      rootRef.current?.removeEventListener('preview-view-change', closeOnWork);
-      window.removeEventListener('keydown', closeOnEscape);
-      window.removeEventListener('pointerdown', closeOutside);
-      window.removeEventListener('scroll', closeOffscreen);
-    };
-  }, [interestPreview]);
 
   React.useEffect(() => {
     let point = null, frame = 0, settleUntil = 0;
@@ -529,6 +480,7 @@ function AsciiTerminal() {
       const target = document.elementFromPoint(x, y);
       if (!target) return 'default';
       if (target.closest('.discovery-preview')) return 'case';
+      if (target.closest('.preview-interest-trigger, .preview-about-background li')) return 'interest';
       if (target.closest('input, textarea, [contenteditable="true"]')) return 'text';
       if (target.closest('a, button, select, [role="button"]')) return 'link';
       let node;
@@ -542,18 +494,50 @@ function AsciiTerminal() {
     const paint = now => {
       frame = 0;
       if (!point) return;
-      const { x, y } = point, mode = modeAt(x, y);
-      setCur(c => c.x === x && c.y === y && c.mode === mode && c.visible ? c : { x, y, mode, visible: true });
+      const { x, y } = point;
+      let mode = modeAt(x,y), snap = null;
+      {
+        const rows = [...document.querySelectorAll('.preview-about-background li')];
+        const list = document.querySelector('.preview-about-background ul')?.getBoundingClientRect();
+        const insideList = list && x>=list.left && x<=list.right && y>=list.top && y<=list.bottom;
+        let distance=Infinity;
+        for (const row of rows) {
+          const r=row.getBoundingClientRect(), cy=r.top+r.height/2;
+          const d=Math.abs(y-cy);
+          if(insideList && d<distance){
+            distance=d;
+            snap={x:r.left+r.width/2,
+              y:cy,width:r.width+20,height:r.height+12};
+          }
+        }
+      }
+      if(snap) mode='row-hover';
+      else if(mode==='interest') mode='default';
+      const cursor=document.querySelector('.discovery-site-cursor');
+      if(cursor){
+        const next=window.getSiteCursorStyle({x,y,mode,visible:true},C,dark);
+        if(snap) Object.assign(next,{left:snap.x,top:snap.y,width:snap.width,height:snap.height,borderRadius:12,background:'rgba(128,128,128,.16)',opacity:1});
+        next.opacity=mode==='case'?0:1;
+        cursor.dataset.cursorMode=mode;
+        for(const [key,value] of Object.entries(next)){
+          if(value==null) continue;
+          const unit=typeof value==='number' && !['opacity','zIndex','fontWeight','scale'].includes(key)?'px':'';
+          const v=String(value)+unit;
+          if(cursor.style[key]!==v) cursor.style[key]=v;
+        }
+      }
       if (now < settleUntil) frame = requestAnimationFrame(paint);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
     const onLeave = () => {
       point = null; settleUntil = 0; cancelAnimationFrame(frame); frame = 0;
-      setCur(c => c.visible ? { ...c, visible: false } : c);
+      const cursor=document.querySelector('.discovery-site-cursor');if(cursor) cursor.style.opacity='0';
     };
     const onMove = event => {
       if (event.pointerType !== 'mouse') { onLeave(); return; }
-      point = { x: event.clientX, y: event.clientY }; schedule();
+      const now=performance.now();
+      const speed=point ? Math.hypot(event.clientX-point.x,event.clientY-point.y)/Math.max(8,now-(point.time||now)) : 0;
+      point = { x: event.clientX, y: event.clientY, time:now,fast:speed>1.8 }; schedule();
     };
     const onScroll = () => { if (point) { settleUntil = performance.now() + 600; schedule(); } };
     const onPointerDown = event => { if (event.pointerType !== 'mouse') onLeave(); };
@@ -635,11 +619,6 @@ function AsciiTerminal() {
       color: C.fg, textDecoration: 'none',
       paddingBottom: 1,
     },
-    footer: {
-      position: 'relative', margin: 0, padding: '36px var(--page-gutter)', flex: 'none',
-      color: C.faint, fontSize: 11,
-      display: 'flex', justifyContent: 'center', textAlign: 'center',
-    },
     prompt: { color: C.green, marginRight: 6 },
     // Chat 对话框（由底部按钮弹出）
     chatDock: {
@@ -680,7 +659,7 @@ function AsciiTerminal() {
       labTitle: 'lab',
       labBody: 'a place for half-baked ideas, generative toys, and tiny tools.',
       works: [
-        { n: '01', t: 'Huolala', y: '2025', k: 'product', pat: PATTERNS[0], img: 'assets/works/01-harbor.jpg', href: 'work-huolala.html' },
+        { n: '01', t: 'Huolala', y: '2026', k: 'product', pat: PATTERNS[0], img: 'assets/works/01-harbor.jpg', href: 'work-huolala.html' },
         { n: '02', t: 'Pimax', y: '2025', k: 'product', pat: PATTERNS[1], img: 'assets/works/02-spatial.jpg', href: 'work-pimax.html' },
         { n: '03', t: 'AI OS Concept', y: '2024', k: 'concept', pat: PATTERNS[2], img: 'assets/works/03-zixiang.jpg' },
         { n: '04', t: 'OPPO', y: '2024', k: 'product', pat: PATTERNS[3], img: 'assets/works/04-quiet.jpg' },
@@ -701,7 +680,7 @@ function AsciiTerminal() {
       labTitle: 'lab',
       labBody: '一个放半成品想法、生成式玩具和微型工具的地方。',
       works: [
-        { n: '01', t: '货拉拉', y: '2025', k: 'product', pat: PATTERNS[0], img: 'assets/works/01-harbor.jpg', href: 'work-huolala.html' },
+        { n: '01', t: '货拉拉', y: '2026', k: 'product', pat: PATTERNS[0], img: 'assets/works/01-harbor.jpg', href: 'work-huolala.html' },
         { n: '02', t: 'Pimax', y: '2025', k: 'product', pat: PATTERNS[1], img: 'assets/works/02-spatial.jpg', href: 'work-pimax.html' },
         { n: '03', t: 'ai os 概念探索', y: '2024', k: 'concept', pat: PATTERNS[2], img: 'assets/works/03-zixiang.jpg' },
         { n: '04', t: 'oppo', y: '2024', k: 'product', pat: PATTERNS[3], img: 'assets/works/04-quiet.jpg' },
@@ -711,7 +690,12 @@ function AsciiTerminal() {
   const text = copy[lang] || copy.en;
   const managedWorks = cmsContent && Array.isArray(cmsContent.works)
     ? cmsContent.works
-    : [{ id: '02' }, { id: '01' }, ...[{"id": "uv-print", "title": "UV Printing Creation Tool", "titleZh": "UV 打印创作工具", "href": "work-uv-print.html"}, {"id": "uvpinter", "title": "uvpinter", "titleZh": "uvpinter", "href": "work-uvpinter.html"}]];
+    : [
+        { id: '01' },
+        { id: '02' },
+        { id: 'uvpinter', title: 'Atomform', href: 'work-uvpinter.html' },
+        { id: 'uv-print', title: 'MOVA 3D Printing', titleZh: 'MOVA 3D 打印', href: 'work-uv-print.html' },
+      ];
   const selectedWorks = managedWorks.map((managed, index) => {
     const id = managed.id;
     const work = text.works.find(item => item.n === id) || {};
@@ -765,7 +749,7 @@ function AsciiTerminal() {
   };
 
   return (
-    <div ref={rootRef} className="home-discovery-page" data-preview-lang={lang} data-interest={interestPreview || undefined} style={s.wrap}>
+    <div ref={rootRef} className="home-discovery-page" data-preview-lang={lang} style={s.wrap}>
       <style>{`
         @keyframes cursor-blink { 0%,50%{opacity:1} 50.01%,100%{opacity:0} }
         @keyframes cur-pulse { 0%,50%{opacity:1} 50.01%,100%{opacity:0.25} }
@@ -1037,46 +1021,45 @@ function AsciiTerminal() {
             <section className="preview-about-bio" aria-labelledby="preview-bio-heading">
               <h3 id="preview-bio-heading">{lang === 'zh' ? '个人介绍' : 'Introduction'}</h3>
               <div className="preview-about-bio-copy">
-              <p>{lang === 'zh' ? '我是一名拥有 10 年工作经验的资深 UI 设计师，曾在货拉拉、OPPO、美图与 Atomform 工作。' : 'I’m a senior UI designer with 10 years of experience, having worked at Huolala, OPPO, Meitu and Atomform.'}</p>
+              <p>{lang === 'zh' ? '我是一名拥有 10 年工作经验的资深 UI 设计师，曾在货拉拉、OPPO、美图与 MOVA 工作。' : 'I’m a senior UI designer with 10 years of experience, having worked at Huolala, OPPO, Meitu and MOVA.'}</p>
               <p>{lang === 'zh' ? '擅长 UI 视觉设计与动效设计，关注界面的视觉表达，以及操作中细腻、连贯的体验。' : 'I specialise in UI visual and motion design, with a focus on visual expression and thoughtful, fluid interactions.'}</p>
               <p>{lang === 'zh' ? '具备与 AI 协作、将完整设计案例落地的实践经验，让交互构想与体验设计成为可操作的产品。' : 'I have hands-on experience delivering complete projects with AI, turning interaction ideas and experience design into working products.'}</p>
               </div>
             </section>
             <section className="preview-about-background" aria-labelledby="preview-background-heading">
               <h3 id="preview-background-heading">{lang === 'zh' ? '工作经历' : 'Background'}</h3>
-              <ul>{PREVIEW_WORK_HISTORY.map(job => <li key={job.company}>
+              <ul>{PREVIEW_WORK_HISTORY.map(job => <li key={job.company}
+                onPointerEnter={event => {
+                  if (event.pointerType === 'touch') return;
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const x = Math.max(0, Math.min(100, (event.clientX - rect.left) / rect.width * 100));
+                  const y = Math.max(0, Math.min(100, (event.clientY - rect.top) / rect.height * 100));
+                  event.currentTarget.style.setProperty('--interest-origin', `${x}% ${y}%`);
+                }}>
                 <span className="preview-background-company">{job.company}</span>
                 <span className="preview-background-role">{lang === 'zh' ? job.roleZh : job.roleEn}</span>
                 <span className="preview-background-dates" aria-label={job.dates ? undefined : (lang === 'zh' ? '任职时间待补充' : 'Dates to be added')}>{job.dates || '—'}</span>
               </li>)}</ul>
             </section>
-            <section className="preview-interests" aria-labelledby="preview-interests-heading">
-              <h3 id="preview-interests-heading">{lang === 'zh' ? '工作之外' : 'Outside work'}</h3>
-              <div className="preview-interests-copy">
-                <p>{lang === 'zh' ? '喜欢的东西，都跟好奇心有关。' : 'The things I love are all connected by curiosity.'}</p>
-                <p>{lang === 'zh' ? '我养了两只好奇心很强的' : 'I live with two very curious '}
-                  <PreviewInterestTrigger id="cat" label={lang === 'zh' ? '猫' : 'cats'} active={interestPreview === 'cat'} onPreview={showInterest} onClear={clearInterest} onToggle={toggleInterest}/>
-                  {lang === 'zh' ? '。' : '.'}
-                </p>
-                <p>{lang === 'zh' ? '我喜欢' : 'I enjoy '}
-                  <PreviewInterestTrigger id="eye" label={lang === 'zh' ? '旅行' : 'travelling'} active={interestPreview === 'eye'} onPreview={showInterest} onClear={clearInterest} onToggle={toggleInterest}/>
-                  {lang === 'zh' ? '，了解不同文化。' : ' and learning about different cultures.'}
-                </p>
-                <p>{lang === 'zh' ? '还喜欢跟' : 'I also love '}
-                  <PreviewInterestTrigger id="coffee" label={lang === 'zh' ? '创作' : 'creative activities'} active={interestPreview === 'coffee'} onPreview={showInterest} onClear={clearInterest} onToggle={toggleInterest}/>
-                  {lang === 'zh' ? '相关的活动，例如写作，辩论，设计。' : ' such as writing, debating and design.'}
-                </p>
-              </div>
-            </section>
           </div>
-          <PreviewInterestStage active={interestPreview} theme={theme}/>
+          <section className="preview-interests preview-interest-screen" aria-labelledby="preview-interests-heading">
+            <header className="preview-interest-screen-copy">
+              <h3 id="preview-interests-heading">{lang === 'zh' ? '工作之外，喜欢的东西，都跟好奇心有关。' : 'Outside work, the things I love are all connected by curiosity.'}</h3>
+              <div className="preview-interest-headline">
+                <p key={interestScene} data-interest-caption={interestScene}>{({
+                  cat: lang === 'zh' ? '我养了两只好奇心很强的猫' : 'I live with two very curious cats.',
+                  eye: lang === 'zh' ? '我喜欢旅行，了解不同文化' : 'I enjoy travelling and learning about different cultures.',
+                  coffee: lang === 'zh' ? '我喜欢创作，例如写作、辩论和设计' : 'I love creative activities such as writing, debating and design.',
+                })[interestScene]}</p>
+              </div>
+            </header>
+            <PreviewInterestStage onSceneChange={setInterestScene}/>
+          </section>
         </section>
       </div>
       </div>
       </div>
       <div className={`case-transition-veil${leavingCase ? ' is-visible' : ''}`} aria-hidden="true" />
-
-      <window.SiteCopyright style={s.footer} />
 
       {/* 底部正中：简化图标，点击打开对话 */}
       {showChatEntry && <button
@@ -1166,7 +1149,7 @@ function AsciiTerminal() {
       )}
 
       {/* Custom block cursor */}
-      <div className="discovery-site-cursor" style={{ ...cursorBlock, opacity: cur.mode === 'case' ? 0 : cursorBlock.opacity }} />
+      <div className="discovery-site-cursor" data-cursor-mode={cur.mode} style={{ ...cursorBlock, ...(cur.snap ? {left:cur.snap.x,top:cur.snap.y,width:cur.snap.width,height:cur.snap.height,borderRadius:12,background:'transparent',border:'none',color:'var(--scene-ink,var(--color-fg))',opacity:1} : {}), opacity: cur.mode === 'case' ? 0 : cur.snap ? 1 : cursorBlock.opacity }} />
 
     </div>
   );

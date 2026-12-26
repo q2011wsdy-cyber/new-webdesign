@@ -64,10 +64,30 @@ function CaseDotGallery() {
       for(const shape of data.shapes){const [kind,g]=shape;const path=new Path2D();if(kind==='circle')path.arc(g[0],g[1],g[2],0,Math.PI*2);else if(kind==='rect')path.roundRect(g[0],g[1],g[2],g[3],g[4]);else path.addPath(new Path2D(g));shape.path=path;}
       data.blissPath=new Path2D();for(const g of data.bliss)data.blissPath.roundRect(g[0],g[1],g[2],g[3],g[4]);
       resize();resume();
-    }).catch(error=>{if(disposed||error.name==='AbortError')return;const image=new Image();image.onload=()=>{if(disposed)return;resize();ctx.drawImage(image,0,0,node.width,node.height);};image.src='assets/works/pimax/img-7.png';});
+    }).catch(error=>{if(disposed||error.name==='AbortError')return;const image=new Image();image.onload=()=>{if(disposed)return;resize();ctx.drawImage(image,0,0,node.width,node.height);};image.src='assets/works/pimax/img-7-lossless.webp';});
     return()=>{disposed=true;controller.abort();cancelAnimationFrame(frame);observer.disconnect();resizeObserver.disconnect();document.removeEventListener('visibilitychange',resume);};
   },[]);
   return <canvas ref={canvas} data-lens-source="true" role="img" aria-label="Animated dot artwork gallery" style={{display:'block',width:'100%',height:'auto',aspectRatio:'934 / 465',borderRadius:20}} />;
+}
+
+function CaseViewportVideo({ src, preload, ...props }) {
+  const ref = React.useRef(null);
+  const [near, setNear] = React.useState(false);
+  React.useEffect(() => {
+    const node = ref.current;
+    if (!node || near) return;
+    if (typeof IntersectionObserver !== 'function') { setNear(true); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setNear(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '900px 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [near, src]);
+  return <video {...props} ref={ref} src={near ? src : undefined}
+    preload={near ? (preload || 'metadata') : 'none'} />;
 }
 
 function CaseInteractiveDemo({ media, lang }) {
@@ -94,7 +114,7 @@ function CaseInteractiveDemo({ media, lang }) {
   }, [open]);
   return <>
     <div className="case-demo-preview">
-      <video className="case-media-content" src={media.previewSrc} poster={media.poster}
+      <CaseViewportVideo className="case-media-content" src={media.previewSrc} poster={media.poster}
         aria-label={media.alt} autoPlay muted loop playsInline preload="metadata"
         style={{display:'block',width:'100%',aspectRatio:media.aspectRatio || '940 / 598',objectFit:'contain'}} />
       <button ref={trigger} type="button" className="case-demo-launch" aria-label={english ? 'Try the interactive demo' : '打开可操作演示'} title={english ? 'Try it' : '亲手体验'} onClick={() => setOpen(true)}>
@@ -343,6 +363,140 @@ function CaseBroadcastVideo({ media, lang }) {
   </>;
 }
 
+// The map is only applied to the labels inside the moving lens. Ordinary SVG
+// filters also work in browsers without SVG support in backdrop-filter.
+function WeatherRefraction({ id }) {
+  const map = React.useRef(null);
+  React.useLayoutEffect(() => {
+    const canvas = document.createElement('canvas');
+    const w = canvas.width = 160, h = canvas.height = 80;
+    const ctx = canvas.getContext('2d');
+    const image = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        // Normal of the nearest point on the capsule, strongest near the rim.
+        const dx = (x - Math.max(40, Math.min(120, x))) / 40;
+        const dy = (y - 40) / 40;
+        const strength = 115 * Math.min(1, dx * dx + dy * dy);
+        const i = 4 * (y * w + x);
+        image.data[i] = 128 - dx * strength;
+        image.data[i + 1] = 128 - dy * strength;
+        image.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    map.current.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', canvas.toDataURL());
+  }, []);
+  return <svg width="0" height="0" aria-hidden="true" style={{position:'absolute'}}>
+    <filter id={id} x="0%" y="0%" width="100%" height="100%" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+      <feImage ref={map} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="rim" />
+      <feDisplacementMap in="SourceGraphic" in2="rim" scale=".10" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>;
+}
+
+function WeatherGlassTabs({ options, labels, selected, choose, english, tabs }) {
+  const filterId = 'weather-glass-' + React.useId().replace(/:/g, '');
+  const current = options.findIndex(option => option.id === selected);
+  const gesture = React.useRef(null);
+  const settle = React.useRef(null);
+  const position = index => tabs.current.style.setProperty('--weather-position', index);
+  const open = index => {
+    clearTimeout(settle.current);
+    tabs.current.dataset.moving = '';
+    position(index);
+  };
+  const slide = index => {
+    const list = tabs.current;
+    delete list.dataset.tracking;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      delete list.dataset.moving;
+      position(index);
+      return;
+    }
+    open(index);
+    settle.current = setTimeout(() => { delete list.dataset.moving; }, 310);
+  };
+  React.useLayoutEffect(() => {
+    if (!tabs.current.style.getPropertyValue('--weather-position')) position(current);
+    else slide(current);
+  }, [current]);
+  React.useEffect(() => () => {
+    clearTimeout(gesture.current?.timer);
+    clearTimeout(settle.current);
+  }, []);
+
+  const select = index => {
+    choose(options[index].id);
+    tabs.current.querySelectorAll('[role="tab"]')[index].focus({preventScroll:true});
+  };
+  const press = event => {
+    const button = event.target.closest('[role="tab"]');
+    if (!button || !event.isPrimary || event.button !== 0 || gesture.current) return;
+    const list = tabs.current;
+    const index = Number(button.dataset.index);
+    const g = gesture.current = {id:event.pointerId, x:event.clientX, index, width:button.getBoundingClientRect().width};
+    list.setPointerCapture(g.id);
+    list.dataset.pressed = '';
+    // A quick tap travels from the selection. Holding opens at the pressed tab.
+    const lift = () => {
+      list.dataset.tracking = '';
+      open(index);
+    };
+    if (index === current) lift();
+    else g.timer = setTimeout(lift, 150);
+  };
+  const drag = event => {
+    const g = gesture.current;
+    if (!g || event.pointerId !== g.id) return;
+    const dx = event.clientX - g.x;
+    if (!g.dragging && Math.abs(dx) < 4) return;
+    clearTimeout(g.timer);
+    g.dragging = true;
+    tabs.current.dataset.tracking = '';
+    g.position = Math.max(0, Math.min(options.length - 1, g.index + dx / g.width));
+    open(g.position);
+  };
+  const finish = event => {
+    const g = gesture.current;
+    if (!g || event.pointerId !== g.id) return;
+    clearTimeout(g.timer);
+    gesture.current = null;
+    delete tabs.current.dataset.pressed;
+    const commit = event.type === 'pointerup';
+    const index = commit ? Math.round(g.position ?? g.index) : current;
+    if (index === current) slide(current);
+    if (commit) select(index);
+  };
+  const key = (event, index) => {
+    const n = options.length;
+    const next = {ArrowDown:(index+1)%n, ArrowRight:(index+1)%n, ArrowUp:(index+n-1)%n,
+      ArrowLeft:(index+n-1)%n, Home:0, End:n-1}[event.key];
+    if (next === undefined || gesture.current) return;
+    event.preventDefault();
+    select(next);
+  };
+  const text = option => labels[option.id] || option.label;
+  return <div className="case-weather-tabs" role="tablist" aria-label={english ? 'Weather conditions' : '天气场景'}
+    aria-orientation="horizontal" ref={tabs} onPointerDown={press} onPointerMove={drag}
+    onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}>
+    <WeatherRefraction id={filterId} />
+    <span className="case-weather-indicator" aria-hidden="true">
+      <span className="case-weather-glass">
+        <span className="case-weather-optics" style={{filter:'url(#' + filterId + ')'}}>
+          <span className="case-weather-reflection">
+            {options.map(option => <span key={option.id}>{text(option)}</span>)}
+          </span>
+        </span>
+      </span>
+    </span>
+    {options.map((option,index) => <button key={option.id} type="button" role="tab" id={'weather-tab-' + option.id} data-index={index}
+      aria-selected={current === index} aria-controls="weather-panel" tabIndex={current === index ? 0 : -1}
+      onClick={event => { if (event.detail === 0) select(index); }} onKeyDown={event => key(event,index)}
+      className="case-weather-tab">{text(option)}</button>)}
+  </div>;
+}
+
 function CaseWeatherTabs({ media, lang }) {
   const options = media.options || [];
   const [selected, setSelected] = React.useState(media.defaultOption || 'snow');
@@ -366,35 +520,11 @@ function CaseWeatherTabs({ media, lang }) {
   }, [selected]);
   const english = lang === 'en';
   const labels = english ? { snow: 'Snow', rain: 'Rain', dust: 'Dust' } : { snow: '下雪', rain: '下雨', dust: '沙尘' };
-  const choose = id => setSelected(id);
   const tabs = React.useRef(null);
-  React.useLayoutEffect(() => {
-    const list = tabs.current;
-    const update = () => {
-      const button = list.querySelector('[aria-selected="true"]');
-      if (!button) return;
-      list.style.setProperty('--weather-tab-offset', `${button.offsetLeft}px`);
-      list.style.setProperty('--weather-tab-width', `${button.offsetWidth}px`);
-    };
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(list);
-    return () => observer.disconnect();
-  }, [active?.id, lang]);
   return <figure className="case-scroll-item case-weather" style={{margin:0}}>
     <div className={`case-weather-stage${media.copy ? ' case-weather-stage--with-copy' : ''}`}>
       {media.copy && <div className="case-weather-copy"><h2>{media.copy.title}</h2>{media.copy.body && <p>{media.copy.body}</p>}</div>}
-      <div className="case-weather-tabs" role="tablist" aria-label={english ? 'Weather conditions' : '天气场景'} aria-orientation="horizontal" ref={tabs}>
-        <span className="case-weather-indicator" aria-hidden="true" />
-        {options.map((option,index) => <button key={option.id} type="button" role="tab" id={`weather-tab-${option.id}`} aria-label={labels[option.id] || option.label} title={labels[option.id] || option.label} aria-selected={active?.id === option.id} aria-controls="weather-panel" tabIndex={active?.id === option.id ? 0 : -1} onClick={() => choose(option.id)} onKeyDown={event => {
-          let next;
-          if (['ArrowDown','ArrowRight'].includes(event.key)) next=(index+1)%options.length;
-          if (['ArrowUp','ArrowLeft'].includes(event.key)) next=(index+options.length-1)%options.length;
-          if (event.key==='Home') next=0;
-          if (event.key==='End') next=options.length-1;
-          if(next!==undefined){event.preventDefault();choose(options[next].id);document.getElementById(`weather-tab-${options[next].id}`)?.focus();}
-        }} className="case-weather-tab">{labels[option.id] || option.label}</button>)}
-      </div>
+      <WeatherGlassTabs options={options} labels={labels} selected={active?.id} choose={setSelected} english={english} tabs={tabs} />
       <div className="case-weather-phone" id="weather-panel" role="tabpanel" aria-labelledby={`weather-tab-${active?.id}`}>
         <img className="case-weather-hardware" src={media.phoneFrame} alt="" />
         <div className="case-weather-screen">
@@ -406,10 +536,14 @@ function CaseWeatherTabs({ media, lang }) {
             poster={option.media.poster}
             preload={selected === option.id ? 'auto' : 'metadata'} muted playsInline
             aria-hidden={visible !== option.id}
-            onEnded={() => {
+            onEnded={event => {
               if (selected !== option.id) return;
+              if (tabs.current.matches('[data-pressed]') || tabs.current.querySelector(':focus-visible')) {
+                event.currentTarget.play().catch(() => {});
+                return;
+              }
               const index = options.findIndex(item => item.id === option.id);
-              choose(options[(index + 1) % options.length].id);
+              setSelected(options[(index + 1) % options.length].id);
             }}
           />)}
           {active?.media?.type !== 'video' && (active?.media?.src ? <img src={active.media.src} alt={active.media.alt || active.label} /> : <div className="case-weather-empty">{english ? `${labels[active?.id]} media` : `${active?.label}素材待上传`}</div>)}
@@ -580,33 +714,6 @@ function CasePreviewRail({ lang, content }) {
   </nav>;
 }
 
-function CaseFooterReveal({ children }) {
-  const footer = React.useRef(null);
-  React.useEffect(() => {
-    const node = footer.current;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const height = window.innerHeight;
-      const remaining = Math.max(0, Math.min(1, node.getBoundingClientRect().top / height));
-      node.style.setProperty('--footer-card-offset', reduced.matches ? '0px' : `${-height * .3 * remaining ** 3}px`);
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    reduced.addEventListener('change', schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      reduced.removeEventListener('change', schedule);
-    };
-  }, []);
-  return <div ref={footer} className="pimax-case-end">{children}</div>;
-}
-
 function ViewportCaseLens(props) {
   const marker = React.useRef(null);
   const [nearViewport, setNearViewport] = React.useState(false);
@@ -629,7 +736,7 @@ function WorkHarborPage() {
     title: 'Harbor — a brand system for a',
     accent: 'coastal tea co.',
     subtitle: 'A quiet identity for a small tea company on the Fujian coast. The system draws on maritime signage, concentric wave forms, and a restrained palette — designed to feel steady on a paper bag or on a screen.',
-    cover: { src: 'assets/works/01-harbor.jpg', alt: 'Harbor primary visual', caption: 'fig.01 — primary visual, hero composition', fit: 'cover' },
+    cover: { src: 'assets/works/01-harbor-lossless.webp', alt: 'Harbor primary visual', caption: 'fig.01 — primary visual, hero composition', fit: 'cover' },
     client: 'Harbor Tea Co.', year: '2025', role: 'Design lead', team: '2 designers, 1 writer',
     nextLabel: 'next · 02', nextTitle: 'Spatial Notes →',
     sections: [
@@ -650,10 +757,10 @@ function WorkHarborPage() {
       {
         id: 'gallery', title: 'gallery', blocks: [
           { type: 'gallery', columns: 2, aspectRatio: '4/3', fit: 'cover', items: [
-            { src: 'assets/works/01-harbor.jpg', alt: 'Harbor visual study 1' },
-            { src: 'assets/works/01-harbor.jpg', alt: 'Harbor visual study 2' },
-            { src: 'assets/works/01-harbor.jpg', alt: 'Harbor visual study 3' },
-            { src: 'assets/works/01-harbor.jpg', alt: 'Harbor visual study 4' },
+            { src: 'assets/works/01-harbor-lossless.webp', alt: 'Harbor visual study 1' },
+            { src: 'assets/works/01-harbor-lossless.webp', alt: 'Harbor visual study 2' },
+            { src: 'assets/works/01-harbor-lossless.webp', alt: 'Harbor visual study 3' },
+            { src: 'assets/works/01-harbor-lossless.webp', alt: 'Harbor visual study 4' },
           ] },
         ],
       },
@@ -678,13 +785,16 @@ function WorkHarborPage() {
   });
   const [savedCase, setSavedCase] = React.useState(null);
   const [orderedWorks, setOrderedWorks] = React.useState([
-    { id: '02', href: 'work-pimax.html' }, { id: '01', href: 'work-huolala.html' },
+    { id: '01', title: 'Huolala', href: 'work-huolala.html' },
+    { id: '02', title: 'Pimax', href: 'work-pimax.html' },
+    { id: 'uvpinter', href: 'work-uvpinter.html' },
+    { id: 'uv-print', href: 'work-uv-print.html' },
   ]);
   React.useEffect(() => {
     const caseClass = window.__workCaseData?.zh?.className;
     if (!['huolala-case', 'pimax-case'].includes(caseClass)) return undefined;
     let active = true;
-    const load = () => fetch(window.__STATIC_CONTENT__ ? '/data/site-content.json' : '/api/content', { cache: window.__STATIC_CONTENT__ ? (window.prepareHuolalaMedia ? 'no-cache' : 'default') : 'no-store' })
+    const load = () => fetch(window.__STATIC_CONTENT__ ? '/data/site-content.json?v=case-copy-7' : '/api/content', { cache: window.__STATIC_CONTENT__ ? (window.prepareHuolalaMedia ? 'no-cache' : 'default') : 'no-store' })
       .then(response => response.ok ? response.json() : Promise.reject())
       .then(data => {
         if (!active) return;
@@ -715,15 +825,12 @@ function WorkHarborPage() {
     : { overview: 'overview', client: 'Client', year: 'Year', role: 'Role', team: 'Team', context: 'context', process: 'process', gallery: 'gallery', outcome: 'outcome', credits: 'credits', back: '← back', allWork: 'all work' };
   const currentCaseId = rawWork.id || (rawWork.className === 'pimax-case' ? '02' : '01');
   const currentCaseIndex = orderedWorks.findIndex(item => item.id === currentCaseId);
-  const previousCase = currentCaseIndex > 0 ? orderedWorks[currentCaseIndex - 1] : null;
-  const nextCase = currentCaseIndex >= 0 ? orderedWorks[currentCaseIndex + 1] : null;
-  const footerCard = nextCase || previousCase;
   const isPortfolioCase = ['pimax-case', 'huolala-case'].includes(rawWork.className);
-  const footerIsPimax = footerCard?.id === '02';
-  const footerTitle = footerCard?.title || (footerIsPimax ? 'Pimax' : lang === 'zh' ? '货拉拉' : 'Huolala');
-  const footerDescription = footerCard?.description || (footerIsPimax
-    ? (lang === 'zh' ? '智能灯串的数字体验设计' : 'A smart light string experience.')
-    : (lang === 'zh' ? '让货运出行更简单的产品设计' : 'A simpler way to move goods.'));
+  const nextCase = orderedWorks[currentCaseIndex + 1] || orderedWorks[0];
+  // The two printing projects still use legacy titles in the content feed.
+  const nextTitle = nextCase?.id === 'uv-print' ? (lang === 'zh' ? '3D 打印屏幕 UI 设计' : '3D Printer UI')
+    : nextCase?.id === 'uvpinter' ? 'Atomform'
+    : (lang === 'zh' && nextCase?.titleZh) || nextCase?.title;
   const legacySections = [
     rawWork.context && { id: 'context', title: ui.context, blocks: [{ type: 'text', body: rawWork.context }] },
     (rawWork.processIntro || rawWork.steps) && { id: 'process', title: ui.process, blocks: [{ type: 'steps', intro: rawWork.processIntro, command: rawWork.showHistory === false ? '' : '$ history | tail', items: rawWork.steps || [], specs: rawWork.showSpecs === false ? [] : (rawWork.specs || []) }] },
@@ -759,6 +866,7 @@ function WorkHarborPage() {
   const dark = theme === 'dark';
   const C = window.getAsciiThemePalette(dark);
   const rootRef = React.useRef(null);
+  React.useEffect(() => window.observeHuolalaPricing?.(rootRef.current), [rawWork]);
   const [activeSection, setActiveSection] = React.useState('overview');
   const navItems = [
     { id: 'overview', label: ui.overview },
@@ -794,7 +902,7 @@ function WorkHarborPage() {
     const el = rootRef.current;
     if (!el) return;
     const onMove = (e) => {
-      setCur((c) => ({ ...c, x: e.clientX, y: e.clientY, visible: true, mode: e.target.closest('.case-comparison-stage') ? 'native' : e.target.closest('.case-story-track') ? 'drag' : e.target.closest('.case-media-frame, .case-banner-cover, .case-weather-screen') ? 'case' : (['case','drag','native'].includes(c.mode) ? 'default' : c.mode) }));
+      setCur((c) => ({ ...c, x: e.clientX, y: e.clientY, visible: true, mode: e.target.closest('.case-comparison-stage, .case-weather-tabs') ? 'native' : e.target.closest('.case-story-track') ? 'drag' : e.target.closest('.case-media-frame, .case-banner-cover, .case-weather-screen') ? 'case' : (['case','drag','native'].includes(c.mode) ? 'default' : c.mode) }));
     };
     const onLeave = () => setCur((c) => ({ ...c, visible: false }));
     el.addEventListener('mousemove', onMove);
@@ -974,7 +1082,6 @@ function WorkHarborPage() {
     main: { minWidth: 0 },
   };
 
-  const CaseLens = work.className === 'pimax-case' ? ViewportCaseLens : window.WorkGlassLens;
 
   const renderMedia = (rawMedia, key) => {
     const media = typeof rawMedia === 'string' ? { type: 'image', src: rawMedia } : (rawMedia || {});
@@ -1010,7 +1117,7 @@ function WorkHarborPage() {
       content = <CaseBroadcastVideo media={media} lang={lang} />;
     } else if (type === 'video') {
       content = (
-        <video
+        <CaseViewportVideo
           className="case-media-content"
           src={media.src}
           poster={media.poster}
@@ -1058,10 +1165,10 @@ function WorkHarborPage() {
           ? { overflow: 'hidden', background: 'transparent', border: 'none', borderRadius: radius, '--case-media-radius': `${radius}px` }
           : { ...s.mediaFrame, borderRadius: radius, '--case-media-radius': `${radius}px` }}>
           {content}
-          {type === 'inline-artwork' && <CaseLens fit="contain" sourceSelector="[data-inline-lens-source]" />}
-          {type === 'dot-gallery' && <CaseLens fit="contain" sourceType="canvas" />}
-          {type === 'embedded-component' && window.createEmbeddedLensSource && <CaseLens key={media.src} fit="contain" sourceType="iframe" />}
-          {(type === 'image' || type === 'video' || type === 'iframe') && <CaseLens key={media.src} fit={media.fit || 'contain'} sourceType={type === 'iframe' ? 'video' : type} compositeBackground={work.className === 'huolala-case' && type === 'image'} />}
+          {type === 'inline-artwork' && <ViewportCaseLens fit="contain" sourceSelector="[data-inline-lens-source]" />}
+          {type === 'dot-gallery' && <ViewportCaseLens fit="contain" sourceType="canvas" />}
+          {type === 'embedded-component' && window.createEmbeddedLensSource && <ViewportCaseLens key={media.src} fit="contain" sourceType="iframe" />}
+          {(type === 'image' || type === 'video' || type === 'iframe') && <ViewportCaseLens key={media.src} fit={media.fit || 'contain'} sourceType={type === 'iframe' ? 'video' : type} compositeBackground={work.className === 'huolala-case' && type === 'image'} />}
         </div>
         {media.caption && <figcaption className="case-media-caption" {...textProbe} style={{ ...s.caption, margin: '10px 0 0' }}>{media.caption}</figcaption>}
       </figure>
@@ -1086,7 +1193,7 @@ function WorkHarborPage() {
         <div className="case-exploration-label">EXPLORATION {index + 1}</div>
         <div className="case-image-surface">
           <img src={item.src} alt={item.caption} loading={item.loading || 'lazy'} decoding="async" width="720" height="1080" />
-          <CaseLens fit="contain" sourceType="image" compositeBackground />
+          <ViewportCaseLens fit="contain" sourceType="image" compositeBackground />
         </div>
         <figcaption>{item.title && <h3>{item.title}</h3>}<p>{item.caption}</p></figcaption>
       </figure>)}
@@ -1345,32 +1452,22 @@ function WorkHarborPage() {
         </section>;
       })}
 
-      {isPortfolioCase && (
-        <CaseFooterReveal>
-          <nav className="pimax-footer-cards" aria-label={lang === 'zh' ? '案例导航' : 'Case navigation'}>
-            {[['prev', previousCase], ['next', nextCase]].map(([direction, destination]) => (
-              <a key={direction} className={'pimax-footer-arrow pimax-footer-arrow--' + direction}
-                href={destination?.href || '/'}
-                aria-label={destination ? (direction === 'prev' ? (lang === 'zh' ? '上一个案例' : 'Previous case') : (lang === 'zh' ? '下一个案例' : 'Next case')) : (lang === 'zh' ? '返回首页' : 'Back to home')}>
-                <svg className={destination ? 'pimax-footer-dots' : 'pimax-footer-home'} viewBox="0 0 56 56" aria-hidden="true">
-                  {(destination
-                    ? [[0,3],[1,3],[2,3],[3,3],[4,3],[4,1],[5,2],[6,3],[5,4],[4,5]]
-                    : ['0001000', '0010100', '0100010', '1100011', '1001001', '1001001', '1110111'].flatMap((row, y) =>
-                        Array.from(row).flatMap((dot, x) => dot === '1' ? [[x, y]] : []))
-                  ).map(([x, y]) => <circle key={x + ':' + y} cx={4 + x * 8} cy={4 + y * 8} r="2.08" style={{ '--footer-dot-shift': `${(x - 3) * 2}px` }} />)}
-                </svg>
-              </a>
-            ))}
-            {footerCard && <a className="pimax-home-card" href={footerCard.href} {...linkProbe}>
-              <window.AsciiTile n={footerCard.id} t={footerTitle} pat={{ bg: '#151515' }}
-                img="assets/home/huolala.webp" cover={footerCard.cover} />
-              <div className="work-caption">
-                <h3>{footerTitle}</h3><p>{footerDescription}</p>
-              </div>
-            </a>}
-          </nav>
+      {isPortfolioCase && nextCase && (
+        <div className="pimax-case-end">
+          <a className="case-next-project" href={nextCase.href} {...linkProbe}>
+            <span className="case-next-copy">
+              <span className="case-next-label">Next project</span>
+              <span>{nextTitle}</span>
+            </span>
+            <svg className="pimax-footer-dots" viewBox="0 0 56 56" aria-hidden="true">
+              {[[0,3],[1,3],[2,3],[3,3],[4,3],[4,1],[5,2],[6,3],[5,4],[4,5]].map(([x, y]) => (
+                <circle key={x + ':' + y} cx={4 + x * 8} cy={4 + y * 8} r="2.08"
+                  style={{ '--footer-dot-shift': (x - 3) * 2 + 'px' }} />
+              ))}
+            </svg>
+          </a>
           <window.SiteCopyright className="pimax-footer-copyright" />
-        </CaseFooterReveal>
+        </div>
       )}
 
       {!isPortfolioCase && !work.hideNextNav && <div className="case-scroll-item" style={s.nextNav}>
@@ -1395,18 +1492,6 @@ function WorkHarborPage() {
 
       </main>
       </div>
-      {['top', 'bottom'].map(edge => (
-        <div key={edge} className={'case-scroll-diffusion case-scroll-diffusion--' + edge} aria-hidden="true">
-          {Array.from({ length: 6 }, (_, index) => {
-            const progress = (index + 1) / 6;
-            return <span key={index} style={{
-              '--diffusion-radius': `${7 * (2 ** (4 * progress) - 1) / 15}px`,
-              '--diffusion-start': `${index / 6 * 100}%`,
-              '--diffusion-end': `${progress * 100}%`,
-            }} />;
-          })}
-        </div>
-      ))}
       <div className={`case-return-veil${leavingCase ? ' is-visible' : ''}`} aria-hidden="true" />
 
       <div className="case-page-cursor" style={{ ...cursorBlock, opacity: ['case','drag','native'].includes(cur.mode) ? 0 : cursorBlock.opacity }} />

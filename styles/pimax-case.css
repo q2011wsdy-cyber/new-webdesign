@@ -54,102 +54,42 @@
   height: auto;
 }
 
-.pimax-case { padding-bottom: 0 !important; }
+.pimax-case, .huolala-case { padding-bottom: 0 !important; }
 .pimax-case-end {
-  display: grid;
-  place-items: center;
-  min-height: 100svh;
-  padding-block: 64px;
+  /* Keep the links and copyright above the viewport's bottom blur. */
+  position: relative;
+  z-index: 9;
+  margin-top: 80px;
+  padding: clamp(40px, 6vw, 80px) 0 24px;
   background: #050505 radial-gradient(circle, #444 1px, transparent 1.3px) 0 0 / 84px 84px;
+  background-attachment: fixed;
   box-shadow: 0 0 0 100vmax #050505;
   clip-path: inset(0 -100vmax);
-  background-attachment: fixed;
+  font: 400 16px/1.5 var(--font-family-mono), monospace;
 }
-
-.pimax-footer-cards {
-  translate: 0 var(--footer-card-offset, 0px);
-  display: grid;
-  grid-template-columns: 1fr minmax(0, min(521px, 45vw)) 1fr;
+.case-next-project {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
   align-items: center;
-  gap: clamp(10px, 3vw, 36px);
   color: #fff;
+  text-decoration: none;
 }
-.pimax-home-card { grid-column: 2; grid-row: 1; color: inherit; text-decoration: none; }
-.pimax-home-card .work-tile { clip-path: inset(.01px round 30px); backface-visibility: hidden; }
-.pimax-home-card .work-upload-cover {
-  position: absolute;
-  inset: -1px;
-  width: calc(100% + 2px);
-  height: calc(100% + 2px);
-  max-width: none;
-  object-fit: cover;
-  border-radius: 31px;
-  transform: translateZ(0) scale(1.002);
-  backface-visibility: hidden;
+.case-next-copy { display: grid; gap: 6px; }
+.case-next-label { font-size: 14px; color: #aaa; }
+.case-next-project:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+.pimax-footer-dots {
+  flex: none;
+  width: clamp(36px, 6vw, 56px);
+  fill: currentColor;
+  overflow: visible;
 }
-.pimax-home-card .work-caption { padding-top: 18px; }
-.pimax-home-card .work-caption h3 { margin: 0; font-weight: 400; font-size: 16px; line-height: 1.5; }
-.pimax-home-card .work-caption p { margin: 5px 0 0; font-size: 14px; line-height: 1.6; }
-.pimax-footer-arrow { grid-row: 1; display: grid; color: inherit; }
-.pimax-footer-arrow--prev { grid-column: 1; }
-.pimax-footer-arrow--next { grid-column: 3; }
-.pimax-footer-arrow svg { width: clamp(30px, 7vw, 72px); fill: currentColor; overflow: visible; }
-.pimax-footer-arrow--prev .pimax-footer-dots { transform: scaleX(-1); }
-.pimax-footer-cards a:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
-@media (max-width: 720px) {
-  .pimax-footer-cards { grid-template-columns: auto minmax(0, 1fr) auto; }
-}
-.pimax-home-card .huolala-cover {
-  position: absolute;
-  width: 171.79%;
-  height: 221.65%;
-  left: -36.47%;
-  top: -39.01%;
-  object-fit: cover;
-}
-
-.pimax-case, .huolala-case { padding-bottom: 0 !important; }
-.pimax-case-end { position: relative; margin-block-start: 80px; }
-.pimax-footer-cards { width: 100%; }
-.pimax-footer-arrow {
-  place-items: center;
-  width: clamp(44px, 8vw, 96px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background-color 180ms, box-shadow 180ms;
-}
-.pimax-footer-arrow--prev { justify-self: start; }
-.pimax-footer-arrow--next { justify-self: end; }
-.pimax-footer-arrow .pimax-footer-home { width: clamp(24px, 4vw, 40px); }
 .pimax-footer-copyright {
-  position: absolute;
-  left: 0;
-  bottom: 20px;
+  margin-top: clamp(32px, 5vw, 64px);
   color: #aaa;
   font-size: 12px;
 }
-
-.pimax-case-end {
-  min-height: calc(100svh + 48px);
-  padding-bottom: 168px;
+@media (prefers-reduced-motion: no-preference) {
+  .pimax-footer-dots circle { transition: transform 240ms cubic-bezier(.2,.7,.3,1); }
+  .case-next-project:is(:hover, :focus-visible) circle { transform: translateX(var(--footer-dot-shift)); }
 }
-.pimax-footer-copyright { bottom: 122px; }
-.pimax-footer-arrow circle {
-  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
-}
-.pimax-footer-arrow:is(:hover, :focus-visible) circle {
-  transform: translateX(var(--footer-dot-shift, 0px));
-}
-@media (prefers-reduced-motion: reduce) {
-  .pimax-footer-arrow circle { transition: none; }
-}
-
-.pimax-case-end {
-  padding-top: clamp(96px, 12vw, 160px);
-  padding-bottom: 122px;
-  row-gap: clamp(56px, 8vw, 96px);
-}
-.pimax-footer-copyright { position: static; justify-self: center; }
-.pimax-footer-arrow .pimax-footer-home,
-.pimax-footer-arrow .pimax-footer-dots { width: clamp(32px, 6vw, 56px); }

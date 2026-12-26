@@ -64,18 +64,34 @@
         node.poster = version(path.slice(0, -file.length) + posters[file.slice(0, -4)]);
       }
       if (/\.(?:webp|jpe?g|png|svg)$/i.test(path)) {
-        node.loading = 'eager';
+        node.loading = node.loading || (node.fetchPriority === 'high' ? 'eager' : 'lazy');
         if (!node.aspectRatio && ratios[file]) node.aspectRatio = ratios[file];
-        // The pricing chapter must render even if individual image requests are blocked.
+        // Keep a cacheable URL on the image and reserve the embedded copy for errors.
         const inline = inlineMedia[inlineKeys[file]];
         if (inline) {
-          node.src = inline;
-          node.fallbackSrc = version(path);
+          node.fallbackSrc = inline;
           delete node.srcSet;
         }
       }
     }
     return node;
+  };
+
+  // Recheck decoded images on return, even when the browser emitted no error.
+  window.observeHuolalaPricing = root => {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !target.complete || !target.decode || target.src.startsWith('data:')) continue;
+        const src = target.src;
+        const backup = inlineMedia[inlineKeys[src.split('?')[0].split('/').pop()]];
+        if (!backup) continue;
+        target.decode().catch(() => {
+          if (target.isConnected && target.src === src) target.src = backup;
+        });
+      }
+    }, { rootMargin: '240px' });
+    root.querySelectorAll('#emotional-design img.case-media-content').forEach(image => observer.observe(image));
+    return () => observer.disconnect();
   };
 
   // The story carousel already has its own retries. Recover the remaining local media.

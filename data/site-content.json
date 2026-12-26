@@ -1,16 +1,6 @@
 {
   "works": [
     {
-      "id": "02",
-      "title": "Pimax",
-      "description": "A smart light string experience.",
-      "href": "work-pimax.html",
-      "cover": {
-        "src": "assets/uploads/1789839484964-cd90b2ce.png",
-        "type": "image"
-      }
-    },
-    {
       "id": "01",
       "title": "Huolala",
       "description": "A simpler way to move goods.",
@@ -21,16 +11,26 @@
       }
     },
     {
-      "id": "uv-print",
-      "title": "UV Printing Creation Tool",
-      "titleZh": "UV 打印创作工具",
-      "href": "work-uv-print.html"
+      "id": "02",
+      "title": "Pimax",
+      "description": "A smart light string experience.",
+      "href": "work-pimax.html",
+      "cover": {
+        "src": "assets/uploads/1789839484964-cd90b2ce.png",
+        "type": "image"
+      }
     },
     {
       "id": "uvpinter",
       "title": "uvpinter",
       "titleZh": "uvpinter",
       "href": "work-uvpinter.html"
+    },
+    {
+      "id": "uv-print",
+      "title": "UV Printing Creation Tool",
+      "titleZh": "UV 打印创作工具",
+      "href": "work-uv-print.html"
     }
   ],
   "play": [
@@ -116,7 +116,7 @@
               "type": "case-copy",
               "variant": "story-intro",
               "title": "推动改版设计",
-              "body": "构建面向未来的可扩展设计框架，通过架构重构减少页面冗余、统一多业务体验并降低开发成本，同时融入情感化设计，提升用户决策意愿，驱动业务持续增长。"
+              "body": "项目由设计侧主动发起，通过与产品多轮沟通及向上反馈，推动方案落地。设计上，精简冗余页面，统一多业务页面框架，有效降低开发成本；业务上，新框架为后续业务拓展提供了更多空间，同时也带来了实际的业务增长。"
             },
             {
               "type": "image-carousel",
@@ -240,7 +240,7 @@
           "blocks": [
             {
               "type": "case-copy",
-              "body": "将司机接单困难的场景转化为更易理解的情感表达。通过正向文案、场景化视觉与表情，向货主解释加价的原因，让决策有更清晰的依据。",
+              "body": "除了通过文案解释司机做单难的原因，还结合场景化插图与表情，以更直观、更有情感温度的方式，让货主理解司机的实际处境，引发货主的共情。",
               "variant": "feature",
               "title": "我把司机「做单难」场景情感化，让加价更有说服力"
             },

@@ -32,7 +32,7 @@ window.__workCaseData = {
           {
             "type": "image",
             "id": "uvpinter-workspace",
-            "src": "assets/works/uvpinter/workspace-monitor-2k.png",
+            "src": "assets/works/uvpinter/workspace-monitor-2k-lossless.webp",
             "alt": "UV 打印创作工作台整体效果",
             "frame": false,
             "radius": 22,
@@ -49,7 +49,7 @@ window.__workCaseData = {
           {
             "type": "image",
             "id": "uvpinter-component-overview",
-            "src": "assets/works/uvpinter/component-overview.png",
+            "src": "assets/works/uvpinter/component-overview-lossless.webp",
             "alt": "UV 打印创作工具的组件与界面设计总览",
             "aspectRatio": "16/9",
             "frame": false,
@@ -64,7 +64,7 @@ window.__workCaseData = {
             "items": [
               {
                 "type": "image",
-                "src": "assets/works/uvpinter/icon-system.png",
+                "src": "assets/works/uvpinter/icon-system-lossless.webp",
                 "alt": "UV 打印创作工具图标集",
                 "aspectRatio": "8/9",
                 "radius": 20,
@@ -72,7 +72,7 @@ window.__workCaseData = {
               },
               {
                 "type": "image",
-                "src": "assets/works/uvpinter/color-palette.png",
+                "src": "assets/works/uvpinter/color-palette-lossless.webp",
                 "alt": "UV 打印创作工具色板",
                 "aspectRatio": "8/9",
                 "radius": 20,
@@ -232,7 +232,7 @@ window.__workCaseData = {
           {
             "type": "image",
             "id": "uvpinter-workspace",
-            "src": "assets/works/uvpinter/workspace-monitor-2k.png",
+            "src": "assets/works/uvpinter/workspace-monitor-2k-lossless.webp",
             "alt": "UV printing workspace on a monitor",
             "frame": false,
             "radius": 22,
@@ -249,7 +249,7 @@ window.__workCaseData = {
           {
             "type": "image",
             "id": "uvpinter-component-overview",
-            "src": "assets/works/uvpinter/component-overview.png",
+            "src": "assets/works/uvpinter/component-overview-lossless.webp",
             "alt": "UV printing tool components and interface design overview",
             "aspectRatio": "16/9",
             "frame": false,
@@ -264,7 +264,7 @@ window.__workCaseData = {
             "items": [
               {
                 "type": "image",
-                "src": "assets/works/uvpinter/icon-system.png",
+                "src": "assets/works/uvpinter/icon-system-lossless.webp",
                 "alt": "UV printing tool icon system",
                 "aspectRatio": "8/9",
                 "radius": 20,
@@ -272,7 +272,7 @@ window.__workCaseData = {
               },
               {
                 "type": "image",
-                "src": "assets/works/uvpinter/color-palette.png",
+                "src": "assets/works/uvpinter/color-palette-lossless.webp",
                 "alt": "UV printing tool color palette",
                 "aspectRatio": "8/9",
                 "radius": 20,

@@ -35,3 +35,8 @@ function optimize(value) {
 await mkdir(join(out, 'data'));
 await writeFile(join(out, 'data/site-content.json'), JSON.stringify(optimize(content)));
 console.log('Static site generated. Local editor, upload endpoints and Blob are excluded.');
+
+const { optimizeStatic } = await import('./optimize-static.mjs');
+await optimizeStatic(out);
+const { pruneStatic } = await import('./prune-static.mjs');
+await pruneStatic(out);
