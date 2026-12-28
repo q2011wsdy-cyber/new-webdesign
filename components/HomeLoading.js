@@ -5,21 +5,44 @@
   const root = document.getElementById('root');
   if (!overlay || !root) return;
   const counter = overlay.querySelector('[data-loading-count]');
+  const previous = overlay.querySelector('[data-loading-previous]');
   const connection = navigator.connection;
   const weak = connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || '') || (connection?.downlink > 0 && connection.downlink < 2) || connection?.rtt > 350;
-  const limited = weak || matchMedia('(hover:none)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const limited = weak || matchMedia('(hover:none)').matches || reduced;
   const controller = new AbortController();
   let finished = false, completed = 0, total = 1, failed = false;
+  let displayed = 0, target = 0, rollTimer = 0, outgoingAnimation, incomingAnimation;
   const start = performance.now();
   const watchdog = setTimeout(() => reveal(true), weak ? 8500 : 14000);
   const urls = new Set();
+  function paint(number) {
+    if (number === displayed) return;
+    const old = String(displayed).padStart(2, '0');
+    displayed = number;
+    if (!reduced && previous?.animate && counter.animate) {
+      outgoingAnimation?.cancel(); incomingAnimation?.cancel();
+      previous.textContent = old;
+      const timing = {duration:120,easing:'cubic-bezier(.25,.65,.35,1)'};
+      outgoingAnimation = previous.animate([{transform:'translateY(0)',visibility:'visible'},{transform:'translateY(-100%)',visibility:'visible'}],timing);
+      incomingAnimation = counter.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],timing);
+    }
+    counter.textContent = String(number).padStart(2, '0');
+    overlay.setAttribute('aria-valuenow', String(number));
+  }
+  function roll() {
+    rollTimer = 0;
+    if (displayed >= target) return;
+    // Smooth toward measured progress only; never advance beyond an asset milestone.
+    paint(reduced ? target : Math.min(target, displayed + Math.max(1, Math.ceil((target - displayed) * .42))));
+    if (displayed < target) rollTimer = setTimeout(roll, 125);
+  }
   function progress(ok = true) {
     if (!ok) {failed = true; return;}
     if (finished) return;
     completed++;
-    const number = Math.min(99, Math.round(completed / total * 100));
-    counter.textContent = String(number).padStart(2, '0');
-    overlay.setAttribute('aria-valuenow', String(number));
+    target = Math.min(99, Math.round(completed / total * 100));
+    if (!rollTimer) roll();
   }
   function reveal(fallback = false) {
     if (finished) return;
@@ -27,15 +50,22 @@
     clearTimeout(watchdog);
     if (fallback) controller.abort();
     // 100 is reserved for genuine completion. A timeout releases at its last progress.
-    if (!fallback) { counter.textContent = '100'; overlay.setAttribute('aria-valuenow','100'); }
-    const delay = Math.max(0, 250 - (performance.now() - start));
+    // A hot-cache visit has only a brief rolling sequence; weak networks never wait for it.
+    const delay = reduced || fallback ? 0 : Math.max(0, 750 - (performance.now() - start));
     setTimeout(() => {
-      overlay.classList.add('is-done');
-      document.documentElement.removeAttribute('data-home-loading');
-      root.inert = false;
-      window.__homeLoadingActive = false;
-      window.dispatchEvent(new Event('home:ready'));
-      setTimeout(() => overlay.remove(), 420);
+      clearTimeout(rollTimer);
+      paint(fallback ? target : 100);
+      setTimeout(() => {
+        overlay.classList.add('is-exiting');
+        setTimeout(() => {
+          overlay.classList.add('is-done');
+          document.documentElement.removeAttribute('data-home-loading');
+          root.inert = false;
+          window.__homeLoadingActive = false;
+          window.dispatchEvent(new Event('home:ready'));
+          setTimeout(() => overlay.remove(), reduced ? 0 : 480);
+        }, reduced || fallback ? 0 : 180);
+      }, reduced || fallback ? 0 : 130);
     }, delay);
   }
   function imageReady(img) {

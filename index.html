@@ -16,11 +16,16 @@
     html, body, #root { margin: 0; padding: 0; width: 100%; min-height: 100%; }
     body { background: var(--color-bg); }
     * { box-sizing: border-box; }
-    #home-loading { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: #111; color: #f4f4f4; font: 400 clamp(64px, 12vw, 160px)/1 ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; letter-spacing: -.08em; transition: opacity 360ms cubic-bezier(.2,.8,.2,1); }
-    :root[data-theme="light"] #home-loading { background: #f5f5f5; color: #181818; }
+    #home-loading { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: #0b0b0b; color: #f4f4f4; font: 400 20px/22px Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums tabular-nums; transition: opacity 460ms cubic-bezier(.25,.7,.25,1); }
+    :root[data-theme="light"] #home-loading { background: #f7f7f7; color: #181818; }
+    .home-loading-window { position: relative; display: block; width: 3ch; height: 22px; overflow: hidden; text-align: center; }
+    .home-loading-window > span { position: absolute; inset: 0; display: block; will-change: transform; }
+    [data-loading-previous] { visibility: hidden; }
+    #home-loading.is-exiting .home-loading-window { animation: home-loading-exit 180ms cubic-bezier(.4,0,.7,.2) both; }
+    @keyframes home-loading-exit { to { transform: translateY(-5px); opacity: 0; } }
     #home-loading.is-done { opacity: 0; pointer-events: none; }
     html[data-home-loading] { overflow: hidden; }
-    @media(prefers-reduced-motion:reduce) { #home-loading {transition:none;} }
+    @media(prefers-reduced-motion:reduce) { #home-loading {transition:none;} #home-loading.is-exiting .home-loading-window {animation:none;} }
   </style>
   <script src="vendor/react.production.min.js"></script>
   <script src="vendor/react-dom.production.min.js"></script>
@@ -31,9 +36,9 @@
   <link href="styles/case-scroll.css?v=chrome-controls-32" rel="stylesheet">
 </head>
 <body>
-  <div id="home-loading" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-loading-count>00</span></div>
+  <div id="home-loading" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="home-loading-window" aria-hidden="true"><span data-loading-previous></span><span data-loading-count>00</span></span></div>
   <div id="root" inert></div>
-  <script src="components/HomeLoading.js?v=1" onerror="window.__homeLoadingActive=false;document.documentElement.removeAttribute('data-home-loading');document.getElementById('root').inert=false;document.getElementById('home-loading').remove();window.dispatchEvent(new Event('home:ready'))"></script>
+  <script src="components/HomeLoading.js?v=2" onerror="window.__homeLoadingActive=false;document.documentElement.removeAttribute('data-home-loading');document.getElementById('root').inert=false;document.getElementById('home-loading').remove();window.dispatchEvent(new Event('home:ready'))"></script>
   <noscript><style>#home-loading{display:none!important}html[data-home-loading]{overflow:auto}</style></noscript>
   <script type="text/babel" src="frames/site-topbar.jsx?v=chrome-controls-32"></script>
   <script src="frames/hero-ascii-art.js?v=6"></script>
