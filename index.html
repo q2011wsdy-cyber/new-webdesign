@@ -18,7 +18,7 @@
     * { box-sizing: border-box; }
     #home-loading { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: #0b0b0b; color: #f4f4f4; font: 400 20px/22px Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums tabular-nums; transition: opacity 460ms cubic-bezier(.25,.7,.25,1); }
     :root[data-theme="light"] #home-loading { background: #f7f7f7; color: #181818; }
-    .home-loading-window { position: relative; display: block; width: 3ch; height: 22px; overflow: hidden; text-align: center; }
+    .home-loading-window { position: relative; display: block; width: 3ch; height: 22px; overflow: hidden; text-align: center; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%); }
     .home-loading-window > span { position: absolute; inset: 0; display: block; will-change: transform; }
     [data-loading-previous] { visibility: hidden; }
     #home-loading.is-exiting .home-loading-window { animation: home-loading-exit 180ms cubic-bezier(.4,0,.7,.2) both; }
